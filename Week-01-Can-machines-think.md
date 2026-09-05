@@ -1,11 +1,11 @@
 # Week 1 · Can machines think?
 
-![CT319](https://img.shields.io/badge/CT319-Artificial%20Intelligence-6f42c1?style=flat-square) ![Week 1](https://img.shields.io/badge/Week-1-blue?style=flat-square) ![~20 min read](https://img.shields.io/badge/reading%20time-20%20min-informational?style=flat-square) ![Story + live test](https://img.shields.io/badge/format-story%20%2B%20live%20test-orange?style=flat-square)
+![CT319](https://img.shields.io/badge/CT319-Artificial%20Intelligence-1a1a1a?style=flat-square) ![Week 1](https://img.shields.io/badge/Week-1-595959?style=flat-square) ![~20 min read](https://img.shields.io/badge/reading%20time-20%20min-8c8c8c?style=flat-square) ![Story + live test](https://img.shields.io/badge/format-story%20%2B%20live%20test-8c8c8c?style=flat-square)
 
 <sub>[← Home](Home) · **CT319 Artificial Intelligence** · Week 1</sub>
 
 > [!IMPORTANT]
-> ## This week's question
+> **This week's question**
 > **Can a machine appear intelligent without understanding anything?**
 >
 > This week follows one story: **ELIZA → Alan Turing → the imitation game → our own Turing Test → modern LLMs → what did we actually test?**
@@ -144,7 +144,7 @@ ELIZA separates two things that are easy to confuse:
 
 His 1950 paper opens with a question that still sounds contemporary:
 
-> ## “Can machines think?”
+> **“Can machines think?”**
 
 <sub>But Turing immediately runs into a problem. What exactly counts as a *machine*? More importantly, what exactly do we mean by *think*?</sub>
 
@@ -202,7 +202,7 @@ flowchart TB
 
 The job is not to inspect the machine's code, architecture or hardware. The job is simply:
 
-> ## Which participant is human?
+> **Which participant is human?**
 
 That moves the argument from:
 
@@ -300,7 +300,7 @@ Hidden behind **A**, **B** and **C** are:
 
 <sub>Every witness receives the same question. Their identities stay hidden until the reveal.</sub>
 
-> ## Your task
+> **Your task**
 > **Which witness is human?**
 >
 > Then ask the harder question: **what evidence did you use?**
@@ -324,7 +324,7 @@ Look for the cues you instinctively trust:
 <sub>Their paper, *Large language models pass a standard three-party Turing test*, was published in **PNAS in May 2026**. The studies were **randomised, controlled and preregistered**.</sub>
 
 > [!IMPORTANT]
-> ## This was not “ask ChatGPT a few questions and see what happens”
+> **This was not “ask ChatGPT a few questions and see what happens”**
 > The researchers built a controlled experiment in which an interrogator chatted **simultaneously with one human and one AI witness**, without knowing which was which, and then had to choose the human.
 
 ### How the experiment worked
@@ -363,7 +363,7 @@ flowchart LR
 | GPT-4o without PERSONA | 21% |
 
 > [!IMPORTANT]
-> ## 73% → 36%
+> **73% → 36%**
 > The same GPT-4.5 model moved from **36% to 73%** when given a carefully designed human-like persona.
 >
 > That is one of the most useful results in the paper: **evaluation is not only about the model**. Prompt, interface, context, timing and the expectations of the human judge all become part of the system being evaluated.
@@ -589,7 +589,7 @@ But now return to ELIZA.
 ## 10 · One question to keep
 <sub>❓ No supplied answer</sub>
 
-> # If a machine behaves intelligently enough to convince us, how much should we care about what is happening underneath?
+> **If a machine behaves intelligently enough to convince us, how much should we care about what is happening underneath?**
 
 There is no supplied answer.
 
