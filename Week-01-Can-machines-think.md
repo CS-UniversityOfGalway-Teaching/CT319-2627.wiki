@@ -15,13 +15,6 @@ We will then design and run our own **CT319 Turing Test**, using a human partici
 
 ![CT319](https://img.shields.io/badge/CT319-Artificial%20Intelligence-1a1a1a?style=flat-square) ![Week 1](https://img.shields.io/badge/Week-1-595959?style=flat-square) ![~20 min read](https://img.shields.io/badge/reading%20time-20%20min-8c8c8c?style=flat-square) ![Story + live test](https://img.shields.io/badge/format-story%20%2B%20live%20test-8c8c8c?style=flat-square)
 
-> [!IMPORTANT]
-> **This week's question**
->
-> **Can a machine appear intelligent without understanding anything?**
->
-> The thread runs: **ELIZA → Alan Turing → the imitation game → our own Turing Test → modern LLMs → what did we actually test?**
-
 ```mermaid
 flowchart LR
     A["Meet ELIZA<br/>(1966)"] --> B["Read Turing<br/>(1950)"]
