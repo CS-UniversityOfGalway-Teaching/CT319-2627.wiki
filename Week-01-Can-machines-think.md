@@ -6,6 +6,7 @@
 
 > [!IMPORTANT]
 > **This week's question**
+>
 > **Can a machine appear intelligent without understanding anything?**
 >
 > This week follows one story: **ELIZA → Alan Turing → the imitation game → our own Turing Test → modern LLMs → what did we actually test?**
@@ -301,6 +302,7 @@ Hidden behind **A**, **B** and **C** are:
 <sub>Every witness receives the same question. Their identities stay hidden until the reveal.</sub>
 
 > **Your task**
+>
 > **Which witness is human?**
 >
 > Then ask the harder question: **what evidence did you use?**
@@ -325,6 +327,7 @@ Look for the cues you instinctively trust:
 
 > [!IMPORTANT]
 > **This was not “ask ChatGPT a few questions and see what happens”**
+>
 > The researchers built a controlled experiment in which an interrogator chatted **simultaneously with one human and one AI witness**, without knowing which was which, and then had to choose the human.
 
 ### How the experiment worked
@@ -364,6 +367,7 @@ flowchart LR
 
 > [!IMPORTANT]
 > **73% → 36%**
+>
 > The same GPT-4.5 model moved from **36% to 73%** when given a carefully designed human-like persona.
 >
 > That is one of the most useful results in the paper: **evaluation is not only about the model**. Prompt, interface, context, timing and the expectations of the human judge all become part of the system being evaluated.
