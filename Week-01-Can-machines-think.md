@@ -1,36 +1,92 @@
-# Week 1 · What is AI?
+# [WEEK 01] What is AI?
 
 ## Can a machine appear intelligent without understanding anything?
 
-The formal Week 1 lecture notes on Canvas introduce the wider field of artificial intelligence. This page does something different.
+Suppose you are talking to a machine
 
-The four highlights below follow one teaching thread. We begin with the experience of apparent intelligence, inspect the mechanism underneath it, ask what should count as evidence, look at what happened when modern LLMs were tested under controlled conditions, and finish by building and probing our own version of the experiment.
+It answers your questions  
+It responds naturally  
+It makes you laugh  
+It seems to understand what you mean
 
-The order is deliberate: **ELIZA comes before Turing**. Experiencing how easily a simple system can feel responsive gives us something concrete to carry into Turing's argument about what behavioural evidence can — and cannot — establish.
+At what point do you start thinking:
 
-Throughout the page, keep three things separate:
+> **There is something intelligent on the other side**
 
-**behaviour** — what the system does  
-**mechanism** — how the behaviour is produced  
-**evaluation** — what our test really demonstrates
+And more importantly:
+
+> **What evidence do you actually have?**
+
+That is where we begin CT319
+
+The broader **Introduction to AI** material is already available on Canvas, so we are not going to repeat the entire lecture here
+
+Instead, we are going to follow one question properly:
+
+> **Can a machine appear intelligent without understanding anything?**
+
+We start with **ELIZA**, a chatbot built in the 1960s that could produce surprisingly convincing conversations using a relatively small collection of rules
+
+Once we see what ELIZA is actually doing underneath, the problem becomes much more interesting
+
+If convincing behaviour does not automatically mean understanding, then:
+
+> **What should count as evidence of intelligence?**
+
+That takes us to **Alan Turing** and the imitation game
+
+Then we jump forward to **2026**, when researchers ran modern language models through a controlled Turing test and found that some of them were remarkably difficult to distinguish from real people
+
+Finally, we will build a small version of the experiment ourselves
+
+A **human witness**
+
+A **local language model**
+
+And **you as the interrogator**
+
+The question is simple:
+
+> **Can you tell which one is the machine?**
+
+> [!NOTE]
+> ### Why ELIZA comes before Turing
+>
+> Turing published *Computing Machinery and Intelligence* in 1950
+>
+> ELIZA appeared later, in the 1960s
+>
+> We are deliberately looking at ELIZA first because I want you to **experience the problem before we examine Turing's proposed test for it**
+>
+> First see how easy it is to create the impression of intelligence
+>
+> Then ask what that impression actually proves
+
+## Three things to keep separate
+
+Throughout Week 1, keep coming back to three questions
+
+- **Behaviour**  
+  What did the system actually do?
+
+- **Mechanism**  
+  How was that behaviour produced?
+
+- **Evaluation**  
+  What does our test allow us to conclude?
+
+These three questions will matter throughout CT319
 
 > [!IMPORTANT]
-> **AI is not ChatGPT.**
+> ### AI is not ChatGPT
 >
-> Search, planning, optimisation, robotics, computer vision, recommendation, classification and machine learning are all part of AI.
+> Artificial intelligence includes search, planning, optimisation, robotics, computer vision, recommendation, classification, machine learning and much more
 >
-> Week 1 uses chatbots and language models because they make one particular question unusually easy to experience:
+> We are starting with conversational systems because they make one particular problem very easy to experience
 >
-> **when something behaves intelligently, how much are we entitled to infer from that behaviour?**
-
----
-
-## Highlights
-
-1. [ELIZA — How little machinery is enough to look intelligent?](#highlight-1-eliza)
-2. [Alan Turing — What should count as evidence of intelligence?](#highlight-2-turing)
-3. [The 2026 result — Have modern LLMs passed the test?](#highlight-3-2026-study)
-4. [Build our own Turing Test — Can we fool ourselves?](#highlight-4-build-test)
+> **Humans are remarkably willing to infer intelligence from behaviour**
+>
+> The interesting question is whether that inference is justified
 
 ---
 
