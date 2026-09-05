@@ -307,11 +307,12 @@ This tendency became known as the **ELIZA effect**: people attribute more unders
 
 ELIZA is old enough that we can inspect both the technical paper and the recovered program itself.
 
-📄 [*ELIZA — A Computer Program for the Study of Natural Language Communication Between Man and Machine*](https://doi.org/10.1145/365153.365168)
+- 📄 [***ELIZA — A Computer Program for the Study of Natural Language Communication Between Man and Machine***](https://doi.org/10.1145/365153.365168) — Joseph Weizenbaum, *Communications of the ACM*, 9(1), 36–45. The technical paper.
+- 🔗 [**Finding ELIZA — the DOCTOR script**](https://findingeliza.org/doctor.html) — the recovered script, to read against the paper's explanation.
+- 🔗 [**MIT archive — Computer conversations, 1965**](https://dome.mit.edu/handle/1721.3/201699) — the preserved original source listing.
+- 🔗 [**ORIGINAL ELIZA IN MAD-SLIP**](https://commons.wikimedia.org/wiki/File:ORIGINAL_ELIZA_IN_MAD_SLIP.pdf) — scan of the original source via Wikimedia Commons. **CC0 / Public Domain Dedication**.
 
-Joseph Weizenbaum, *Communications of the ACM*, 9(1), 36–45.
-
-The paper is worth reading as a technical description rather than as a historical essay. In particular, look for:
+Read the paper as a technical description rather than a historical essay. In particular, look for:
 
 - how **keywords** are identified and ranked
 - how **decomposition** separates an input
@@ -319,19 +320,7 @@ The paper is worth reading as a technical description rather than as a historica
 - what happens when no useful keyword or rule is available
 - how a **script** changes the behaviour of the same underlying program
 
-Then compare the explanation in the paper with the recovered script:
-
-🔗 [**Finding ELIZA — inspect the DOCTOR script**](https://findingeliza.org/doctor.html)
-
-The original source listing is also preserved in the MIT archive:
-
-🔗 [**MIT archive — Computer conversations, 1965**](https://dome.mit.edu/handle/1721.3/201699)
-
-A scan of the original MAD-SLIP source is available through Wikimedia Commons:
-
-🔗 [**ORIGINAL ELIZA IN MAD-SLIP**](https://commons.wikimedia.org/wiki/File:ORIGINAL_ELIZA_IN_MAD_SLIP.pdf)
-
-The source scan is released under **CC0 / Public Domain Dedication**.
+Then compare that explanation with the recovered DOCTOR script.
 
 ### Watch ELIZA in context
 
