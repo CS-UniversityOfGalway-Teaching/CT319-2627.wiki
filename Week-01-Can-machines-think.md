@@ -12,13 +12,17 @@ This gives us the central question for Week 1:
 
 > **Can a machine appear intelligent without understanding anything?**
 
-We will examine in more depth: (1) how apparently intelligent behaviour is produced, (2) how we evaluate it, and (3) what those evaluations actually tell us.
+**`WEEK 01 QUESTION`** We will return to this after ELIZA, after Turing, after the 2026 experiment and again after running our own test.
 
-We begin with **ELIZA**, developed by Joseph Weizenbaum in the 1960s. ELIZA is useful because its conversational behaviour can be compared directly with the relatively simple mechanism producing it.
-That leads naturally to **Alan Turing**. If behaviour can create a convincing impression of intelligence, how should we decide whether that behaviour counts as evidence? Turing's *Computing Machinery and Intelligence* replaces the vague question “Can machines think?” with something that can be observed and tested.
-We then bring the same problem into the present through the **2026 Jones and Bergen Turing-test study**, where modern language models were tested against human participants under controlled conditions.
+We will examine three things in more depth: how apparently intelligent behaviour is produced, how we evaluate it, and what those evaluations actually tell us.
 
-Finally, we build a small Turing-style experiment of our own using a **human witness and a local language model running through Ollama**. This lets us inspect not only the result, but also the model, instructions, interface and experimental choices that produced it.
+We begin with [**ELIZA**](#highlight-1-eliza), developed by Joseph Weizenbaum in the 1960s. ELIZA is useful because its conversational behaviour can be compared directly with the relatively simple mechanism producing it.
+
+That leads naturally to [**Alan Turing**](#highlight-2-turing). If behaviour can create a convincing impression of intelligence, how should we decide whether that behaviour counts as evidence? Turing's *Computing Machinery and Intelligence* replaces the vague question “Can machines think?” with something that can be observed and tested.
+
+We then bring the same problem into the present through the [**2026 Jones and Bergen Turing-test study**](#highlight-3-2026-study), where modern language models were tested against human participants under controlled conditions.
+
+Finally, we [**build a small Turing-style experiment of our own**](#highlight-4-build-test) using a **human witness and a local language model running through Ollama**. This lets us inspect not only the result, but also the model, instructions, interface and experimental choices that produced it.
 
 > [!NOTE]
 > ### Why ELIZA comes before Turing
@@ -31,9 +35,9 @@ Finally, we build a small Turing-style experiment of our own using a **human wit
 
 We will keep three things separate throughout the topic:
 
-- **Behaviour** — what the system does
-- **Mechanism** — how that behaviour is produced
-- **Evaluation** — what a particular test or observation actually establishes
+**`BEHAVIOUR`** what the system does  
+**`MECHANISM`** how that behaviour is produced  
+**`EVALUATION`** what a particular test or observation actually establishes
 
 These are related, but they are not interchangeable. Observing intelligent-looking behaviour does not automatically tell us how it was produced or what the system understands.
 
