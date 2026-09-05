@@ -51,7 +51,7 @@ These are related, but they are not interchangeable. Observing intelligent-looki
 
 <a id="highlight-1-eliza"></a>
 <details open>
-<summary><big><strong>[WK-01-01] ELIZA — How little machinery is enough to look intelligent?</strong></big></summary>
+<summary><strong>[WK-01-01] ELIZA — How little machinery is enough to look intelligent?</strong></summary>
 
 <br>
 
@@ -78,20 +78,34 @@ That gap is the reason ELIZA still matters.
 
 ---
 
-### ELIZA was not the therapist
+### What were ELIZA and DOCTOR?
 
 ![Joseph Weizenbaum](https://commons.wikimedia.org/wiki/Special:FilePath/Joseph%20Weizenbaum.jpg?width=480)
 
 <sub><em>Figure 2. Joseph Weizenbaum, creator of ELIZA, photographed by Ulrich Hansen in Berlin in 2005. Source: <a href="https://commons.wikimedia.org/wiki/File:Joseph_Weizenbaum.jpg">Wikimedia Commons — Joseph Weizenbaum.jpg</a>. Licence: <strong>CC BY-SA 3.0</strong> and <strong>GFDL 1.2+</strong>.</em></sub>
 
-There is an important distinction that is often lost in simplified accounts of ELIZA:
+**ELIZA** was the conversational program itself. It provided the machinery for reading a user's input, identifying useful patterns and producing a response according to a script.
 
-**`ELIZA`** was the program that processed conversational scripts  
-**`DOCTOR`** was one of those scripts
+**DOCTOR** was one of those scripts.
 
-DOCTOR imitated a non-directive psychotherapist and became the version of ELIZA that most people remember.
+DOCTOR gave ELIZA the role of a non-directive psychotherapist. This became the best-known version of the program, which is why ELIZA and DOCTOR are often treated as if they were the same thing.
 
-This was a particularly effective role for a simple conversational program. A psychotherapist can plausibly:
+> **ELIZA ≠ DOCTOR**
+>
+> **ELIZA** provided the conversational machinery  
+> **DOCTOR** provided the psychotherapist rules
+
+The distinction matters because ELIZA was designed as a framework rather than as one fixed therapist. Change the script and the same underlying program could behave differently.
+
+The recovered original implementation is only about **420 lines of MAD-SLIP**, although the mechanism is more interesting than the usual description of ELIZA as simply “keyword matching”.
+
+---
+
+### Why did the therapist role work so well?
+
+DOCTOR was a particularly effective script because the psychotherapist role matched the limitations of the program unusually well.
+
+A psychotherapist can plausibly:
 
 - ask the user to elaborate
 - repeat part of what the user has said
@@ -99,16 +113,17 @@ This was a particularly effective role for a simple conversational program. A ps
 - avoid making many factual claims
 - allow the user to do most of the talking
 
-The role therefore matched the limitations of the program unusually well.
+Consider a response such as:
 
-ELIZA did not need a detailed model of the world to produce a response that was socially appropriate for that particular conversation.
+```text
+Why do you think that?
+```
 
-> [!NOTE]
-> **ELIZA and DOCTOR are not interchangeable names.**
->
-> ELIZA provided the conversational machinery. DOCTOR supplied the rules that made the conversation behave like a psychotherapist.
+In an ordinary conversation, that might sound evasive.
 
-The recovered original implementation is only about **420 lines of MAD-SLIP**, although the mechanism is more interesting than the usual description of ELIZA as simply “keyword matching”.
+From a psychotherapist, it can seem entirely appropriate.
+
+This matters because ELIZA did not need a detailed model of the world to produce responses that appeared relevant in this particular setting. The conversational role did much of the work.
 
 ---
 
@@ -278,39 +293,27 @@ A later reference to something previously mentioned can easily feel like evidenc
 
 But ELIZA's memory was narrow and mechanical. The recovered implementation shows that stored material was recalled through a small control mechanism rather than through a general representation of the conversation.
 
-> [!IMPORTANT]
+> **About ELIZA's memory**
+>
 > Saying that **ELIZA had memory** is technically correct.
 >
 > It does **not** mean that ELIZA maintained the kind of persistent semantic understanding that we might associate with a modern conversational system.
 
 ---
 
-### Why did DOCTOR work so well?
+### Why did people find ELIZA convincing?
 
 The mechanism explains how responses were generated, but it does not completely explain why people found them convincing.
 
-DOCTOR benefited from an unusually good match between its computational limitations and the social expectations of the role it was playing.
+The user contributes a great deal to the interaction.
 
-Consider a response such as:
-
-```text
-Why do you think that?
-```
-
-In many conversations, that would be evasive.
-
-From a psychotherapist, it can seem entirely appropriate.
-
-The user also contributes a great deal to the interaction. Human beings naturally try to interpret language, connect replies to previous statements and infer intention behind what another participant says.
-
-ELIZA could therefore provide relatively little while the user supplied much of the coherence.
+Human beings naturally try to interpret language, connect replies to previous statements and infer intention behind what another participant says. ELIZA could therefore provide relatively little while the user supplied much of the coherence.
 
 This tendency became known as the **ELIZA effect**: people attribute more understanding, intention or awareness to a computer system than its mechanism justifies.
 
 **`EVALUATION`** A convincing interaction tells us something about the behaviour we observed. It does not automatically tell us what the system understood internally.
 
-> [!WARNING]
-> ### ELIZA is not an explanation of modern LLMs
+> **Do not over-generalise from ELIZA**
 >
 > Modern language models are vastly more capable and use fundamentally different mechanisms.
 >
