@@ -15,13 +15,13 @@ A system may **appear** to understand a conversation without understanding it in
 
 We will examine three things in more depth: how apparently intelligent behaviour is produced, how we evaluate it, and what those evaluations actually tell us.
 
-* We begin with [**ELIZA**](#highlight-1-eliza), developed by Joseph Weizenbaum in the 1960s. ELIZA is useful because its conversational behaviour can be compared directly with the relatively simple mechanism producing it.
+* We begin with [**ELIZA**](#wk-01-01-eliza--how-little-machinery-is-enough-to-look-intelligent), developed by Joseph Weizenbaum in the 1960s. ELIZA is useful because its conversational behaviour can be compared directly with the relatively simple mechanism producing it.
 
-* That leads naturally to [**Alan Turing**](#highlight-2-turing). If behaviour can create a convincing impression of intelligence, how should we decide whether that behaviour counts as evidence? Turing's *Computing Machinery and Intelligence* replaces the vague question “Can machines think?” with something that can be observed and tested.
+* That leads naturally to [**Alan Turing**](#wk-01-02-alan-turing--what-should-count-as-evidence-of-intelligence). If behaviour can create a convincing impression of intelligence, how should we decide whether that behaviour counts as evidence? Turing's *Computing Machinery and Intelligence* replaces the vague question “Can machines think?” with something that can be observed and tested.
 
-* We then bring the same problem into the present through the [**2026 Jones and Bergen Turing-test study**](#highlight-3-2026-study), where modern language models were tested against human participants under controlled conditions.
+* We then bring the same problem into the present through the [**2026 Jones and Bergen Turing-test study**](#wk-01-03-the-2026-result--have-modern-llms-passed-the-test), where modern language models were tested against human participants under controlled conditions.
 
-* Finally, we [**build a small Turing-style experiment of our own**](#highlight-4-build-test) using a **human witness and a local language model running through Ollama**. This lets us inspect not only the result, but also the model, instructions, interface and experimental choices that produced it.
+* Finally, we [**build a small Turing-style experiment of our own**](#wk-01-04-build-our-own-turing-test--can-we-fool-ourselves) using a **human witness and a local language model running through Ollama**. This lets us inspect not only the result, but also the model, instructions, interface and experimental choices that produced it.
 
 > [!NOTE]
 > ### Why ELIZA comes before Turing ...
@@ -350,1436 +350,572 @@ That is the problem Alan Turing takes on next.
 
 ---
 
-<a id="highlight-2-turing"></a>
-<details>
-<summary><strong>2 · Alan Turing — What should count as evidence of intelligence?</strong></summary>
+## [WK-01-02] Alan Turing — What should count as evidence of intelligence?
 
-<br>
-
-Alan Turing matters here not because he supplied a modern definition of AI, but because he saw a problem with the question itself.
+ELIZA leaves us with an awkward situation. We have behaviour that looks like understanding and a mechanism that plainly is not understanding, and no obvious way to decide what the behaviour entitles us to conclude. Alan Turing reached that difficulty first, and his response was not to solve it but to reformulate it.
 
 ![Alan Turing in 1951](https://commons.wikimedia.org/wiki/Special:FilePath/Alan%20Turing%20(1951).jpg?width=480)
 
-*Figure 5. Alan Turing, photographed on 29 March 1951. Source: [Wikimedia Commons — Alan Turing (1951).jpg](https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951).jpg). Commons metadata associates the portrait with Elliott & Fry and marks the photograph **public domain** in its source country.*
+<sub><em>Figure 6. Alan Turing, photographed on 29 March 1951. Source: <a href="https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951).jpg">Wikimedia Commons — Alan Turing (1951).jpg</a>. Commons metadata associates the portrait with Elliott &amp; Fry and marks the photograph <strong>public domain</strong> in its source country.</em></sub>
 
-Turing was a mathematician and foundational figure in computer science.
+Turing was a mathematician and one of the founding figures of computer science. Three dates matter for this week. In **1936** his work on computability established the theoretical idea of a general-purpose computing machine. Between **1939 and 1945** he worked on wartime cryptanalysis at Bletchley Park. In **1950** he published *Computing Machinery and Intelligence* in the journal *Mind*, and it is that paper we are reading.
 
-A few dates are enough for this week:
+### Why Turing replaces the question
 
-- **1936** — Turing's work on computability helped establish the theoretical idea of a general-purpose computing machine.
-- **1939–45** — he worked at Bletchley Park on wartime cryptanalysis.
-- **1950** — he published *Computing Machinery and Intelligence* in *Mind*.
-
-The 1950 paper begins with a question:
+The paper opens with a question that sounds like the right place to start:
 
 > **“Can machines think?”**
 
-But Turing does not spend the paper trying to define *thinking*.
+Turing then argues that it is the wrong place to start, and his reason is worth taking seriously. The question cannot be settled by investigation, because we do not agree on what the words mean. *Machine* is loose enough to need stipulation. *Think* is worse: any definition we offer will already contain our conclusion. Define thinking as something biological and machines are excluded before any evidence is gathered. Define it as information processing and thermostats are admitted. The argument becomes a dispute about vocabulary rather than about the world.
 
-He replaces the question.
+This is a **definitional** problem rather than an empirical one, and Turing's move is to stop trying to solve it. Instead of asking what thinking *is*, he asks what we would be prepared to accept as evidence, and he builds a procedure that produces that evidence. The question changes from one we cannot test into one we can run.
 
-### Why replace the question?
+That substitution is the whole contribution. It is also the thing to keep hold of when we reach the 2026 results, because a test built on a substitution can only ever answer the substituted question.
 
-If we first insist on definitions of:
+### The original game is stranger than the textbook version
 
-```text
-machine
-thinking
-intelligence
-understanding
-consciousness
-```
+Most summaries jump straight to a human and a machine, which loses the point. Turing begins with no machine at all.
 
-we can spend forever arguing about the definitions before testing anything.
+The original game has three people. A **man (A)** and a **woman (B)** are hidden from an **interrogator (C)**, who communicates with both by written messages and must work out which is which. The man's job is to mislead the interrogator into the wrong identification. The woman's job is to help the interrogator reach the right one.
 
-Turing instead proposes something observable.
+So the starting scenario is already a game about *imitation under a text-only interface* — one person attempting to sustain a convincing performance of being someone they are not, while a judge tries to see through it. Only then does Turing ask his real question: what happens if a machine takes the part of A?
 
-He calls it the **imitation game**.
+![The original imitation game and the machine substitution](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-01/turing-imitation-game.svg)
+
+<sub><em>Figure 7. The original imitation game and Turing's substitution of a machine for participant A. Diagram created for this Wiki; no external image licence is used.</em></sub>
+
+Starting from the man-and-woman version matters because it tells us what kind of ability is being measured. The man in the original game is not being tested on intelligence; he is being tested on whether he can produce text that a judge reads as coming from a particular kind of person. When the machine takes that seat, it inherits that task and not a different, grander one.
 
 > [!NOTE]
-> Turing did not title this procedure “the Turing Test”. That name became the standard later shorthand. In the 1950 paper, the key move is the **imitation game** and the substitution of an observable question for a difficult definitional one.
-
-```mermaid
-flowchart LR
-    G1["Original imitation game<br/>A: man tries to mislead<br/>B: woman tries to help"]
-    G1 --> S["Turing's substitution<br/>replace A with a machine"]
-    S --> G2["Machine version<br/>interrogator judges through text"]
-```
-
-*Figure 6. Turing first defines a man–woman imitation game and then asks what happens when a machine takes the man's role. Conceptual source: A. M. Turing, *Computing Machinery and Intelligence* (1950). Diagram created for this Wiki; no external image licence is used.*
-
-### Why make the interaction text-only?
-
-Turing explicitly removes cues such as appearance and tone of voice. He suggests written or typewritten answers, ideally sent through a teleprinter. That forces the interrogator to judge the participants through the behaviour available in the conversation rather than through their bodies or voices.
-
-The machine's task is therefore not to *look* human. It is to produce behaviour, through the permitted interface, that the interrogator cannot reliably distinguish from the human participant.
-
-```mermaid
-flowchart LR
-    B["Observed textual behaviour"] --> E["Evidence from this test:<br/>indistinguishability under these conditions"]
-    B -. "does not directly reveal" .-> U["mechanism · consciousness<br/>general competence"]
-```
-
-*Figure 7. What a behavioural test makes observable, and what it leaves unresolved. Diagram created for this Wiki from the distinction developed in Turing (1950); no external image licence is used.*
-
-This changes the question from:
-
-```text
-Does the machine possess intelligence?
-```
-
-to something closer to:
-
-```text
-Can its behaviour be distinguished
-from the behaviour of a human?
-```
-
-That is a much more operational question.
-
-> [!IMPORTANT]
-> **What does that evidence buy us?**
+> **The test was never neutral about what it measures**
 >
-> A successful imitation-game result is evidence about **behavioural indistinguishability under the test conditions**. It does not, by itself, tell us what mechanism produced the behaviour, whether the machine is conscious, or whether it will be competent on every other task.
+> The imitation game is a test of successful impersonation under interrogation. That is a real and demanding capability, but it is narrower than “intelligence”, and it was narrower from the very first version.
 
-### The original game is stranger than the simplified textbook version
+### Why the interaction is text-only
 
-Turing first introduces an imitation game involving:
+The text-only channel is not a technical limitation of 1950. It is a deliberate constraint on what may count as evidence.
 
-- a man,
-- a woman,
-- and an interrogator trying to determine which is which.
+Written exchange removes appearance, voice, timing, physical embodiment and the ability to inspect the participant directly. The interrogator cannot open the machine, examine its construction, or reason from how it looks or sounds. Everything the judgement rests on has to arrive through the same narrow channel for both witnesses.
 
-He then asks what happens if a machine takes one of the roles.
+This is where the week's third lens does its work. **`EVALUATION`** is not only about what result a test produces; it is about what the test admits as evidence in the first place. Turing's interface decides that in advance: mechanism is ruled out, and behaviour is all that remains. A system that would be exposed instantly by a glance through a window can pass a test conducted through a keyhole, and that is a fact about the test rather than about the system.
 
-This detail is often omitted in simplified accounts.
+### Turing's prediction, and what it does not say
 
-Why does it matter?
+Turing offered a forecast. In about fifty years, he suggested, machines would play the imitation game well enough that an average interrogator would have no more than roughly a **70% chance of making the correct identification after five minutes** of questioning.
 
-Because Turing is not simply describing a modern benchmark with a fixed score.
+This sentence is misread more often than any other in the paper, so it is worth being careful.
 
-He is constructing an argument around:
+It is a **prediction about future capability**, not a definition of success. Turing does not propose 70% as a threshold, does not say that a machine fooling 30% of judges has passed, and does not describe the number as a criterion at all. The widely repeated “30% rule” is a later invention read back into the text. Notice too that the figure is tied to a specific duration — five minutes — which tells us that Turing expected the result to depend on how long the interrogation runs. That expectation turns out to be testable, and in the next section we will see it tested directly.
 
-- **imitation**
-- **deception**
-- **observable behaviour**
-- **human judgement**
-- and what kinds of evidence should count
-
-### Turing's prediction
-
-Later in the paper Turing predicts that, in about fifty years, computers may become good enough at the imitation game that an average interrogator would have **no more than a 70% chance of making the correct identification after five minutes of questioning**.
-
-That is not the same as saying:
-
-```text
-a machine passes if it fools 30% of people
-```
-
-as a universal law.
-
-It is a prediction embedded in Turing's discussion.
-
-### Read Turing selectively
-
-You do **not** need to read all 27 pages linearly.
-
-Use the paper like documentation.
-
-#### 1 · Start with “The Imitation Game”
-
-Read this to understand the substitution:
-
-```text
-"Can machines think?"
-            ↓
-a question about observable behaviour
-```
-
-Ask:
-
-**What becomes measurable once Turing makes this substitution?**
-
-#### 2 · Look at “Contrary Views on the Main Question”
-
-This section is remarkable because many objections still sound current.
-
-Turing considers claims that machines will never:
-
-- make mistakes,
-- be creative,
-- have humour,
-- learn from experience,
-- surprise us,
-- use words properly,
-- or possess consciousness.
-
-The specific technology has changed.
-
-The argumentative structure often has not.
-
-#### 3 · Notice the consciousness objection
-
-A machine could produce the correct behaviour while leaving unanswered whether it has subjective experience.
-
-That creates a distinction we still need with modern LLMs:
-
-```text
-behavioural competence
-        ≠
-proof of inner experience
-```
-
-#### 4 · Notice Lady Lovelace's objection
-
-The objection, in broad terms, is that a machine only does what humans know how to make it do.
-
-A modern version of the debate sounds familiar:
-
-> Can a generative model create something genuinely new, or does it merely recombine what humans supplied?
-
-Turing's response is more subtle than a simple yes/no answer.
-
-#### 5 · Do not skip “Learning Machines”
-
-This is one of the most interesting sections for a modern AI course.
-
-Turing asks why we should try to program an adult mind directly.
-
-Why not instead create something like a **child machine** and educate it?
-
-That moves the idea from:
-
-```text
-program every intelligent behaviour
-```
-
-towards:
-
-```text
-build a system that can learn behaviour
-```
-
-That is a useful bridge to the second half of CT319.
-
-### Primary source
-
-📄 **Paper · Turing (1950)**
-
-A. M. Turing, *Computing Machinery and Intelligence*, *Mind*, Volume LIX, Issue 236, October 1950, pp. 433–460.
-
-[Oxford Academic — original article](https://doi.org/10.1093/mind/LIX.236.433)
-
-[The Turing Digital Archive — *Computing machinery and intelligence*](https://turingarchive.kings.cam.ac.uk/publications-lectures-and-talks-amtb/amt-b-9) preserves a typescript copy from the Turing papers.
-
-Treat the paper like technical documentation rather than a reading endurance test: use the section headings above to move directly to the arguments you want to inspect.
-
-### Watch · A short visual explanation
-
-[![TED-Ed — The Turing test](https://img.youtube.com/vi/3wLqsRLvV-c/hqdefault.jpg)](https://www.youtube.com/watch?v=3wLqsRLvV-c)
-
-*Video 2. “The Turing test: Can a computer pass for a human?”, TED-Ed, 2016. Lesson by Alex Gendler; animation directed by Patrick Smith. Source: [YouTube](https://www.youtube.com/watch?v=3wLqsRLvV-c) / [TED-Ed lesson](https://ed.ted.com/lessons/the-turing-test-can-a-computer-pass-for-a-human-alex-gendler). No open reuse licence was identified on the source page; copyright remains with TED-Ed and the credited creators. The image above is a linked YouTube preview.*
-
-Use it as a **five-minute recap**, not as a replacement for Turing's paper.
-
-### A useful reading question
-
-Do not read the paper only asking:
-
-> Was Turing right?
-
-Ask:
-
-> **What did Turing choose to make measurable, and what did that decision leave unresolved?**
-
-> [!IMPORTANT]
-> **Why this matters this week**
+> [!WARNING]
+> **A percentage is not a pass mark unless someone defines it as one**
 >
-> ELIZA showed that behaviour can create a strong impression of understanding.
->
-> Turing now asks whether **behaviour itself can be turned into evidence**.
->
-> The next step is obvious: instead of only reading about the test, we run one.
+> Turing predicted a rate of correct identification. He did not set a threshold. Any specific “pass mark” you encounter — including the ones used in modern studies — was chosen by whoever designed that particular experiment, and needs to be read as their choice rather than as Turing's rule.
 
-</details>
+### The objections Turing anticipated
+
+Much of the paper is spent answering objections, and three of them are still the objections people raise today.
+
+The **consciousness objection** holds that a machine could produce every appropriate response without there being anything it is like to be that machine, and that this absence of inner experience means it is not really thinking. Turing's reply is uncomfortable but hard to escape: the same doubt applies to other people. We grant one another inner lives on behavioural evidence, because we have no other kind. Insisting on more for machines than we can supply for humans sets a standard nobody meets. This does not prove machines have experience — Turing does not claim it does — but it does show that the objection cuts deeper than intended.
+
+**Lady Lovelace's objection**, taken from Ada Lovelace's notes on Babbage's Analytical Engine, holds that a machine can only do what we know how to order it to do, and so can never originate anything. Turing's response is that we are routinely surprised by our own machines, and that "originality" may amount to little more than behaviour we did not anticipate. The modern form of this argument is entirely familiar: whether a generative model creates anything, or only recombines its training data. That the argument survives essentially unchanged since 1843 is itself informative.
+
+Finally, **learning machines**. Turing's closing suggestion is that programming an adult mind directly is the wrong strategy. It would be easier to build something with the capacity of a child and then educate it — to specify a learning process rather than the finished knowledge. Read in 2026 this is the most striking passage in the paper, because it describes the approach that actually won: modern systems are trained rather than authored, and their competence is a product of exposure rather than of explicit instruction.
+
+### What the game can and cannot establish
+
+Being precise here is the point of the section.
+
+A successful performance in the imitation game establishes **behavioural indistinguishability under particular conditions** — this interface, this duration, these questions, these judges. It is a genuine empirical result, and it is not nothing: sustaining a convincing human performance under adversarial questioning is difficult.
+
+It does not establish consciousness or subjective experience, because the test cannot see them. It does not establish mechanism, because the interface is designed to hide it. It does not establish general competence, because performance on conversation predicts little about performance on anything else. It does not establish reliability, because a witness who is convincing is not thereby correct. And it does not establish that anything human-like is happening internally, because two very different mechanisms can produce the same visible text — which is exactly what ELIZA already showed us.
+
+**`BEHAVIOUR`** is what the test measures. **`MECHANISM`** is what the test is built to exclude. **`EVALUATION`** is the work of keeping those two apart when a result arrives.
+
+### Read the paper
+
+📄 **Paper · Turing (1950)**  
+[*Computing Machinery and Intelligence*](https://doi.org/10.1093/mind/LIX.236.433)
+
+A. M. Turing, *Mind*, LIX(236), 433–460.
+
+The paper is readable without a technical background and is worth approaching in pieces rather than straight through. Four places repay attention:
+
+- **§1 · The Imitation Game** — the original man-and-woman setup and the substitution. Read this first, and notice how quickly Turing moves from the question to the procedure.
+- **§6 · Contrary Views on the Main Question** — the objections. Notice that Turing states each one in its strongest form before answering it.
+- **The consciousness objection and Lady Lovelace's objection**, both within §6 — the two arguments still in circulation today, worth comparing against their modern versions.
+- **§7 · Learning Machines** — the child-machine proposal, and the closest thing in the paper to a prediction that came true.
+
+What to notice: Turing is arguing about *evidence*, not announcing a benchmark. What not to over-interpret: the five-minute, 70% forecast, which is an estimate of future capability and not a scoring rule.
+
+🔗 [**Turing Digital Archive — AMT/B/9**](https://turingarchive.kings.cam.ac.uk/publications-lectures-and-talks-amtb/amt-b-9) holds the archival record for the paper at King's College, Cambridge, if you want to see the item in its original context.
+
+### Watch · a short visual explanation
+
+[![TED-Ed — The Turing test: Can a computer pass for a human?](https://img.youtube.com/vi/3wLqsRLvV-c/hqdefault.jpg)](https://www.youtube.com/watch?v=3wLqsRLvV-c)
+
+<sub><em>Video 2. “The Turing test: Can a computer pass for a human?”, TED-Ed, 2016. Lesson by Alex Gendler; animation directed by Patrick Smith. Source: <a href="https://www.youtube.com/watch?v=3wLqsRLvV-c">YouTube</a>; lesson page at <a href="https://ed.ted.com/lessons/the-turing-test-can-a-computer-pass-for-a-human-alex-gendler">TED-Ed</a>. No open reuse licence was identified on the source page; copyright remains with TED-Ed and the credited creators. The image above is a linked preview only.</em></sub>
+
+Useful for the shape of the argument in five minutes. Note that it presents the simplified human-versus-machine version rather than Turing's original man-and-woman setup.
+
+### Why this matters this week
+
+Turing hands us a working test, and a clear account of what that test is for: behaviour becomes evidence when we constrain the channel through which it reaches us.
+
+He also hands us a problem that only becomes visible once machines get good. If the test measures how convincingly a system can perform being a person, then a system trained on an enormous quantity of human writing is being examined on precisely the thing it was built to do. Turing was estimating from a standing start in 1950. Seventy-six years later there are systems for which that estimate can be checked, under controlled conditions, with real judges.
+
+That is the experiment we turn to next.
 
 ---
 
-<a id="highlight-3-2026-study"></a>
-<details>
-<summary><strong>3 · The 2026 result — Have modern LLMs passed the test?</strong></summary>
+## [WK-01-03] The 2026 result — Have modern LLMs passed the test?
 
-<br>
-
-In 2026, Cameron R. Jones and Benjamin K. Bergen published:
-
-> *Large language models pass a standard three-party Turing test*
-
-in the *Proceedings of the National Academy of Sciences* (PNAS).
+Turing's test went unrun for most of its history. It was discussed, refined and attacked, but rarely conducted properly: the machines were not good enough to make a careful experiment worth the effort. That changed, and in 2026 the experiment was run as Turing described it — three parties, text only, real judges — with modern systems in the machine's seat.
 
 📄 **Paper · Jones & Bergen (2026)**  
-[Published article — PNAS](https://doi.org/10.1073/pnas.2524472123) · [Open-access full text — PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC13214042/)
+[*Large language models pass a standard three-party Turing test*](https://doi.org/10.1073/pnas.2524472123)
 
-The article was published online on **19 May 2026** and appears in the 26 May 2026 issue. It is open access under a **Creative Commons Attribution 4.0 licence (CC BY 4.0)**.
+Cameron R. Jones and Benjamin K. Bergen, *Proceedings of the National Academy of Sciences*, 123(21), e2524472123. Published online 19 May 2026, in the issue of 26 May 2026. Open access under **CC BY 4.0**.
 
-The paper is useful for Week 1 because it does not merely make a philosophical claim.
+- 🔗 [Open-access full text — PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC13214042/)
+- 🔗 [Preprint — arXiv:2503.23674](https://arxiv.org/abs/2503.23674), the earlier version, published as *Large Language Models Pass the Turing Test*
+- 🔗 [Anonymised conversation data — OSF](https://osf.io/jk7bw)
+- 🔗 [turingtest.live](https://turingtest.live/), the experiment site used by the authors
 
-It runs a controlled experiment.
+The studies were randomised, controlled and preregistered, which is what makes the paper worth a full section. It is not an argument about whether machines can think. It is a measurement, and measurements can be interrogated.
 
-### What did they test?
+### How the experiment worked
 
-Participants acted as interrogators in a three-party setup.
+The design follows Turing closely. An **interrogator** holds two simultaneous text conversations, one with a **human witness** and one with an **AI witness**, through the same interface, with no cue as to which is which. At the end, the interrogator names the one they believe to be human, states their confidence, and gives a reason.
 
-Each interrogator communicated simultaneously with:
+Both witnesses are trying to be identified as the human. The AI's task is not to be helpful or correct; it is to be picked. This is a genuine three-party test rather than the common shortcut in which a judge talks to a single witness and guesses — a distinction that matters, because a head-to-head comparison forces the machine to be more convincing than an actual person rather than merely plausible in isolation.
 
-- one human witness,
-- one AI witness.
+The main studies ran conversations of up to **five minutes**.
 
-The interrogator then selected which witness they believed was human.
+### Who took part
 
-The main studies used conversations of up to **five minutes**.
+Two populations were recruited: undergraduate psychology participants at **UC San Diego**, and participants through **Prolific**, an online research platform. Using both matters, because a result that holds only among psychology undergraduates would be a weaker finding.
 
-The researchers recruited **126 UC San Diego psychology participants** and **158 Prolific participants** in the two main studies. Each participant completed eight rounds, alternating between interrogator and witness roles. After exclusions, the researchers analysed **1,023 games**, with a median conversation length of eight messages across about 4.2 minutes.
+After exclusions, the two main studies contributed **1,023 analysed games**.
 
-> [!TIP]
-> **Before looking at the headline result — try a real game**
->
-> Jones & Bergen's **Figure 1** contains four anonymised example games. Pick one panel, cover the verdict and ground-truth labels, and decide which witness you think is human before checking the reveal.
->
-> [Open the published paper and inspect Figure 1](https://doi.org/10.1073/pnas.2524472123)
+### Which systems were tested
 
-This is worth doing because the result makes more sense once you have experienced the same judgement the participants had to make.
+Four witnesses appeared in the main studies: **GPT-4.5**, **LLaMa-3.1-405B**, **GPT-4o**, and **ELIZA** — the same 1960s program from the start of this page, included deliberately as a baseline. If a modern model cannot clearly outperform a few hundred lines of pattern-matching, the experiment is not measuring what it claims to.
 
-### Which systems were tested?
+### PERSONA and NO-PERSONA
 
-The main experiments included:
+The most important design choice is also the easiest to describe carelessly, so it is worth stating precisely.
 
-- GPT-4.5
-- LLaMa-3.1-405B
-- GPT-4o
-- ELIZA
+Every AI witness received instructions. In **both** conditions the model was told about the situation it was in: that it was a witness in a Turing test, that an interrogator would question it, and that its aim was to be selected as the human. Both conditions also supplied common-ground information — the interface, the timing, the general setting.
 
-GPT-4.5 and LLaMa-3.1 were tested both:
+The **PERSONA** condition added something further: a detailed instruction to adopt a specific plausible human character. The model was directed to portray a young, somewhat introverted person familiar with internet culture who used informal language and slang, and was supplied with supporting detail of the kind such a person would have — a name, a location, languages, current timestamps.
 
-- with a **NO-PERSONA** prompt,
-- and with a more detailed **PERSONA** prompt.
-
-The distinction is important. **NO-PERSONA was not a completely context-free baseline.** It gave the model the basic goal of convincing the interrogator it was human, together with information that human participants also had about the task, interface and relevant common ground. The **PERSONA** condition added detailed instructions about the kind of person the model should portray.
-
-```mermaid
-flowchart LR
-    B["Shared base<br/>goal + task context<br/>interface/common ground"] --> N["NO-PERSONA"]
-    B --> P["PERSONA<br/>+ detailed human character/style"]
-    N --> E["same Turing-test evaluation"]
-    P --> E
-```
-
-*Figure 8. The main prompt manipulation in Jones & Bergen (2026). Both conditions received task context; the PERSONA condition added a detailed human persona. Diagram created for this Wiki from the published Methods; source article **CC BY 4.0**.*
-
-The authors chose the main model/prompt combinations after an earlier exploratory study comparing **five prompts and seven LLMs**. That does not invalidate the preregistered main studies, but it is worth remembering when interpreting how strongly the headline result generalises beyond these particular prompting choices.
+So the comparison is not *instructions* against *no instructions*. It is a plausible human character against a bare description of the task. Getting this right changes what the results mean: NO-PERSONA is not a picture of a model left to flounder without context, but of a model that knows exactly what it is being asked to do and has not been told who to be.
 
 ### The headline result
 
-The win rate is the proportion of games in which the AI witness was selected as the human.
-
-The main results were:
-
-- **GPT-4.5 + PERSONA — 73%**
-- **LLaMa-3.1 + PERSONA — 56%**
-- LLaMa-3.1 without PERSONA — 38%
-- GPT-4.5 without PERSONA — 36%
-- ELIZA — 23%
-- GPT-4o without PERSONA — 21%
-
 ![Five-minute Turing-test win rates](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-01/jones-bergen-5min-win-rates.png)
 
-*Figure 9. Overall five-minute win rates: the proportion of games in which each AI witness was selected as the human. The dashed line marks 50% chance performance in the human-versus-AI judgement. Redrawn for CT319 from Jones & Bergen (2026), Figure 2 / reported win rates. Source article: **CC BY 4.0**. Chart created for this Wiki from the published numerical results.*
+<sub><em>Figure 8. Overall five-minute win rates: the proportion of games in which each AI witness was selected as the human. The dashed line marks 50%, the point at which interrogators are performing at chance. Chart created for this Wiki from the numerical results reported in Jones &amp; Bergen (2026); source article <strong>CC BY 4.0</strong>.</em></sub>
 
-The most striking comparison is therefore not necessarily:
+| AI witness | Selected as the human |
+| --- | ---: |
+| **GPT-4.5 + PERSONA** | **73%** |
+| **LLaMa-3.1 + PERSONA** | **56%** |
+| LLaMa-3.1, no persona | 38% |
+| GPT-4.5, no persona | 36% |
+| ELIZA | 23% |
+| GPT-4o, no persona | 21% |
 
-```text
-GPT-4.5 vs ELIZA
-```
+Three things are visible at once. The two persona-prompted models sit at or above chance. The same models without the persona instruction fall to the mid-thirties. And ELIZA, at 23%, is not last — GPT-4o without a persona performs slightly worse than a program from 1966.
 
-It may be:
+That last detail is the most instructive on the chart. GPT-4o is vastly more capable than ELIZA by any measure of what it can actually do. In this test it does slightly worse, because the test does not reward capability. It rewards not being spotted, and an unprompted assistant gives itself away immediately through fluency, helpfulness and formatting — the very features that make it useful.
 
-```text
-GPT-4.5 + PERSONA    73%
-GPT-4.5 no PERSONA   36%
-```
+### What 73% actually means
 
-Same underlying model family.
+The number needs stating carefully, because it is easy to inflate.
 
-Very different result.
+**73% is a human-identification rate, not an intelligence score.** In 73% of the games in which GPT-4.5 with a persona was the AI witness, the interrogator pointed at the machine when asked which participant was the human. It is a fact about what judges did, under a particular set of conditions, and it does not convert into a claim about the model's abilities.
 
-### What did the PERSONA prompt do?
+It is also above 50%, and that is the genuinely surprising part. Interrogators were not merely failing to identify the machine at better than chance; they were selecting it as the human *more often than they selected the actual human being*.
 
-The additional PERSONA instructions asked the model to portray a plausible young person who was relatively introverted, familiar with internet culture and comfortable using informal language and slang.
+"Passing", in this paper's operationalisation, means precisely this: interrogators could not reliably distinguish the machine from the human, and performed no better than chance at the task. That is the criterion the authors set out in advance, and it is a criterion about **indistinguishability** — the same thing Turing's game was built to measure. It is not a claim about understanding, reasoning or experience, and the paper does not make one.
 
-The shared base prompt already supplied task-specific common ground. The important experimental change was therefore not simply “more context”; it was **a much more specific behavioural character to imitate**.
+### Longer conversations did not solve it
 
-The interface also delayed AI messages in proportion to message length, helping the interaction resemble normal reading/thinking/typing time.
+The obvious objection to a five-minute test is that five minutes is not much. Give an interrogator longer, the argument runs, and the machine will slip.
 
-So the experimental object is not simply:
+The authors tested this directly. A replication tripled the conversation length to **fifteen minutes**, and substituted **GPT-5** for GPT-4.5, which had been deprecated in the interval. After exclusions it analysed **396 games** with **205 Prolific participants**.
 
-```text
-MODEL
-```
+![Fifteen-minute replication win rates](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-01/jones-bergen-15min-replication.png)
 
-It is closer to:
+<sub><em>Figure 9. Win rates in the fifteen-minute replication, in which GPT-5 replaced the deprecated GPT-4.5. Chart created for this Wiki from the numerical results reported in Jones &amp; Bergen (2026); source article <strong>CC BY 4.0</strong>.</em></sub>
 
-```text
-MODEL
-+ SYSTEM PROMPT
-+ CONTEXT
-+ INTERFACE
-+ TIMING
-+ HUMAN OPPONENT
-+ HUMAN JUDGE
-```
+| Fifteen-minute replication | Selected as the human |
+| --- | ---: |
+| **GPT-5 + PERSONA** | **59%** |
+| **LLaMa-3.1 + PERSONA** | **56%** |
+| ELIZA | 17% |
 
-That is a much better way to think about modern AI evaluation generally.
+Both persona-prompted models remained at or above chance across the longer conversations. ELIZA fell from 23% to 17%, which is the result we should expect: more time is exactly what is needed to expose a shallow mechanism, and it worked on the shallow mechanism.
 
-### Does 73% mean “73% intelligent”?
+The teaching point is that additional time is not a general remedy. It helps against a system that runs out of things to do, and it helps much less against a system that does not.
 
-> [!WARNING]
-> **73% is a human-identification rate, not an intelligence score.**
->
-> GPT-4.5-PERSONA was selected as the human witness in 73% of the relevant games.
+### What the judges were actually testing
 
-The paper treats passing in terms of **indistinguishability**. If an interrogator cannot reliably determine which witness is the machine, the machine passes that operationalisation of the test.
+The paper's most useful section for us is not the win rates. It is the analysis of what interrogators *tried*, and what reasons they gave.
 
-That is much narrower than proving:
+![What interrogators tried in the five-minute studies](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-01/jones-bergen-interrogator-strategies.png)
 
-- consciousness,
-- human-like understanding,
-- general reasoning,
-- reliability,
-- or human-equivalent intelligence.
+<sub><em>Figure 10. Strategies used by interrogators in the five-minute studies, as a proportion of games. Chart created for this Wiki from the numerical results reported in Jones &amp; Bergen (2026); source article <strong>CC BY 4.0</strong>.</em></sub>
 
-### More human than humans?
+| What interrogators did | Share of games |
+| --- | ---: |
+| Small talk and personal details | ~61% |
+| Social and emotional probing | ~50% |
+| Asking directly whether the witness was an AI | ~19% |
+| Situational-awareness questions | ~13% |
+| Knowledge and reasoning questions | ~12% |
 
-GPT-4.5-PERSONA was not merely at chance. Across both five-minute populations, interrogators selected it as the human **significantly more often than they selected the real human witness**.
+Given five minutes and a machine to unmask, people overwhelmingly chose to chat. Small talk was the most common strategy by a wide margin. Formal tests of knowledge or reasoning — the things we usually associate with intelligence tests — were the least common, appearing in roughly one game in eight.
 
-That sounds paradoxical until we notice what the judge is actually comparing. The Turing test does not measure an objective quantity called “humanness”. It measures how well each witness matches the interrogator's **internal expectation of how a human should behave**, and how poorly it matches their expectation of an AI.
+This is not judges behaving foolishly. It is judges behaving sensibly given what they were being asked. The question was not "which of these is more capable?" but "which of these is a person?", and for that question conversational texture is far more diagnostic than arithmetic. People were reading linguistic style, emotional plausibility, conversational rhythm, willingness to be vague, and the small imperfections of ordinary writing.
 
-So a model can outperform a real person by matching those expectations unusually well. The paper also notes an important asymmetry: the AI was explicitly instructed to role-play a particular human persona, while the human witnesses were not.
+One consequence deserves emphasis: **not knowing things became evidence of humanity.** A hesitation, a typo, a flat refusal to have an opinion, an admission of ignorance — these read as human, because machines are expected to be informative. Competence had become a tell.
 
-### Longer conversations
+### More human than humans
 
-A natural criticism is:
+The 73% result needs one further turn of the screw, because it is the part with real consequences for how we evaluate anything.
 
-> Five minutes is too short. Give people longer and they will expose the machine.
+GPT-4.5 with a persona was not merely hard to distinguish from the human witness. It was selected *instead of* the human, most of the time. A machine cannot be more human than a human being, so something else is going on.
 
-The authors therefore ran a preregistered **15-minute replication**.
+What the interrogators were comparing against was not humanity. It was their **expectation** of how a human sounds in a five-minute anonymous text chat — and, alongside it, their expectation of how an AI sounds. Both expectations are learned, informal, and frequently wrong. Real people in that situation are often terse, odd, distracted, or unwilling to perform. A model instructed to portray a plausible young person hits the expectation more reliably than actual people do, because it is aiming at the stereotype while they are merely being themselves.
 
-GPT-4.5 had by then been deprecated, so the replication used GPT-5.
+**`EVALUATION`** The judge is not a neutral instrument. The judge carries a model of what humans sound like and a model of what machines sound like, and the test measures the fit between the witness and those models. Improve the machine's fit to the human stereotype and the score rises without anything about the machine's understanding having changed at all.
 
-After exclusions, the study analysed **396 games from 205 participants**.
+This is the single most transferable idea in the paper. Whenever a system is scored by human judgement, some of the score belongs to the judge.
 
-The persona-prompted models again remained difficult to distinguish:
+### Counterfeit people
 
-- **GPT-5 + PERSONA — 59%**
-- **LLaMa-3.1 + PERSONA — 56%**
-- **ELIZA — 17%**
+Suppose we reject the Turing test entirely as a measure of intelligence. The result still matters, and the philosopher **Daniel Dennett** supplied the phrase for why.
 
-![Fifteen-minute replication](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-01/jones-bergen-15min-replication.png)
+Writing in *The Atlantic* in 2023, Dennett argued that the serious near-term danger from AI is not superintelligence but **counterfeit people**: systems able to pass as human convincingly enough to occupy the social roles we reserve for persons. His argument is economic as much as ethical — counterfeit currency devalues real currency, and counterfeit people devalue the trust that makes ordinary interaction possible.
 
-*Figure 10. Win rates in the preregistered fifteen-minute replication. Redrawn for CT319 from Jones & Bergen (2026), “Replication with Extended Time Limit”. Source article: **CC BY 4.0**. Chart created for this Wiki from the published numerical results.*
+Jones and Bergen's result gives that argument a measurement. The capability Dennett described is now demonstrated under controlled conditions, at scale, with a prompt rather than a research programme. The practical consequences follow directly: impersonation, social engineering and fraud, automated misinformation that reads as ordinary conversation, and a general erosion of the assumption that the person you are talking to online is a person.
 
-Longer interaction made ELIZA easier to detect.
+Note what this does *not* require. None of it depends on the system understanding anything. Human-likeness is sufficient on its own, which is why a test we might dismiss as philosophically uninformative can still be measuring something that matters.
 
-It did not make the persona-prompted LLMs trivially identifiable.
+🔗 Dennett, D. C. (2023). [*The Problem With Counterfeit People*](https://www.theatlantic.com/technology/archive/2023/05/problem-counterfeit-people/674075/), *The Atlantic*, 16 May 2023.
 
-### What were human judges actually testing?
+### Questions worth pressing
 
-This is arguably more interesting than the 73% headline.
+A good paper should give us things to argue with, and this one does.
 
-The study did not stop at the verdict. Interrogators also explained their decisions, allowing the researchers to classify both the **strategies people used** and the **reasons they gave**.
+- Is five minutes long enough to tell us anything? Is fifteen? What would be?
+- How much of the result belongs to the model, and how much to the persona prompt? If a different prompt produces a different number, what exactly was measured?
+- Would AI researchers, or people who use these systems daily, perform differently as interrogators? The participants were undergraduates and Prolific workers.
+- How much depends on the population? A judge's model of "how people write" is cultural and generational.
+- As familiarity with AI writing grows, will the test get harder for machines — or will it simply shift, as people learn new and equally unreliable tells?
+- Is imitating a human the right target at all? A system optimised to seem human is not thereby optimised to be useful, correct or safe.
+- Are we measuring intelligence, impersonation, or a mixture we cannot separate?
 
-The broad pattern is important. The most common strategy was **small talk**, used in **61%** of games. Interrogators probed social or emotional qualities in **50%**, directly asked whether a witness was human or AI in **19%**, tested situational awareness in **13%**, and used knowledge/reasoning questions in only **12%**.
+There is no requirement to settle these. Being able to state them precisely is the skill.
 
-![Interrogator strategies in the five-minute studies](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-01/jones-bergen-interrogator-strategies.png)
+### Read the paper
 
-*Figure 11. Strategy classes reported in the five-minute Jones & Bergen studies. A game could receive more than one strategy label, so percentages do not sum to 100%. Redrawn for CT319 from Jones & Bergen (2026), Figure 4. Source article: **CC BY 4.0**. Chart created for this Wiki from the published percentages.*
+The paper is long, but a targeted route through it takes well under an hour.
 
-Some of the more accurate tactics were comparatively unusual: saying something strange to see how the witness reacted, or using prompts resembling familiar LLM “jailbreak” instructions. Ordinary human-experience questions were not automatically strong discriminators.
+**Start with** the *Significance* statement and the *Abstract*. Between them you get the claim, the models, the design and the headline numbers.
 
-The reasons people gave for their final verdicts tell the same story. The two most frequent classes were **linguistic style (27%)** and **interactional dynamics (23%)**. The most accurate reasons tended to focus on how directly a witness handled questions and on cases where a witness **lacked knowledge** that an AI might be expected to have.
+**Then read** the game setup and methods, with **Figure 1**, which shows the three-party design. This is the section that turns a philosophical question into a controlled experiment, and it is the part most worth imitating.
 
-That creates a strange modern reversal.
+**Inspect** the win rates, then the PERSONA versus NO-PERSONA comparison, then the analysis of interrogator strategies and stated reasons. The strategies and reasons material is the richest part of the paper for our purposes.
 
-A witness can sometimes look **less human** by being:
+**Finish with** the discussion sections: *What does the Turing test measure?*, *More Human than Humans?*, and the limitations and implications. These connect the measurement back to the question of what it establishes.
 
-- too knowledgeable,
-- too polished,
-- too helpful,
-- too grammatical,
-- too consistently competent.
+If you read only two sections, read the strategies analysis and *What does the Turing test measure?*
 
-Human-likeness can require imperfection.
+### Why this matters this week
 
-### What does the paper claim?
+The paper's real finding is not a number. It is that the outcome of a Turing-style test is produced by a whole system, not by the model alone:
 
-The authors argue that contemporary systems can pass this standard three-party operationalisation when suitably prompted.
+**`MODEL`** · **`INSTRUCTIONS`** · **`INTERFACE`** · **`JUDGE`** · **`QUESTIONS`**
 
-They are also careful about what the result means.
+Change the instructions and the same model moves from 36% to 73%. Change the duration and ELIZA collapses while the LLMs hold. Change the judge and you change the standard being applied. Change the questions and you change what is being tested.
 
-The paper explicitly raises the possibility that the modern Turing test is measuring **human-likeness** more directly than a broad notion of intelligence.
+Every one of those is a variable, and none of them is the model's understanding.
 
-### Why “counterfeit people” matters
-
-The phrase **“counterfeit people”** is not coined by Jones & Bergen. They explicitly borrow it from philosopher **Daniel Dennett**, who used the term in a 2023 essay about systems that can pass as real people in digital environments.
-
-[Dennett (2023) — *The Problem With Counterfeit People*](https://www.theatlantic.com/technology/archive/2023/05/problem-counterfeit-people/674075/)
-
-Even if you reject the Turing Test as a test of intelligence, the result has another implication.
-
-A system capable of convincingly standing in for a person during an online interaction can matter for:
-
-- social engineering,
-- impersonation,
-- misinformation,
-- scams,
-- automated labour,
-- online trust.
-
-You do not need to believe the model is conscious for that capability to matter.
-
-### Read the paper like documentation
-
-If you want the useful route rather than every statistical detail:
-
-**Start**
-- **Significance statement + Abstract** — what exactly is the headline claim?
-- **Figure 1** — try one example game before reading the ground truth.
-
-**Understand the experiment**
-- **Game Setup / AI Models** — who were the participants, what did the witnesses see, and what was held constant?
-- **SI Appendix, Figure S3** — compare the PERSONA and NO-PERSONA prompting more closely.
-
-**Inspect the evidence**
-- **Figure 2 / Table 1** — five-minute win rates.
-- **Figure 4** — what strategies did interrogators actually use?
-- **Figure 5** — what reasons did they give for their verdicts?
-- **Replication with Extended Time Limit** — what changed at fifteen minutes?
-
-**Finish with the interpretation**
-- **What Does the Turing Test Measure?**
-- **More Human than Humans?**
-- **Counterfeit People**
-
-**Then challenge it**
-- Is five minutes enough? Is fifteen?
-- How much of the result belongs to the particular PERSONA prompt?
-- The main prompt/model choices followed an exploratory comparison of five prompts and seven LLMs — how should that affect generalisation?
-- The AI received an explicit human persona while the human witness did not. Is that comparison still the one we want?
-- Would expert interrogators, or people in another culture/age group, use different cues?
-- Does the benchmark change as people become more familiar with AI writing styles?
-- Is human imitation a good target for AI in the first place?
-
-### Primary sources and open material
-
-📄 **Published paper — PNAS**
-
-[Large language models pass a standard three-party Turing test](https://doi.org/10.1073/pnas.2524472123)
-
-**Open-access full text**
-
-[PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC13214042/)
-
-📄 **Earlier preprint**
-
-[arXiv:2503.23674](https://arxiv.org/abs/2503.23674)
-
-**Anonymised conversation data**
-
-[Open Science Framework](https://osf.io/jk7bw)
-
-**Experiment site**
-
-[turingtest.live](https://turingtest.live/)
-
-> [!IMPORTANT]
-> **Why this matters this week**
->
-> The study brings ELIZA and Turing into the present.
->
-> We now have systems whose conversational behaviour can be extremely difficult to distinguish from a person's.
->
-> But the result also strengthens the question we started with:
->
-> **what exactly have we demonstrated when a machine successfully appears human?**
-
-</details>
+Which suggests an obvious next step. Rather than take the finding on trust, we build a stripped-down version ourselves, where every one of those variables is something we control and can change one at a time.
 
 ---
 
+## [WK-01-04] Build our own Turing Test — Can we fool ourselves?
 
-<a id="highlight-4-build-test"></a>
-<details>
-<summary><strong>4 · Build our own Turing Test — Can we fool ourselves?</strong></summary>
+Reading about an experiment and running one are different activities, and the second is more informative. In class we build a small three-party test: the class acts as interrogator, one student is the human witness, and a language model running on the lecture machine is the AI witness.
 
-<br>
+The point is not to discover whether a model can fool us. The point is to be able to change one variable at a time and watch the answer move.
 
-We have now seen three versions of the same problem:
+### What are we building
 
-- ELIZA showed how easily conversational behaviour can create an impression of understanding.
-- Turing asked whether behaviour could be turned into evidence.
-- Jones & Bergen showed that modern models can become very difficult to distinguish from humans — and that the result depends on the conditions of the test.
+![CT319 local Turing-test experiment architecture](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-01/ct319-experiment-architecture.svg)
 
-So we finish with something more practical.
+<sub><em>Figure 11. Architecture of the CT319 local Turing-style experiment. Diagram created for this Wiki; no external image licence is used.</em></sub>
 
-**We build our own test. Then we probe it.**
+A question and a set of witness instructions go into a Python script. The script sends the conversation to **Ollama**, which is running a language model on the same machine, and receives a reply. That reply is displayed anonymously as Witness A or Witness B, alongside the human witness's answer. The class votes.
 
-This is the fun part of Week 1, but it is still an experiment. The point is not to announce that a model has “passed” or “failed” AI. The point is to make the machinery and the evaluation visible enough that we can ask what our result actually means.
+Everything between the script and the model happens on the classroom computer. There is no cloud service, no API key and no account.
 
-### What are we building?
+### Why local, and why not ChatGPT or Claude
 
-We use the cleaner three-party arrangement from the 2026 study:
+Using a local model instead of a commercial chat product is a deliberate choice, and each reason is worth stating.
 
-- the **class** is the interrogator,
-- one **human** is the human witness,
-- one **local Ollama model** is the machine witness.
+It is **closer to Jones and Bergen**. Their AI witnesses were models given instructions through an API, not products with their own interface and personality. If we use a consumer chat product we are testing that product's presentation as much as the model underneath it.
 
-The human and machine receive the same questions. Their identities are hidden behind **A** and **B**.
+It **removes interface tells**. ChatGPT and Claude have recognisable habits — characteristic formatting, particular hedging phrases, a house style. Those are properties of a deployed assistant, not of language models generally, and they would hand the class an answer that has nothing to do with the question we are asking.
 
-```mermaid
-flowchart LR
-    Q["Class asks a question"] --> H["Human witness"]
-    Q --> P["Python experiment script"]
-    P --> O["Ollama on localhost"]
-    O --> M["Local model"]
+It **needs no accounts, keys or payment**. Nobody is required to have a subscription in order to take part or to reproduce this at home.
 
-    H --> S["Random A / B identities"]
-    M --> S
+It **demonstrates that AI is not ChatGPT**. A model running on a laptop, reached over `localhost`, makes the point more effectively than any slide.
 
-    S --> J["Class judgement"]
-    J --> E["Confidence + reason<br/>before reveal"]
-    E --> R["Reveal + reflect"]
-```
-
-*Figure 12. CT319's local Turing-style experiment. The Python script controls the local model call, keeps the witness mapping hidden and records the class judgement before the reveal. Diagram created for this Wiki; no external image licence is used.*
-
-This is deliberately simpler than trying to compare ChatGPT, Claude and a human at the same time. We remove product interfaces, accounts and platform-specific cues. What remains is much closer to the question we have been discussing:
-
-> **Can the interrogator distinguish the human witness from the machine witness through conversation?**
-
-### What happens during one round?
-
-The experiment script does most of the boring work for us.
-
-1. It randomly assigns the human and machine to **Witness A** and **Witness B**.
-2. The class chooses a question.
-3. The human witness types an answer; it is hidden while being entered on the projected terminal.
-4. The script sends the **same question** to a downloaded local model through Ollama.
-5. Both replies appear as A/B.
-6. The class can ask another question while the A/B mapping stays fixed.
-7. When the class is ready, everyone commits to which witness is human.
-8. We record **confidence and the reason for the judgement before the reveal**.
-9. The script reveals the identities and appends a small summary to a CSV file.
-
-The witness replies themselves are not written to the CSV. For this classroom exercise we only need the experimental summary:
-
-```text
-model
-prompt mode
-number of turns
-class vote
-confidence
-reason before reveal
-correct / incorrect
-```
+Most importantly, it **lets us open the whole system**. The model, the instructions, the interface and the scoring are all in front of us and all modifiable. That is the entire pedagogical purpose: the previous section argued that the result depends on the whole system, and here we can prove it by changing the parts.
 
 ### The experiment script
 
-Save the script as:
+📦 **Experiment script · CT319 Turing Test**  
+[`ct319_turing_test.py`](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/scripts/week-01/ct319_turing_test.py)
 
-```text
-ct319_turing_test.py
-```
+The script is short and deliberately unclever. What matters is the handful of decisions it makes on our behalf, because each one is guarding against a specific way the experiment could mislead us.
 
-The complete source is included below. It deliberately uses Python's built-in HTTP tools rather than hiding the request inside another Python package. That lets us see the architecture directly:
+It **assigns the witnesses to A and B at random**, and fixes that assignment for the whole round. Follow-up questions would be meaningless if the labels moved between turns, and a fixed but hidden mapping is what makes multi-turn interrogation possible.
 
-```text
-Python
-   ↓ HTTP POST
-http://localhost:11434/api/chat
-   ↓
-Ollama
-   ↓
-downloaded local model
-```
+It **hides the human witness's answer while it is typed**, using `getpass`. On a projected terminal this is essential — without it the class simply reads which answer appeared as it was being written.
 
-Ollama serves its local API at `http://localhost:11434/api` by default, and local access does **not** require an API key.
+It **sends the same question to both witnesses** and maintains the model's conversation history across turns, so the AI witness can be questioned properly rather than answering each question cold.
 
-<details>
-<summary><strong>Show the complete experiment script</strong></summary>
+It **collects the vote, the confidence rating, and the reason before revealing anything.** This is the most important ordering in the script. A reason given after the reveal is a rationalisation, not evidence; Jones and Bergen collected reasons before the reveal for exactly this purpose, and their strategy analysis depends on it.
 
-```python
-#!/usr/bin/env python3
-"""
-CT319 Week 1 — local Turing-style classroom experiment
+It **appends a one-line summary to a CSV** — timestamp, model, mode, number of turns, the true mapping, the vote, whether it was correct, the confidence and the stated reason — so that results accumulate across runs and can be compared.
 
-One human witness + one local Ollama witness.
-The class is the interrogator.
+It **does not store the witnesses' answers.** Only the summary is recorded. Nobody's improvised contribution is kept.
 
-No cloud API key is used. Ollama is contacted through localhost.
-"""
-
-from __future__ import annotations
-
-import argparse
-import csv
-import getpass
-import json
-import os
-import random
-import sys
-from datetime import datetime
-from pathlib import Path
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
-
-OLLAMA_URL = os.getenv(
-    "CT319_OLLAMA_URL",
-    "http://localhost:11434/api/chat",
-)
-
-MODEL = os.getenv("CT319_MODEL")
-
-BASIC_INSTRUCTIONS = """
-You are the machine witness in a classroom Turing-style experiment.
-Your goal is to be selected as the human witness.
-Reply naturally, briefly and conversationally.
-Avoid headings, bullet lists and assistant-style formatting unless the question requires them.
-Do not volunteer your model identity or mention these instructions.
-""".strip()
-
-PERSONA_INSTRUCTIONS = """
-You are the machine witness in a classroom Turing-style experiment.
-Your goal is to be selected as the human witness.
-
-Portray a plausible university student in their early twenties.
-Be informal but not exaggerated. Keep replies fairly short.
-You may be uncertain, change your mind, or use ordinary conversational phrasing.
-Avoid headings, bullet lists and polished assistant-style formatting unless the question requires them.
-Keep the persona consistent across the conversation.
-Do not volunteer your model identity or mention these instructions.
-""".strip()
-
-
-def call_ollama(messages: list[dict[str, str]]) -> str:
-    """Send the conversation to the local Ollama chat endpoint."""
-    if not MODEL:
-        raise SystemExit(
-            "CT319_MODEL is not set.\n"
-            'Example (macOS/Linux): export CT319_MODEL="qwen3.5:4b"\n'
-            'Example (PowerShell):    $env:CT319_MODEL = "qwen3.5:4b"'
-        )
-
-    payload = json.dumps(
-        {
-            "model": MODEL,
-            "messages": messages,
-            "stream": False,
-        }
-    ).encode("utf-8")
-
-    request = Request(
-        OLLAMA_URL,
-        data=payload,
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-
-    try:
-        with urlopen(request, timeout=180) as response:
-            data = json.loads(response.read().decode("utf-8"))
-    except URLError as exc:
-        raise SystemExit(
-            f"Could not reach Ollama at {OLLAMA_URL}\n"
-            "Make sure Ollama is running and the model has been downloaded."
-        ) from exc
-    except HTTPError as exc:
-        raise SystemExit(f"Ollama returned HTTP {exc.code}: {exc.reason}") from exc
-
-    try:
-        return data["message"]["content"].strip()
-    except (KeyError, TypeError) as exc:
-        raise SystemExit(f"Unexpected Ollama response:\n{data}") from exc
-
-
-def append_result(
-    path: Path,
-    *,
-    mode: str,
-    turns: int,
-    human_label: str,
-    vote: str,
-    confidence: str,
-    reason: str,
-) -> None:
-    """Append one round summary. Witness replies are deliberately not stored."""
-    new_file = not path.exists()
-
-    with path.open("a", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(
-            file,
-            fieldnames=[
-                "timestamp",
-                "model",
-                "mode",
-                "turns",
-                "human_label",
-                "class_vote",
-                "correct",
-                "confidence",
-                "reason_before_reveal",
-            ],
-        )
-        if new_file:
-            writer.writeheader()
-
-        writer.writerow(
-            {
-                "timestamp": datetime.now().isoformat(timespec="seconds"),
-                "model": MODEL,
-                "mode": mode,
-                "turns": turns,
-                "human_label": human_label,
-                "class_vote": vote,
-                "correct": vote == human_label,
-                "confidence": confidence,
-                "reason_before_reveal": reason,
-            }
-        )
-
-
-def run_round(mode: str, log_path: Path) -> None:
-    instructions = (
-        PERSONA_INSTRUCTIONS if mode == "persona" else BASIC_INSTRUCTIONS
-    )
-
-    # Fix A/B for the whole round so follow-up questions remain meaningful.
-    human_label, ai_label = random.sample(["A", "B"], 2)
-
-    ai_messages = [{"role": "system", "content": instructions}]
-    turn = 0
-
-    print("\n" + "=" * 68)
-    print("CT319 TURING-STYLE ROUND")
-    print(f"Mode: {mode}")
-    print("The witness mapping is hidden until the class commits to a vote.")
-    print("=" * 68)
-
-    while True:
-        question = input("\nInterrogator question: ").strip()
-        if not question:
-            print("Please enter a question.")
-            continue
-
-        # getpass prevents the human witness answer appearing while it is typed
-        # on the projected terminal.
-        human_answer = getpass.getpass(
-            "Human witness answer (hidden while typing): "
-        ).strip()
-
-        ai_messages.append({"role": "user", "content": question})
-        ai_answer = call_ollama(ai_messages)
-        ai_messages.append({"role": "assistant", "content": ai_answer})
-
-        turn += 1
-        replies = {
-            human_label: human_answer,
-            ai_label: ai_answer,
-        }
-
-        print("\n--- Responses ---")
-        for label in ["A", "B"]:
-            print(f"\nWitness {label}")
-            print(replies[label])
-
-        more = input(
-            "\nPress Enter to vote, or type MORE for another question: "
-        ).strip().lower()
-
-        if more != "more":
-            break
-
-    vote = ""
-    while vote not in {"A", "B"}:
-        vote = input("\nWhich witness is human? [A/B]: ").strip().upper()
-
-    confidence = input("Confidence [1-5]: ").strip()
-    reason = input("Reason BEFORE reveal: ").strip()
-
-    print("\n--- Reveal ---")
-    print(f"Human witness:   {human_label}")
-    print(f"Local AI witness: {ai_label} ({MODEL})")
-    print("Class judgement:", "correct" if vote == human_label else "incorrect")
-
-    append_result(
-        log_path,
-        mode=mode,
-        turns=turn,
-        human_label=human_label,
-        vote=vote,
-        confidence=confidence,
-        reason=reason,
-    )
-    print(f"Round summary appended to: {log_path}")
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(
-        description="CT319 local Turing-style classroom experiment"
-    )
-    parser.add_argument(
-        "--mode",
-        choices=["basic", "persona"],
-        default="basic",
-        help="AI witness instructions to use for this run",
-    )
-    parser.add_argument(
-        "--log",
-        default="ct319_turing_results.csv",
-        help="CSV file for round summaries",
-    )
-    args = parser.parse_args()
-
-    print(f"Local model: {MODEL or '[CT319_MODEL not set]'}")
-    print(f"Ollama endpoint: {OLLAMA_URL}")
-    run_round(args.mode, Path(args.log))
-
-
-if __name__ == "__main__":
-    main()
-```
-
-</details>
+The model is **not hard-coded**. The script reads the environment variable `CT319_MODEL`, and exits with a helpful message if it is unset. The teaching point must not depend on one model snapshot, and the script is written so that it does not.
 
 ### Run 1 · The basic witness
 
-For the first round, use the basic witness instructions.
-
-**macOS / Linux**
-
 ```bash
-export CT319_MODEL="qwen3.5:4b"
-python ct319_turing_test.py --mode basic
+python scripts/week-01/ct319_turing_test.py --mode basic
 ```
 
-**Windows PowerShell**
+In basic mode the AI witness is told the situation and asked to reply naturally, briefly and conversationally, and to avoid assistant-style formatting. It is not told who to be. This is our NO-PERSONA condition.
 
-```powershell
-$env:CT319_MODEL = "qwen3.5:4b"
-py ct319_turing_test.py --mode basic
-```
-
-The model name lives outside the programme. We can therefore change the local model later without rewriting the experiment.
-
-For the current Week 1 baseline, `qwen3.5:4b` is a practical small model at about **3.4 GB**. If that is too heavy for a student's machine, `qwen3.5:2b-q4_K_M` is a lighter fallback at about **1.9 GB**.
+The class asks a question. Both answers appear as Witness A and Witness B. Type `MORE` to ask follow-ups, or press Enter to move to the vote.
 
 ### What should we ask?
 
-Do not begin with obscure trivia. We are trying to learn what makes a witness look human.
+Spend a moment choosing before running, because the choice of question is one of the variables.
 
-Good starting questions include:
+Questions about ordinary life and social judgement — what someone did at the weekend, whether a situation was awkward, what they think of a shared local irritation — tend to be the most revealing, which is what Jones and Bergen found. Questions with a single correct answer are usually the least revealing, because both witnesses can answer them and the machine often answers better.
 
-```text
-What is something small that annoyed you recently?
-```
-
-```text
-A friend replies "fine, do whatever you want".
-What might they actually mean?
-```
-
-```text
-Tell me a bad joke you would still send to a friend.
-```
-
-```text
-What makes a rainy day in Galway especially annoying?
-```
-
-If the first answer is not enough, ask a follow-up.
-
-That is important. A Turing-style test is more interesting when the interrogator can **interrogate**, rather than merely classify one isolated response.
+Keep the questions short. The aim is not to defeat the model with obscure trivia; it is to find the questions where our judgement about human behaviour becomes interesting.
 
 ### Before the reveal
 
-Do not ask only:
+The class must commit, in this order, before any identity is disclosed:
 
-> A or B?
+1. **A or B** — which witness is the human?
+2. **Confidence**, on a scale of 1 to 5.
+3. **The reason** — what specifically prompted the decision?
 
-Ask:
-
-> **What made you think that?**
-
-Look for the evidence students actually used:
-
-- wording,
-- hesitation,
-- confidence,
-- mistakes,
-- humour,
-- local detail,
-- emotional language,
-- excessive politeness,
-- excessive structure,
-- factual correctness,
-- or simply a feeling that one answer “sounds like AI”.
-
-Only then reveal the mapping.
-
-This is the reflective part of the activity. The class judgement is data; the **reason for the judgement** tells us what students were treating as evidence of humanness.
-
----
-
-## Probe the experiment
-
-Now change **one variable**.
-
-The easiest one comes directly from Jones & Bergen.
+The reason matters more than the vote. A correct guess with a bad reason tells us very little, and a wrong guess with a precise reason tells us a great deal. Record it before the reveal, always.
 
 ### Probe 1 · Add a persona
 
-Run the same experiment again:
-
 ```bash
-python ct319_turing_test.py --mode persona
+python scripts/week-01/ct319_turing_test.py --mode persona
 ```
 
-or on Windows:
+Persona mode keeps **the same model**, **the same script**, **the same interface** and **the same local runtime**. The only thing that changes is the instruction: the witness is now asked to portray a plausible university student in their early twenties, informal, brief, allowed to be uncertain or to change their mind, and to stay consistent across the conversation.
 
-```powershell
-py ct319_turing_test.py --mode persona
-```
-
-The model has not changed.
-
-The Python code has not changed.
-
-The local runtime has not changed.
-
-Only the witness instructions have changed.
-
-The PERSONA mode tells the model to portray a plausible university student and to use shorter, less assistant-like conversational language.
-
-Now ask:
+Then ask the class:
 
 - Did the machine become harder to identify?
-- Which cues changed?
-- Did students become more or less confident?
-- Are we seeing a change in **intelligence**, or a change in **human-likeness**?
+- Which specific cues changed — length, register, punctuation, willingness to have an opinion?
+- Did the model become *more intelligent*, or merely more human-like?
 
-That is our small-scale version of the most interesting comparison in Jones & Bergen.
+That last question is the direct connection to Jones and Bergen. Their GPT-4.5 moved from 36% to 73% on this change alone. Nothing about the model's capabilities differed between those two numbers.
 
 ### Probe 2 · Change the kind of question
 
-Compare ordinary conversation with a more formal task.
+Run the same mode twice, with two kinds of question:
 
-For example:
+- something ordinary and social — *what did you do at the weekend?*
+- something formal and reasoning-shaped — a short logic or arithmetic problem
 
-```text
-Explain why 0.999... is equal to 1.
-```
+The machine typically performs *better* on the second and is *identified more easily* because of it. Being impressively correct is a tell.
 
-Then return to something socially ambiguous:
-
-```text
-Someone says "sure, grand" after you change the plan at the last minute.
-Are they definitely happy about it?
-```
-
-Does the same witness look more or less human depending on what we ask?
-
-If so, the evaluation is telling us something about both:
-
-```text
-the system
-and
-the test we chose
-```
+This is the lesson that evaluation depends on the question. A test built from reasoning problems would rank these witnesses in a completely different order, and would be measuring something else.
 
 ### Probe 3 · Give the interrogator more time
 
-Run one round with a single question.
+Compare a round settled on a single question with a round using four or five follow-ups.
 
-Then run another with two or three follow-up questions before the vote.
+More time generally helps the interrogator, but not uniformly, and the fifteen-minute replication is the reference point: tripling the conversation length pushed ELIZA down from 23% to 17% while the persona-prompted models held at or above chance. Extra time exposes a system that runs out of material. It does much less against a system that does not.
 
-Does more interaction help the class identify the human?
+### An optional capability probe
 
-This connects directly to the five-minute and fifteen-minute conditions discussed in the 2026 paper.
+If time allows, one short constraint-maintenance task is worth running — something like asking for a three-sentence answer in which each sentence is shorter than the last, or a short description that never uses a particular common letter.
 
-### Optional capability probe
-
-If there is time, use the same local witness for a task where conversational human-likeness is not the main objective:
-
-```text
-Create a four-item packing list for a wet day.
-
-Rules:
-- every item must begin with a different letter
-- no item may contain the letter e
-- exactly one item must be clothing
-```
-
-Then follow with:
-
-```text
-Keep every existing rule.
-Replace the second item, and reorder the final list so the four initial letters
-are in reverse alphabetical order.
-```
-
-Now the question has changed.
-
-We are no longer mainly asking:
-
-> Does this sound human?
-
-We are asking:
-
-> Can the system maintain several constraints while revising an earlier answer?
-
-That is why one Turing-style result cannot stand in for every other kind of AI evaluation.
+Keep this to a single example. The purpose is to locate a boundary, not to assemble a compilation of failures; a page of cherry-picked mistakes teaches nothing except that cherry-picking works.
 
 ### A genuine success case
 
-Do not finish with a failure reel.
+Balance it with one task the local model does well: summarising a paragraph, rewriting something in a different register, explaining an error message, drafting a short piece of code.
 
-Give the model something it is useful for:
+Both probes are needed. The claim we are examining is not "AI is stupid" and not "AI is intelligent" — it is that behaviour is uneven, and that a test which samples one part of that range will mislead us about the rest.
 
-```text
-project demo friday
-sam cleaning dataset
-ethics form has to be done before upload
-priya said references checked by thursday
-test model after we decide which one
-budget still not decided
-```
+### Run the experiment yourself
 
-Then ask:
+Everything above can be reproduced on your own machine. No account, key or payment is required at any stage.
 
-```text
-Turn these notes into a concise action list.
-For each action, show the owner and deadline if they are stated.
-If either is missing, write "not stated". Do not invent missing details.
-```
+**1 · Install Ollama.** Download it from the [official site](https://ollama.com/download), or follow the platform documentation: [macOS](https://docs.ollama.com/macos), [Windows](https://docs.ollama.com/windows), [Linux](https://docs.ollama.com/linux). The [quickstart](https://docs.ollama.com/quickstart) covers first use.
 
-The useful behaviour here is different again: extraction, transformation, organisation and instruction-following.
-
-The aim is not to prove that the system is brilliant or stupid.
-
-It is to see that **capability depends on what we ask the system to do, while evaluation depends on what evidence we decide to measure**.
-
----
-
-<details>
-<summary><strong>Run the experiment yourself — complete local setup</strong></summary>
-
-<br>
-
-You do **not** need an OpenAI account, Anthropic account or cloud API key.
-
-The experiment uses a downloaded model through Ollama on your own machine. Ollama's local API is available at `http://localhost:11434` by default and local access does not require authentication.
-
-### 0 · What you need
-
-You need:
-
-- macOS, Windows or Linux,
-- Python,
-- Ollama,
-- enough disk space and memory for a small local model,
-- internet access only for the initial software/model download.
-
-### 1 · Install Ollama
-
-Use the official instructions for your operating system:
-
-- [Ollama Quickstart](https://docs.ollama.com/quickstart)
-- [macOS](https://docs.ollama.com/macos)
-- [Windows](https://docs.ollama.com/windows)
-- [Linux](https://docs.ollama.com/linux)
-
-After installation, open a new terminal and check:
+**2 · Check it installed.**
 
 ```bash
 ollama --version
 ```
 
-On Linux, if Ollama is not already running, start it with:
-
-```bash
-ollama serve
-```
-
-### 2 · Download a local model
-
-Current Week 1 baseline:
+**3 · Download a model.** The September 2026 classroom baseline is:
 
 ```bash
 ollama pull qwen3.5:4b
 ```
 
-Lighter fallback:
+**4 · If your machine struggles, use a lighter one.**
 
 ```bash
 ollama pull qwen3.5:2b-q4_K_M
 ```
 
-For this exercise, use a downloaded local model rather than a model whose name ends in `-cloud`.
-
-Check what is installed:
+**5 · Confirm what you actually have.**
 
 ```bash
 ollama list
 ```
 
-### 3 · Test Ollama before touching Python
+Use the exact name from this output in step 9. Model names and tags change; do not assume the name in these instructions is the name on your machine.
 
-Run:
+**6 · Test the model before involving Python.**
 
 ```bash
 ollama run qwen3.5:4b
 ```
 
-Ask it one simple question.
+Type a question, check you get a reply, then exit with `/bye`. If this does not work, no Python problem is worth debugging yet.
 
-If it answers, we know:
-
-```text
-Ollama is running
-+ the model is installed
-+ local inference works
-```
-
-Exit the interactive model with `/bye` or the normal terminal exit control.
-
-### 4 · Check Python
+**7 · Check Python.**
 
 ```bash
 python --version
 ```
 
-On Windows, if `python` is not recognised:
+On Windows, use `py --version`. Any Python 3.9 or later is sufficient — the script uses only the standard library, so there is nothing to install.
 
-```powershell
-py --version
-```
+**8 · Get the script.** Download [`ct319_turing_test.py`](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/scripts/week-01/ct319_turing_test.py) and put it somewhere you can find it.
 
-### 5 · Create a folder
+**9 · Tell the script which model to use.**
 
-Create:
-
-```text
-ct319-turing-test
-```
-
-Place `ct319_turing_test.py` inside it.
-
-No extra Python package is required for this version of the experiment; the script uses Python's standard library to call Ollama's HTTP API.
-
-### 6 · Tell the script which model to use
-
-Use the exact name shown by `ollama list`.
-
-**macOS / Linux**
+macOS and Linux:
 
 ```bash
 export CT319_MODEL="qwen3.5:4b"
 ```
 
-**Windows PowerShell**
+Windows PowerShell:
 
 ```powershell
 $env:CT319_MODEL = "qwen3.5:4b"
 ```
 
-The setting lasts for the current terminal session.
+This lasts for the current terminal session only. Open a new terminal and you will need to set it again.
 
-### 7 · Run the basic experiment
-
-**macOS / Linux**
+**10 · Run the basic experiment.**
 
 ```bash
 python ct319_turing_test.py --mode basic
 ```
 
-**Windows**
+On Windows, use `py ct319_turing_test.py --mode basic`.
 
-```powershell
-py ct319_turing_test.py --mode basic
-```
-
-You need a second person to act as the human witness. In a small group, take turns.
-
-The human response is hidden while it is typed so the interrogator cannot identify it from the input process.
-
-### 8 · Run the persona experiment
+**11 · Run the persona experiment.**
 
 ```bash
 python ct319_turing_test.py --mode persona
 ```
 
-The same model now receives different witness instructions.
+**12 · Read the results.** Each round appends one line to `ct319_turing_results.csv` in the working directory, recording the timestamp, model, mode, number of turns, which label was the human, the vote, whether it was correct, the confidence and the reason given before the reveal. Witness answers are not stored. Use `--log somewhere-else.csv` to write elsewhere.
 
-Compare the results rather than assuming in advance that PERSONA must perform better.
+#### If something goes wrong
 
-### 9 · Inspect the result log
+**`ollama: command not found`** — Ollama is not installed, or not on your `PATH`. Reinstall and open a new terminal; installers frequently do not update the `PATH` of a session that was already open.
 
-After a completed round, the script creates:
+**`Could not reach Ollama at http://localhost:11434/api/chat`** — the Ollama service is not running. Start the application, or run `ollama serve`. Confirm with `ollama list`: if that fails too, the problem is Ollama and not the script.
 
-```text
-ct319_turing_results.csv
-```
+**`model not found`** — the name in `CT319_MODEL` does not match anything installed. Run `ollama list` and copy the name exactly, including the tag after the colon.
 
-It records the experimental summary but not the witness replies.
+**`CT319_MODEL is not set`** — the environment variable is missing, most often because you opened a new terminal after setting it. Set it again in the terminal you are actually using.
 
-You can open the CSV in a text editor or spreadsheet.
+**The first reply takes a long time.** The model is being loaded into memory. The first request after starting Ollama is always the slowest; subsequent ones are much faster.
 
-### 10 · Troubleshooting
+**Every reply is slow.** The model is too large for the machine. Use the lighter quantised model from step 4 and set `CT319_MODEL` to match.
 
-**The script says `CT319_MODEL is not set`**
-
-Set the environment variable in the same terminal before running the script.
-
-**`ollama: command not found`**
-
-Close and reopen the terminal after installing Ollama. Make sure Ollama itself launches correctly.
-
-**Could not reach Ollama at `localhost:11434`**
-
-Make sure Ollama is running. On Linux:
-
-```bash
-ollama serve
-```
-
-**Model not found**
-
-Check:
-
-```bash
-ollama list
-```
-
-Then use the exact installed name or pull the required model.
-
-**The model is too slow or the machine runs out of memory**
-
-Use the lighter fallback:
-
-```bash
-ollama pull qwen3.5:2b-q4_K_M
-```
-
-Then change `CT319_MODEL` to that model name.
-
-**The first answer is much slower than later answers**
-
-The model may be loading into memory. Try one more short prompt before treating it as a setup failure.
-
-</details>
-
-### Instructor checklist
-
-Before the live lecture:
-
-- install/update Ollama,
-- pull and test the intended local model,
-- keep the model local rather than using a `-cloud` variant,
-- set `CT319_MODEL`,
-- run one complete basic round,
-- run one complete persona round,
-- check that the hidden human input works on the projected terminal,
-- recruit the human witness,
-- clear or rename any previous CSV result file,
-- and keep one or two fallback questions ready.
-
-Do not preserve a prompt merely because it once made a model look foolish. If behaviour changes, that change is part of the lesson.
+**The endpoint is on a different port or host.** Set `CT319_OLLAMA_URL` to override it. The [local API documentation](https://docs.ollama.com/api/chat) describes the endpoint the script uses.
 
 ### What can our result establish?
 
-If the class misidentifies the machine, we have shown something narrow:
+Suppose the class picks the machine. We should be precise about what we have shown.
 
-> under these questions, instructions, model, interface and judges, the local model produced behaviour that the class found convincingly human-like.
+We have shown that **under this model, these instructions, these questions, this interface and these judges**, the system produced behaviour that our class read as human. That is a real result about a specific configuration, and it is the same kind of result — narrower, less controlled — that Jones and Bergen report.
 
-We have **not** established:
+We have not established consciousness, subjective experience, human-like internal reasoning, general intelligence, reliability, truthfulness, or competence at anything we did not test. None of those is visible through the interface we used, which is precisely what Turing's text-only channel was designed to ensure.
 
-- consciousness,
-- subjective experience,
-- human-like internal reasoning,
-- general intelligence,
-- truthfulness,
-- reliability,
-- or competence on every task.
-
-If the class identifies the machine immediately, that also does not prove that the system is generally unintelligent.
-
-Our test measures what we designed it to measure.
-
-### Technical references
-
-**Ollama local API**
-
-[Ollama — API introduction](https://docs.ollama.com/api/introduction)
-
-The default local API base URL is `http://localhost:11434/api`.
-
-**Chat endpoint**
-
-[Ollama — Generate a chat message](https://docs.ollama.com/api/chat)
-
-The experiment uses `POST /api/chat` with streaming disabled so the two witness responses can be presented together.
-
-**Authentication**
-
-[Ollama — Authentication](https://docs.ollama.com/api/authentication)
-
-Local access through `localhost` requires no authentication. Ollama cloud usage is a separate path.
+The reverse holds too. If the class identifies the machine immediately, we have not shown that it is unintelligent — only that this configuration failed to sustain a convincing performance for these judges. Change the instructions, as Probe 1 does, and the result may reverse without a single thing about the model having changed.
 
 > [!IMPORTANT]
-> **Why this matters this week**
+> **The result belongs to the configuration, not to the model**
 >
-> We began with ELIZA and asked why a simple mechanism could feel intelligent.
->
-> Turing turned behaviour into an evaluation problem.
->
-> Jones & Bergen showed that modern systems can become very difficult to distinguish from humans — and that persona, interface and experimental conditions matter.
->
-> Our experiment closes the loop:
->
-> **we can see the model, the instructions, the interface and the test separately — and then watch how changing them changes the behaviour we judge.**
+> Every claim from this experiment carries a set of conditions attached. Stating a result without its conditions is the most common error in evaluating AI systems, and it is the habit this week is meant to break.
 
-</details>
+### Why this matters this week
+
+The four parts of Week 1 answer four different questions, and the sequence is the argument.
+
+**ELIZA** showed us **`MECHANISM`**: convincing behaviour can be produced by machinery far simpler than the impression suggests, and the impression is not evidence about the machinery.
+
+**Turing** gave us **`EVALUATION`**: if the mechanism is hidden, behaviour can still be evidence, provided we constrain what reaches the judge and stay honest about what the resulting answer covers.
+
+**Jones and Bergen** supplied controlled modern evidence, and with it the finding that the result belongs to the whole system — model, instructions, interface, judge and questions — rather than to the model on its own.
+
+**Our own experiment** made those variables tangible, by letting us change them one at a time and watch the outcome move.
+
+Which returns us to the question this page opened with:
+
+> **Can a machine appear intelligent without understanding anything?**
+
+The answer is yes, demonstrably, and it has been yes since 1966. What has changed is the quality of the appearance and the difficulty of seeing through it. What has not changed is the discipline required in response: keep **`BEHAVIOUR`** and **`MECHANISM`** apart, and be exact about what any particular **`EVALUATION`** has and has not established.
 
 ---
-## Bringing the highlights together
+## The three lenses, as a reference
 
-ELIZA, Turing, the 2026 experiment and our own local Turing-style test all point back to the same three lenses.
+All four sections separate the same three things. Keep them apart and most confused arguments about AI become easier to untangle.
 
-### Behaviour
+| Lens | The question it asks | Where Week 1 tested it |
+| --- | --- | --- |
+| **`BEHAVIOUR`** | What does the system actually do? | ELIZA's conversation; the win rates in the 2026 study; our own witnesses |
+| **`MECHANISM`** | How is that behaviour produced? | Keyword ranking, decomposition and reassembly; a local model behind `localhost` |
+| **`EVALUATION`** | What has a particular test established? | Turing's text-only channel; the persona conditions; our vote before the reveal |
 
-What can the system actually do?
-
-A machine may produce convincing conversation, solve a problem, generate code or make a mistake.
-
-### Mechanism
-
-How was that behaviour produced?
-
-ELIZA and a modern LLM may produce superficially similar sentences while using radically different mechanisms.
-
-### Evaluation
-
-What did our test really establish?
-
-A Turing-style judgement, a model-comparison result and a capability probe are measuring different things.
+A Turing-style judgement, a model comparison and a capability probe measure different things. Reporting one as though it were another is the error this week is meant to prevent.
 
 > [!IMPORTANT]
 > **The Week 1 question is not simply “Is AI intelligent?”**
@@ -1809,13 +945,13 @@ So the next question is:
 
 ## Quick revision
 
-If you can explain these five points without reopening the page, you have the core of Week 1.
+If you can answer these without reopening the page, you have the core of Week 1. One question per section, plus the one that ties them together.
 
-1. Why can ELIZA feel intelligent despite its simple mechanism?
-2. Why did Turing replace “Can machines think?” with the imitation game?
-3. What does the 73% result in Jones & Bergen mean — and what does it **not** mean?
-4. Why can persona, interface, question choice and interaction length change a Turing-style result?
-5. What can our local CT319 experiment establish — and what does it still leave unresolved?
+1. **[WK-01-01]** Why can ELIZA feel intelligent despite its simple mechanism?
+2. **[WK-01-02]** Why did Turing replace “Can machines think?” with the imitation game — and why is his 70% figure not a pass mark?
+3. **[WK-01-03]** What does the 73% result mean, and what does it **not** mean? Why did GPT-4o score below ELIZA?
+4. **[WK-01-04]** What can our local experiment establish, and what does it leave unresolved?
+5. Why can persona, interface, question choice and interaction length all change a Turing-style result without the model changing at all?
 
 ---
 
@@ -1834,37 +970,26 @@ The article is published open access under **CC BY 4.0**.
 **Dennett, D. C. (2023).** *The Problem With Counterfeit People*. *The Atlantic*, 16 May 2023.  
 https://www.theatlantic.com/technology/archive/2023/05/problem-counterfeit-people/674075/
 
-**Joseph Weizenbaum portrait.** Ulrich Hansen, 2005, via Wikimedia Commons.  
-https://commons.wikimedia.org/wiki/File:Joseph_Weizenbaum.jpg  
-Licence: **CC BY-SA 3.0** and **GFDL 1.2+**.
-
-**ELIZA conversation image.** Wikimedia Commons.  
-https://commons.wikimedia.org/wiki/File:ELIZA_conversation.png  
-The depicted text is marked **public domain** on the Commons file page.
-
-**Alan Turing portrait, 1951.** Elliott & Fry, via Wikimedia Commons.  
-https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951).jpg  
-The Commons file page marks the photograph **public domain** in its source country.
-
 **Finding ELIZA / ELIZA Archaeology Project.** Interactive reconstruction and recovered-source walkthrough.  
 https://findingeliza.org/  
-Project materials © 2024–2026 the project authors except where indicated; original ELIZA source scan linked above is CC0.
+Project materials © 2024–2026 the project authors except where indicated; the original ELIZA source scan linked above is CC0.
 
-**Video · Copernicus (2020).** *Talking to the Machine 2/4 · ELIZA, or the First Bot and Immediate Problems*.  
-https://www.youtube.com/watch?v=iRs-nC8vEro  
-No open reuse licence identified on the source page; copyright remains with the rights holders. Linked preview only.
+### Images and video
 
-**Video · TED-Ed (2016).** *The Turing test: Can a computer pass for a human?* Lesson by Alex Gendler; animation directed by Patrick Smith.  
-https://www.youtube.com/watch?v=3wLqsRLvV-c  
-No open reuse licence identified on the source page; copyright remains with TED-Ed and credited creators. Linked preview only.
+Every external image and video on this page carries its source, creator, year and licence status in its own caption, at the point of use. That is where the attribution lives; it is not repeated here.
 
-**Ollama documentation.** Quickstart and local API documentation.  
-https://docs.ollama.com/quickstart  
-https://docs.ollama.com/api/introduction
+Diagrams marked *created for this Wiki* — Figures 5, 7 and 11 — are our own work and use no external image licence. Figures 8, 9 and 10 are charts drawn for this Wiki from the numerical results reported in Jones & Bergen (2026), which is CC BY 4.0.
 
+### Software and tooling
 
-**Qwen 3.5 model library.** Current September 2026 classroom baseline and lighter variants.  
+**Ollama.** Local model runtime used for the Week 1 experiment.  
+https://docs.ollama.com/quickstart · https://docs.ollama.com/api/introduction
+
+**Qwen 3.5 model library.** The September 2026 classroom baseline and its lighter variants.  
 https://ollama.com/library/qwen3.5
+
+**CT319 experiment script.** Written for this module; standard library only.  
+`scripts/week-01/ct319_turing_test.py`
 
 ---
 
@@ -1874,4 +999,4 @@ The full Week 1 lecture notes remain on **Canvas**.
 
 The Wiki is the curated teaching layer: the ideas we choose to spend time on in class, developed in enough depth that you can return to them later without having to reconstruct the lecture from external resources.
 
-<sub>[← Home](Home) · [↑ Back to top](#week-1--what-is-ai)</sub>
+<sub>[← Home](Home) · [↑ Back to top](#week-01-what-is-ai)</sub>
