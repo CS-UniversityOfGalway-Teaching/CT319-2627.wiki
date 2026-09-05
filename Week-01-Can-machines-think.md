@@ -55,6 +55,10 @@ ELIZA is a useful place to begin because there is a noticeable gap between **wha
 
 Joseph Weizenbaum developed ELIZA at MIT in the mid-1960s. A person could type a sentence, receive a relevant-looking response, continue the conversation and very quickly find themselves treating the program as if it were following what they meant.
 
+![Joseph Weizenbaum](https://commons.wikimedia.org/wiki/Special:FilePath/Joseph%20Weizenbaum.jpg?width=480)
+
+<sub><em>Figure 2. Joseph Weizenbaum, creator of ELIZA, photographed by Ulrich Hansen in Berlin in 2005. Source: <a href="https://commons.wikimedia.org/wiki/File:Joseph_Weizenbaum.jpg">Wikimedia Commons — Joseph Weizenbaum.jpg</a>. Licence: <strong>CC BY-SA 3.0</strong> and <strong>GFDL 1.2+</strong>.</em></sub>
+
 The conversation could look surprisingly convincing.
 
 ![A conversation with ELIZA](https://commons.wikimedia.org/wiki/Special:FilePath/ELIZA%20conversation.png?width=1200)
@@ -72,19 +76,11 @@ It is:
 
 That gap is the reason ELIZA still matters.
 
----
-
 ### What were ELIZA and DOCTOR?
-
-![Joseph Weizenbaum](https://commons.wikimedia.org/wiki/Special:FilePath/Joseph%20Weizenbaum.jpg?width=480)
-
-<sub><em>Figure 2. Joseph Weizenbaum, creator of ELIZA, photographed by Ulrich Hansen in Berlin in 2005. Source: <a href="https://commons.wikimedia.org/wiki/File:Joseph_Weizenbaum.jpg">Wikimedia Commons — Joseph Weizenbaum.jpg</a>. Licence: <strong>CC BY-SA 3.0</strong> and <strong>GFDL 1.2+</strong>.</em></sub>
 
 **ELIZA** was the conversational program itself. It provided the machinery for reading a user's input, identifying useful patterns and producing a response according to a script.
 
-**DOCTOR** was one of those scripts.
-
-DOCTOR gave ELIZA the role of a non-directive psychotherapist. This became the best-known version of the program, which is why ELIZA and DOCTOR are often treated as if they were the same thing.
+**DOCTOR** was one of those scripts. DOCTOR gave ELIZA the role of a non-directive psychotherapist. This became the best-known version of the program, which is why ELIZA and DOCTOR are often treated as if they were the same thing.
 
 > [!NOTE]
 > **ELIZA ≠ DOCTOR**
@@ -95,8 +91,6 @@ DOCTOR gave ELIZA the role of a non-directive psychotherapist. This became the b
 The distinction matters because ELIZA was designed as a framework rather than as one fixed therapist. Change the script and the same underlying program could behave differently.
 
 The recovered original implementation is only about **420 lines of MAD-SLIP**, although the mechanism is more interesting than the usual description of ELIZA as simply “keyword matching”.
-
----
 
 ### Why did the therapist role work so well?
 
@@ -122,8 +116,6 @@ From a psychotherapist, it can seem entirely appropriate.
 
 This matters because ELIZA did not need a detailed model of the world to produce responses that appeared relevant in this particular setting. The conversational role did much of the work.
 
----
-
 ### Try ELIZA before looking inside
 
 A reconstruction is useful because the effect is easier to understand once you have experienced it.
@@ -140,8 +132,6 @@ While using it, pay attention to:
 - what finally makes the mechanism obvious
 
 For a reconstruction closer to the recovered 1966 program, [**Finding ELIZA**](https://findingeliza.org/) provides an interactive version alongside the original source and a walkthrough of how the responses are generated.
-
----
 
 ### What is happening underneath?
 
@@ -172,8 +162,6 @@ The mechanism combines several pieces:
 - **scripts** define the conversational role
 
 These pieces work together. Reducing ELIZA to a single phrase such as “it looks for keywords” misses much of the interesting machinery.
-
----
 
 ### From a sentence to a response
 
@@ -212,8 +200,6 @@ The response fits the conversation, but producing it does not require ELIZA to k
 It needs a rule that transforms one piece of text into another plausible piece of text.
 
 This is the central ELIZA trick: **the user's own language supplies much of the apparent meaning**.
-
----
 
 ### Look at a real DOCTOR rule
 
@@ -264,9 +250,7 @@ Nothing in this route requires ELIZA to understand the concept of people being *
 
 The response emerges from a ranked keyword, a redirect and a suitable response rule.
 
-**`MECHANISM CHECK`** A response can be relevant to a sentence without the program representing the meaning of that sentence.
-
----
+* **`MECHANISM CHECK`** A response can be relevant to a sentence without the program representing the meaning of that sentence.
 
 ### What about memory?
 
@@ -297,8 +281,6 @@ But ELIZA's memory was narrow and mechanical. The recovered implementation shows
 >
 > It does **not** mean that ELIZA maintained the kind of persistent semantic understanding that we might associate with a modern conversational system.
 
----
-
 ### Why did people find ELIZA convincing?
 
 The mechanism explains how responses were generated, but it does not completely explain why people found them convincing.
@@ -306,10 +288,9 @@ The mechanism explains how responses were generated, but it does not completely 
 The user contributes a great deal to the interaction.
 
 Human beings naturally try to interpret language, connect replies to previous statements and infer intention behind what another participant says. ELIZA could therefore provide relatively little while the user supplied much of the coherence.
-
 This tendency became known as the **ELIZA effect**: people attribute more understanding, intention or awareness to a computer system than its mechanism justifies.
 
-**`EVALUATION`** A convincing interaction tells us something about the behaviour we observed. It does not automatically tell us what the system understood internally.
+* **`EVALUATION`** A convincing interaction tells us something about the behaviour we observed. It does not automatically tell us what the system understood internally.
 
 > [!WARNING]
 > **Do not over-generalise from ELIZA**
@@ -321,8 +302,6 @@ This tendency became known as the **ELIZA effect**: people attribute more unders
 > The useful lesson is more general:
 >
 > **convincing behaviour can encourage us to infer properties that the behaviour alone does not prove.**
-
----
 
 ### Inspect the original material
 
@@ -354,8 +333,6 @@ A scan of the original MAD-SLIP source is available through Wikimedia Commons:
 
 The source scan is released under **CC0 / Public Domain Dedication**.
 
----
-
 ### Watch ELIZA in context
 
 [![Talking to the Machine — ELIZA](https://img.youtube.com/vi/iRs-nC8vEro/hqdefault.jpg)](https://www.youtube.com/watch?v=iRs-nC8vEro)
@@ -368,15 +345,9 @@ The source scan is released under **CC0 / Public Domain Dedication**.
 
 ELIZA gives us two descriptions of the same interaction:
 
-```text
-BEHAVIOUR
-"This program seems to be listening to me"
+![ELIZA behaviour and mechanism](assets/week-01/eliza-behaviour-mechanism.svg)
 
-          ↓
-
-MECHANISM
-keyword ranking + decomposition + reassembly + script
-```
+<sub><em>Figure 5. The same ELIZA interaction viewed from two levels: the behaviour experienced by the user and the mechanism producing it. Diagram created for this Wiki; no external image licence is used.</em></sub>
 
 Both descriptions can be true.
 
