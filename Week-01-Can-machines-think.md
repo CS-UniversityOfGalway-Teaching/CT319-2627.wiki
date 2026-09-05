@@ -345,7 +345,7 @@ The source scan is released under **CC0 / Public Domain Dedication**.
 
 ELIZA gives us two descriptions of the same interaction:
 
-![ELIZA behaviour and mechanism](assets/week-01/eliza-behaviour-mechanism.svg)
+![ELIZA behaviour and mechanism](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-01/eliza-behaviour-mechanism.svg)
 
 <sub><em>Figure 5. The same ELIZA interaction viewed from two levels: the behaviour experienced by the user and the mechanism producing it. Diagram created for this Wiki; no external image licence is used.</em></sub>
 
@@ -702,7 +702,7 @@ The main results were:
 - ELIZA — 23%
 - GPT-4o without PERSONA — 21%
 
-![Five-minute Turing-test win rates](assets/week-01/jones-bergen-5min-win-rates.png)
+![Five-minute Turing-test win rates](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-01/jones-bergen-5min-win-rates.png)
 
 *Figure 9. Overall five-minute win rates: the proportion of games in which each AI witness was selected as the human. The dashed line marks 50% chance performance in the human-versus-AI judgement. Redrawn for CT319 from Jones & Bergen (2026), Figure 2 / reported win rates. Source article: **CC BY 4.0**. Chart created for this Wiki from the published numerical results.*
 
@@ -794,7 +794,7 @@ The persona-prompted models again remained difficult to distinguish:
 - **LLaMa-3.1 + PERSONA — 56%**
 - **ELIZA — 17%**
 
-![Fifteen-minute replication](assets/week-01/jones-bergen-15min-replication.png)
+![Fifteen-minute replication](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-01/jones-bergen-15min-replication.png)
 
 *Figure 10. Win rates in the preregistered fifteen-minute replication. Redrawn for CT319 from Jones & Bergen (2026), “Replication with Extended Time Limit”. Source article: **CC BY 4.0**. Chart created for this Wiki from the published numerical results.*
 
@@ -810,7 +810,7 @@ The study did not stop at the verdict. Interrogators also explained their decisi
 
 The broad pattern is important. The most common strategy was **small talk**, used in **61%** of games. Interrogators probed social or emotional qualities in **50%**, directly asked whether a witness was human or AI in **19%**, tested situational awareness in **13%**, and used knowledge/reasoning questions in only **12%**.
 
-![Interrogator strategies in the five-minute studies](assets/week-01/jones-bergen-interrogator-strategies.png)
+![Interrogator strategies in the five-minute studies](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-01/jones-bergen-interrogator-strategies.png)
 
 *Figure 11. Strategy classes reported in the five-minute Jones & Bergen studies. A game could receive more than one strategy label, so percentages do not sum to 100%. Redrawn for CT319 from Jones & Bergen (2026), Figure 4. Source article: **CC BY 4.0**. Chart created for this Wiki from the published percentages.*
 
