@@ -15,13 +15,13 @@ A system may **appear** to understand a conversation without understanding it in
 
 We will examine three things in more depth: how apparently intelligent behaviour is produced, how we evaluate it, and what those evaluations actually tell us.
 
-We begin with [**ELIZA**](#highlight-1-eliza), developed by Joseph Weizenbaum in the 1960s. ELIZA is useful because its conversational behaviour can be compared directly with the relatively simple mechanism producing it.
+* We begin with [**ELIZA**](#highlight-1-eliza), developed by Joseph Weizenbaum in the 1960s. ELIZA is useful because its conversational behaviour can be compared directly with the relatively simple mechanism producing it.
 
-That leads naturally to [**Alan Turing**](#highlight-2-turing). If behaviour can create a convincing impression of intelligence, how should we decide whether that behaviour counts as evidence? Turing's *Computing Machinery and Intelligence* replaces the vague question “Can machines think?” with something that can be observed and tested.
+* That leads naturally to [**Alan Turing**](#highlight-2-turing). If behaviour can create a convincing impression of intelligence, how should we decide whether that behaviour counts as evidence? Turing's *Computing Machinery and Intelligence* replaces the vague question “Can machines think?” with something that can be observed and tested.
 
-We then bring the same problem into the present through the [**2026 Jones and Bergen Turing-test study**](#highlight-3-2026-study), where modern language models were tested against human participants under controlled conditions.
+* We then bring the same problem into the present through the [**2026 Jones and Bergen Turing-test study**](#highlight-3-2026-study), where modern language models were tested against human participants under controlled conditions.
 
-Finally, we [**build a small Turing-style experiment of our own**](#highlight-4-build-test) using a **human witness and a local language model running through Ollama**. This lets us inspect not only the result, but also the model, instructions, interface and experimental choices that produced it.
+* Finally, we [**build a small Turing-style experiment of our own**](#highlight-4-build-test) using a **human witness and a local language model running through Ollama**. This lets us inspect not only the result, but also the model, instructions, interface and experimental choices that produced it.
 
 > [!NOTE]
 > ### Why ELIZA comes before Turing
