@@ -171,7 +171,7 @@ Keep that last question. It returns when we get to ChatGPT and Claude.
 
 | | **Alan Turing (1912–1954)** |
 | --- | --- |
-| ![Alan Turing in 1951](https://commons.wikimedia.org/wiki/Special:FilePath/Alan%20Turing%20(1951).jpg?width=360) | **1936** — general-purpose computation<br>**1939–45** — wartime cryptanalysis at Bletchley Park<br>**1950** — *Computing Machinery and Intelligence* |
+| ![Alan Turing in 1951](https://commons.wikimedia.org/wiki/Special:FilePath/Alan%20Turing%20(1951).jpg?width=360) | **1936** — general-purpose computation<br>**1939–45** — cryptanalysis at Bletchley Park<br>**1950** — *Computing Machinery and Intelligence* |
 
 <sub>Alan Turing, 1951 · public-domain photograph via Wikimedia Commons.</sub>
 
@@ -189,11 +189,11 @@ You do **not** need to read *Computing Machinery and Intelligence* from beginnin
 
 | Where to look | What Turing is doing | Why it matters now |
 | --- | --- | --- |
-| **§1 · The Imitation Game** | Starts from "Can machines think?", then replaces the definition problem with an observable game. | This is the move behind the Turing Test. It also raises a broader AI question: **what should count as evidence?** |
-| **§2 · Critique of the New Problem** | Defends the substitution. Turing knows that changing the question changes what is being measured. | Passing a behavioural test is not automatically the same thing as explaining intelligence. |
-| **§6 · Contrary Views on the Main Question** | Works through objections: consciousness, mathematical limits, creativity, mistakes, humour, originality and more. | Many arguments in today's LLM debates were already recognisable in 1950. |
-| **§6 · Turing's prediction** | Predicts that an average interrogator may have only about a **70% chance of correct identification after five minutes**. | A historical benchmark to compare with modern Turing-style experiments. |
-| **§7 · Learning Machines** | Suggests that instead of directly programming an adult mind, we might build something more like a **child machine** and educate it. | A surprisingly modern bridge from *programming intelligence* to *learning intelligence*. |
+| **1 · The Imitation Game** | Starts from "Can machines think?", then replaces the definition problem with an observable game. | This is the move behind the Turing Test. It also raises a broader AI question: **what should count as evidence?** |
+| **2 · Critique of the New Problem** | Defends the substitution. Turing knows that changing the question changes what is being measured. | Passing a behavioural test is not automatically the same thing as explaining intelligence. |
+| **6 · Contrary Views on the Main Question** | Works through objections: consciousness, mathematical limits, creativity, mistakes, humour, originality and more. | Many arguments in today's LLM debates were already recognisable in 1950. |
+| **6 · Turing's prediction** | Predicts that an average interrogator may have only about a **70% chance of correct identification after five minutes**. | A historical benchmark to compare with modern Turing-style experiments. |
+| **7 · Learning Machines** | Suggests that instead of directly programming an adult mind, we might build something more like a **child machine** and educate it. | A surprisingly modern bridge from *programming intelligence* to *learning intelligence*. |
 
 ![READ](https://img.shields.io/badge/READ-595959?style=flat-square) [Turing, *Computing Machinery and Intelligence* (1950)](https://doi.org/10.1093/mind/LIX.236.433) [\[1\]](#references)
 
