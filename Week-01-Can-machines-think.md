@@ -1,6 +1,8 @@
 # Week 1 · Can machines think?
 
-[← Home](Home)  ·  **CT319 Artificial Intelligence**  ·  Week 1
+![CT319](https://img.shields.io/badge/CT319-Artificial%20Intelligence-6f42c1?style=flat-square) ![Week 1](https://img.shields.io/badge/Week-1-blue?style=flat-square) ![~18 min read](https://img.shields.io/badge/reading%20time-18%20min-informational?style=flat-square) ![Story + live test](https://img.shields.io/badge/format-story%20%2B%20live%20test-orange?style=flat-square)
+
+<sub>[← Home](Home) · **CT319 Artificial Intelligence** · Week 1</sub>
 
 > [!IMPORTANT]
 > ## This week's question
@@ -12,7 +14,7 @@
 
 ## On this page
 
-| Start | Explore | Test | Revisit |
+| 🚀 Start | 🔍 Explore | 🧪 Test | 🎯 Revisit |
 | --- | --- | --- | --- |
 | [Meet ELIZA](#1--meet-eliza) | [Alan Turing](#2--alan-turing) | [Design our test](#4--design-our-turing-test) | [Three things to remember](#9--if-you-remember-only-three-things) |
 | [Try ELIZA](#try-eliza) | [The imitation game](#3--the-imitation-game) | [CT319 Turing Test](#5--the-ct319-turing-test) | [Revision pack](#small-revision-pack) |
@@ -31,6 +33,7 @@ flowchart LR
 ---
 
 ## 1 · Meet ELIZA
+<sub>🤖 Origins of the illusion — MIT, 1966</sub>
 
 > **1966. No web. No large language model. No neural chatbot.**  
 > Yet ELIZA could still make people feel that a computer was listening to them.
@@ -106,15 +109,13 @@ Do not deliberately try to break it immediately. Have an ordinary conversation f
 ---
 
 ## 2 · Alan Turing
+<sub>🧑‍💻 The question behind the question</sub>
 
 |  |  |
 | --- | --- |
-| ![Alan Turing in 1951](https://commons.wikimedia.org/wiki/Special:FilePath/Alan%20Turing%20(1951).jpg?width=360) | **Alan Turing (1912–1954)**  
-**1936** — general-purpose computation  
-**1939–45** — wartime cryptanalysis at Bletchley Park  
-**1950** — *Computing Machinery and Intelligence* |
+| ![Alan Turing in 1951](https://commons.wikimedia.org/wiki/Special:FilePath/Alan%20Turing%20(1951).jpg?width=360) | **Alan Turing (1912–1954)**<br>**1936** — general-purpose computation<br>**1939–45** — wartime cryptanalysis at Bletchley Park<br>**1950** — *Computing Machinery and Intelligence* |
 
-*Alan Turing, 1951. Public-domain photograph via Wikimedia Commons.*
+<sub>Alan Turing, 1951 · public-domain photograph via Wikimedia Commons.</sub>
 
 Turing is one of the foundational figures of modern computer science and a central figure in the early intellectual history of artificial intelligence.
 
@@ -133,6 +134,7 @@ He proposes a game.
 ---
 
 ## 3 · The imitation game
+<sub>🎭 Turing's proposal</sub>
 
 ```mermaid
 flowchart TB
@@ -181,6 +183,7 @@ Turing suggested that, around fifty years later, an average interrogator might h
 ---
 
 ## 4 · Design our Turing Test
+<sub>🧪 Decide the evidence before you collect it</sub>
 
 Before we ask ChatGPT or Claude anything, we need to decide what would count as evidence.
 
@@ -218,6 +221,7 @@ Keep proposed questions short. The goal is **not** to defeat the models with obs
 ---
 
 ## 5 · The CT319 Turing Test
+<sub>🕵️ Live classroom experiment</sub>
 
 Our classroom version uses **three witnesses**.
 
@@ -259,6 +263,7 @@ Look for the cues you instinctively trust:
 ---
 
 ## 6 · A modern reality check
+<sub>📊 What a 2026 study actually found</sub>
 
 In 2026, a preregistered study published in *Proceedings of the National Academy of Sciences* reported results from three-party Turing tests involving modern language models.
 
@@ -304,6 +309,7 @@ It does not by itself establish:
 ---
 
 ## 7 · Passing is not the end of the argument
+<sub>🧩 Behaviour vs. mechanism</sub>
 
 Suppose ChatGPT or Claude fools most of the class.
 
@@ -333,6 +339,7 @@ We are not looking for internet party tricks or stale “gotchas”. We are look
 ---
 
 ## 8 · Watch one short explanation
+<sub>🎬 Optional · ~5 min</sub>
 
 [![TED-Ed · The Turing test — Can a computer pass for a human?](https://img.youtube.com/vi/3wLqsRLvV-c/hqdefault.jpg)](https://www.youtube.com/watch?v=3wLqsRLvV-c)
 
@@ -344,6 +351,7 @@ Use this as a quick revision route rather than another compulsory lecture.
 ---
 
 ## 9 · If you remember only three things
+<sub>🎯 The exam-worthy summary</sub>
 
 |  | Take-home idea |
 | --- | --- |
@@ -354,6 +362,7 @@ Use this as a quick revision route rather than another compulsory lecture.
 ---
 
 ## 10 · One question to keep
+<sub>❓ No supplied answer</sub>
 
 > # If a machine behaves intelligently enough to convince us, how much should we care about what is happening underneath?
 
@@ -363,7 +372,8 @@ We will keep returning to the tension between **behaviour, mechanism and evaluat
 
 ---
 
-# Small revision pack
+## Small revision pack
+<sub>📚 Five ways to revise, ranked by time</sub>
 
 | Type | Time | Resource |
 | --- | ---: | --- |
@@ -380,6 +390,7 @@ We will keep returning to the tension between **behaviour, mechanism and evaluat
 ---
 
 ## Formal lecture material
+<sub>🎓 Slides live elsewhere</sub>
 
 The formal **Week 1 lecture slides and notes are on Canvas**. This Wiki page is the companion for the story, experiment, discussion and revision material.
 
