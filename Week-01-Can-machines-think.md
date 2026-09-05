@@ -12,12 +12,10 @@ This gives us the central question for Week 1:
 
 > **Can a machine appear intelligent without understanding anything?**
 
-The wider **Introduction to AI** material is available on Canvas. The Wiki focuses on a narrower thread that we will examine in more depth: how apparently intelligent behaviour is produced, how we evaluate it, and what those evaluations actually tell us.
+We will examine in more depth: (1) how apparently intelligent behaviour is produced, (2) how we evaluate it, and (3) what those evaluations actually tell us.
 
 We begin with **ELIZA**, developed by Joseph Weizenbaum in the 1960s. ELIZA is useful because its conversational behaviour can be compared directly with the relatively simple mechanism producing it.
-
 That leads naturally to **Alan Turing**. If behaviour can create a convincing impression of intelligence, how should we decide whether that behaviour counts as evidence? Turing's *Computing Machinery and Intelligence* replaces the vague question “Can machines think?” with something that can be observed and tested.
-
 We then bring the same problem into the present through the **2026 Jones and Bergen Turing-test study**, where modern language models were tested against human participants under controlled conditions.
 
 Finally, we build a small Turing-style experiment of our own using a **human witness and a local language model running through Ollama**. This lets us inspect not only the result, but also the model, instructions, interface and experimental choices that produced it.
