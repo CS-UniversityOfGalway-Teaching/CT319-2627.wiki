@@ -1013,10 +1013,4 @@ If you can answer these without reopening the page, you have the core of Week 1.
 
 ---
 
-## Formal lecture material
-
-The full Week 1 lecture notes remain on **Canvas**.
-
-The Wiki is the curated teaching layer: the ideas we choose to spend time on in class, developed in enough depth that you can return to them later without having to reconstruct the lecture from external resources.
-
 <sub>[← Home](Home) · [↑ Back to top](#week-01-what-is-ai)</sub>
