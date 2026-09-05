@@ -1,1017 +1,1451 @@
-# Can a machine appear intelligent without understanding anything?
+# Week 1 · What is AI?
 
-This week, we are going to **test that question rather than just talk about it**.
+## Can a machine appear intelligent without understanding anything?
 
-We begin with **ELIZA**, a chatbot built in the 1960s that could make a conversation feel surprisingly convincing despite using very simple rules. From there, we go back to **Alan Turing** and his famous question: *Can machines think?*
+The formal Week 1 lecture notes on Canvas introduce the wider field of artificial intelligence. This page does something different.
 
-Turing's answer was not to define intelligence. Instead, he proposed a test based on what we can actually observe.
+We are going to focus on a small number of ideas that are worth examining properly:
 
-We will then design and run our own **CT319 Turing Test**, using a human participant, ChatGPT and Claude, before comparing what happens in class with a controlled 2026 study of modern language models.
+- **ELIZA** — how little machinery is enough to create the impression of intelligence?
+- **Alan Turing** — if “intelligence” is hard to define, what should count as evidence?
+- **The CT319 Turing Test** — what would actually convince *you* that you were talking to a person?
+- **A 2026 Turing-test study** — what happens when modern language models are tested under controlled conditions?
+- **Modern LLM behaviour** — how can the same system be impressive in one moment and unexpectedly fragile in the next?
+- **A tiny LLM build** — what changes when we stop treating the model as magic and actually call one ourselves?
 
-> [!NOTE]
-> **Why start with ELIZA before Turing?**
->
-> Deliberately. It is more useful to experience how easily a machine can appear convincing **before** asking what that appearance actually proves.
+These are not six unrelated stories. They all ask us to keep three things separate:
 
-![CT319](https://img.shields.io/badge/CT319-Artificial%20Intelligence-1a1a1a?style=flat-square) ![Week 1](https://img.shields.io/badge/Week-1-595959?style=flat-square) ![Core route ~25 min](https://img.shields.io/badge/core%20route-~25%20min-8c8c8c?style=flat-square) ![Story + live test](https://img.shields.io/badge/format-story%20%2B%20live%20test-8c8c8c?style=flat-square)
-
-## Contents
-
-1. [What you should know this week](#what-you-should-know-this-week)
-2. [What is Artificial Intelligence?](#what-is-artificial-intelligence)
-3. [The foundations of AI](#the-foundations-of-ai)
-4. [A selective history of AI](#a-selective-history-of-ai)
-5. [Meet ELIZA](#meet-eliza)
-6. [Alan Turing](#alan-turing)
-7. [The imitation game](#the-imitation-game)
-8. [Designing our Turing Test](#designing-our-turing-test)
-9. [The CT319 Turing Test](#the-ct319-turing-test)
-10. [A modern reality check](#a-modern-reality-check)
-11. [Passing is not the end of the argument](#passing-is-not-the-end-of-the-argument)
-12. [How AI solves problems](#how-ai-solves-problems)
-13. [Problem representation](#problem-representation)
-14. [Farmer Jones and the river](#farmer-jones-and-the-river)
-15. [From a puzzle to state-space search](#from-a-puzzle-to-state-space-search)
-16. [Why this matters for the rest of CT319](#why-this-matters-for-the-rest-of-ct319)
-17. [Key terms](#key-terms)
-18. [Check yourself](#check-yourself)
-19. [If you remember only three things](#if-you-remember-only-three-things)
-20. [One question to keep](#one-question-to-keep)
-21. [Revision routes](#revision-routes)
-22. [Labels used on this page](#labels-used-on-this-page)
-23. [References](#references)
-24. [Further reading](#further-reading)
-25. [Formal lecture material](#formal-lecture-material)
-
-**Suggested routes.** *In class* — [Meet ELIZA](#meet-eliza) → [Alan Turing](#alan-turing) → [The imitation game](#the-imitation-game) → [CT319 Turing Test](#the-ct319-turing-test) → [2026 reality check](#a-modern-reality-check). *Build the foundations* — [What is AI?](#what-is-artificial-intelligence) → [Foundations](#the-foundations-of-ai) → [History](#a-selective-history-of-ai). *Bridge into Week 2* — [How AI solves problems](#how-ai-solves-problems) → [Problem representation](#problem-representation) → [Farmer Jones](#farmer-jones-and-the-river) → [State-space search](#from-a-puzzle-to-state-space-search). *Revise* — [Key terms](#key-terms) → [Check yourself](#check-yourself) → [Revision routes](#revision-routes).
-
-## What you should know this week
-
-By the end of Week 1, you should be able to:
-
-- explain why **AI is broader than ChatGPT or generative AI**;
-- describe several intellectual **foundations of AI** and recognise a few major milestones in its history;
-- explain the difference between **observable behaviour** and the mechanism that produces it;
-- describe **ELIZA**, Turing's **imitation game**, and what a Turing-style test can and cannot show;
-- distinguish, at a high level, between AI problems approached through **search/problem solving** and those approached through **learning from data**;
-- represent a simple problem using **states, a goal, operators and constraints**;
-- explain what the 2026 three-party Turing-test result actually measured.
-
-> [!TIP]
-> **Use this page as the closed Week 1 learning environment.**  
-> The external links are there for primary sources, videos and interactive experiences. The examinable ideas are explained here.
-
-## What is Artificial Intelligence?
-
-The original CT319 lecture deliberately starts with **more than one definition of AI**. That is useful: there is no single sentence that captures every part of the field.
-
-| Lens | Working definition | What it emphasises |
-| --- | --- | --- |
-| **Intelligence** | the ability to learn, solve problems and achieve goals | capability |
-| **McCarthy** | AI is the *science and engineering of making intelligent machines* | building intelligent systems |
-| **Intelligent-agent view** | a system perceives its environment and takes actions that increase its chance of success | perception, action and goals |
-| **CT319 working view** | computational methods that allow systems to **search, reason, learn or act** in useful ways | the techniques we will study |
-
-John McCarthy, who coined the term *artificial intelligence*, also stressed that AI does **not** have to copy biology. A machine can solve an intelligent task using a mechanism very different from the human brain [\[4\]](#references).
+**behaviour** — what the system does  
+**mechanism** — how the behaviour is produced  
+**evaluation** — what our test really demonstrates
 
 > [!IMPORTANT]
-> ### AI is not ChatGPT
+> **AI is not ChatGPT.**
 >
-> ChatGPT is one example of **generative AI**. AI also includes:
+> Search, planning, optimisation, robotics, computer vision, recommendation, classification and machine learning are all part of AI.
 >
-> `search` · `planning` · `optimisation` · `robotics` · `computer vision` · `classification` · `prediction` · `recommendation` · `game playing` · `natural-language processing`
+> Week 1 uses chatbots and language models because they make one particular question unusually easy to experience:
 >
-> CT319 covers several of these families. Modern LLMs are one part of the story, not the definition of the field.
-
-### One useful distinction
-
-A system can appear intelligent for very different reasons:
-
-- it searches a very large space of possibilities efficiently;
-- it follows encoded rules or knowledge;
-- it learns patterns from examples;
-- it optimises a numerical objective;
-- it combines several of these.
-
-That distinction matters because **similar-looking behaviour can be produced by very different mechanisms** — exactly the issue we will meet again with ELIZA and modern language models.
-
-### Where AI appears
-
-The original lecture uses applications to show that **different AI problems call for different techniques**.
-
-| Application | Typical AI ingredients |
-| --- | --- |
-| **Games** | search, heuristics, optimisation, sometimes learning |
-| **Route finding** | graph search and path planning |
-| **Transport / scheduling** | search, constraints and optimisation |
-| **Robot coordination / assembly** | planning, search, control and perception |
-| **Face recognition** | machine learning and computer vision |
-| **Autonomous vehicles** | perception, learning, planning and control |
-| **Social-network analysis** | graph methods and machine learning |
-| **Recommendation systems** | machine learning, similarity and ranking |
-| **Fraud detection** | classification and anomaly detection |
-| **Financial forecasting** | statistical and machine-learning models |
-
-> [!TIP]
-> **Do not memorise the table as if every application has one correct method.** Modern AI systems usually combine techniques. The point is to recognise the *kind of problem* being solved.
-
-## The foundations of AI
-
-AI grew out of several disciplines rather than appearing as an isolated branch of computer science.
-
-```mermaid
-flowchart TB
-    AI["Artificial Intelligence"]
-    P["Philosophy<br/>mind • knowledge • reasoning"]
-    M["Mathematics<br/>logic • probability • optimisation"]
-    C["Computer Science<br/>algorithms • computation • data"]
-    PS["Psychology<br/>learning • cognition • perception"]
-    L["Linguistics<br/>language • meaning"]
-    E["Economics<br/>utility • decisions • games"]
-    S["Social sciences<br/>people • interaction • society"]
-
-    P --> AI
-    M --> AI
-    C --> AI
-    PS --> AI
-    L --> AI
-    E --> AI
-    S --> AI
-```
-
-| Foundation | What it contributes to AI |
-| --- | --- |
-| **Philosophy** | questions about knowledge, reasoning, mind, consciousness and what intelligence means |
-| **Mathematics** | logic, probability, statistics, optimisation and formal models |
-| **Computer science** | algorithms, data structures, programming, computation and scalable systems |
-| **Psychology** | theories of learning, memory, perception, problem solving and cognition |
-| **Linguistics** | syntax, semantics and models of language |
-| **Economics** | decision-making, utility, incentives and game theory |
-| **Social sciences** | how intelligent systems interact with people, institutions and society |
-
-> [!NOTE]
-> Different AI methods inherit different pieces of this foundation. Search leans heavily on algorithms and formal problem representation. Machine learning leans heavily on statistics and optimisation. Language models pull in linguistics, probability, large-scale computing and human-generated data.
-
-## A selective history of AI
-
-The lecture slides give a broad timeline. The version below keeps the milestones that help explain **how the field changed its idea of what “intelligent” computation looked like**.
-
-```mermaid
-timeline
-    title Selected milestones in AI
-    1943 : McCulloch & Pitts publish a simplified model of artificial neurons
-    1950 : Turing publishes "Computing Machinery and Intelligence"
-    1955 : Logic Theorist begins proving mathematical theorems
-    1955 : Dartmouth proposal uses the term "artificial intelligence"
-    1956 : Dartmouth summer project helps establish AI as a research field
-    1966 : Weizenbaum publishes ELIZA
-    1973 : WABOT-1 demonstrates early full-scale humanoid robotics
-    1974 : First AI winter begins
-    1980 : Expert-system boom
-    1987 : Second AI winter begins
-    1997 : Deep Blue defeats Garry Kasparov in a match
-    2011 : IBM Watson wins Jeopardy!
-    2012 : Deep-learning breakthrough era accelerates
-    2016 : AlphaGo defeats Lee Sedol
-    2017 : Transformer architecture is introduced
-    2022 : ChatGPT brings generative AI to a mass audience
-    2026 : Modern LLMs perform strongly in controlled Turing-style tests
-```
-
-### Four milestones worth knowing
-
-**1943 — artificial neurons.** Warren McCulloch and Walter Pitts published a simplified mathematical model of neural activity. The Computer History Museum describes it as a foundational work in the development of artificial neural networks [\[5\]](#references).
-
-**1955–56 — Dartmouth.** John McCarthy, Marvin Minsky, Nathaniel Rochester and Claude Shannon proposed a summer study based on the conjecture that aspects of learning and intelligence could be described precisely enough for a machine to simulate them [\[6\]](#references). The 1956 meeting became a symbolic starting point for AI as an academic field.
-
-**1955 — Logic Theorist.** Allen Newell, Herbert Simon and J. C. Shaw began work on a program that eventually proved 38 theorems from *Principia Mathematica*. The Computer History Museum highlights its use of heuristics and the idea of **reasoning as search** — a direct bridge into the search topics that follow in CT319 [\[12\]](#references).
-
-**1973 — WABOT-1.** Waseda University completed WABOT-1, a bipedal humanoid robot able to walk, grasp objects and conduct simple conversation. This corrects the 1972 date sometimes repeated in older AI timelines: Waseda dates the completed system to **1973** [\[13\]](#references).
-
-**1997 — Deep Blue.** IBM's Deep Blue defeated reigning world chess champion Garry Kasparov in a six-game match. Deep Blue could evaluate enormous numbers of chess positions; it is an important reminder that spectacular intelligent-looking behaviour does not imply human-like cognition [\[7\]](#references).
-
-**2011 onwards — from specialised systems to modern generative AI.** IBM Watson's 2011 *Jeopardy!* win showcased large-scale natural-language question answering [\[8\]](#references). AlphaGo's 2016 victory demonstrated the power of combining search and learning [\[9\]](#references). In 2017, the Transformer architecture provided the basis for much of today's large-scale generative AI [\[10\]](#references).
-
-<details>
-<summary><strong>Gem · What about the AI winters?</strong></summary>
-
-An **AI winter** is a period when enthusiasm, investment and research funding fall after expectations outpace what the technology can actually deliver.
-
-The standard historical shorthand used in the lecture is:
-
-- **1974–1980** — first AI winter;
-- **1987–1993** — second AI winter.
-
-The dates are approximate, but the recurring lesson matters: **AI history repeatedly alternates between ambitious promises, impressive demonstrations, practical limits and renewed approaches.**
-
-That is worth remembering whenever a current AI system is described as either *the solution to everything* or *completely useless*.
-
-</details>
-
-<details>
-<summary><strong>Gem · Eugene Goostman, 2014</strong></summary>
-
-The original lecture also mentions **Eugene Goostman**, a chatbot presented as a 13-year-old boy. At a 2014 University of Reading event, it was identified as human by **33% of judges** in five-minute conversations [\[11\]](#references).
-
-The event was widely reported as the first machine to “pass the Turing Test”, but the claim was controversial. The persona itself mattered: a young non-native-English-speaking character gives plausible reasons for short answers, mistakes and gaps in knowledge.
-
-That makes Eugene a useful precursor to the 2026 result later on this page: **the persona and experimental design are part of the system being evaluated.**
-
-</details>
-
-## Meet ELIZA
-
-> **1966. No web. No large language model. No neural chatbot.**
-> Yet ELIZA could still make people feel that a computer was listening to them.
-
-ELIZA was created by **Joseph Weizenbaum at MIT in the mid-1960s** [\[2\]](#references). Its most famous script, **DOCTOR**, imitated a Rogerian psychotherapist by matching patterns in what a user typed and transforming parts of the input into a reply.
-
-![A conversation with ELIZA](https://commons.wikimedia.org/wiki/Special:FilePath/ELIZA%20conversation.png?width=1200)
-
-<sub><em>Example ELIZA conversation · public-domain text image via Wikimedia Commons.</em></sub>
-
-It is worth looking at the interface before looking at the mechanism. ELIZA is useful precisely because the *experience* comes first: a few lines of apparently responsive dialogue are enough for us to start supplying intention, empathy and understanding ourselves.
-
-### A short conversation
-
-```text
-YOU:   I am worried about my exams.
-ELIZA: Why do you say you are worried about your exams?
-
-YOU:   My revision is going badly.
-ELIZA: Tell me more about your revision.
-
-YOU:   I don't think I am ready.
-ELIZA: Why don't you think you are ready?
-```
-
-Nothing here requires ELIZA to maintain a rich model of your life, understand examinations or experience concern. Yet the conversation can still **feel** responsive.
-
-### What is ELIZA actually doing?
-
-A simplified version of the trick looks like this:
-
-```text
-IF input contains "I am X"
-THEN reply "Why do you say you are X?"
-
-IF input contains "my X"
-THEN reply "Tell me more about your X."
-
-OTHERWISE
-reply with something generic such as
-"Please go on."
-```
-
-### The ELIZA effect
-
-ELIZA separates two things that are easy to confuse:
-
-1. **the behaviour we observe**, and
-2. **the mechanism producing that behaviour**.
-
-A system can produce convincing conversational behaviour using a mechanism far simpler than the user imagines. The tendency to attribute understanding, intention or emotion to a system because of its responses is known as the **ELIZA effect**.
-
-> [!NOTE]
-> The interesting part of ELIZA is not how clever the program was. It is how readily humans supplied the missing intelligence themselves.
-
-<details>
-<summary><strong>Primary source · What did Weizenbaum actually build?</strong></summary>
-
-Weizenbaum's original paper describes a system based on **keyword-triggered decomposition rules** and **reassembly rules**. It analyses parts of the user's sentence, matches a rule, transforms the text and produces a response.
-
-That is a much more concrete description than saying ELIZA was an early form of "AI".
-
-![EXPLORE](https://img.shields.io/badge/EXPLORE-8c8c8c?style=flat-square) Open the [original source listing](https://commons.wikimedia.org/wiki/File:ORIGINAL_ELIZA_IN_MAD_SLIP.pdf) and search for the **DOCTOR** script. The interesting question is not whether the code "looks intelligent"; it is how those rules create an interaction that *feels* intelligent.
-
-Full details and the MIT archive record are in [References](#references).
-
-</details>
-
-### Try ELIZA
-
-![TRY](https://img.shields.io/badge/TRY-1a1a1a?style=flat-square) **2–3 min** · [Talk to ELIZA](https://www.masswerk.at/eliza/)
-
-Do not deliberately try to break it immediately. Have an ordinary conversation first, and notice:
-
-- When did a reply feel convincing?
-- When did the illusion begin to break?
-- Were you reacting to what ELIZA *understood*, or to what its words encouraged you to imagine?
-
-Keep that last question. It returns when we get to ChatGPT and Claude.
-
-## Alan Turing
-
-| | **Alan Turing (1912–1954)** |
-| --- | --- |
-| ![Alan Turing in 1951](https://commons.wikimedia.org/wiki/Special:FilePath/Alan%20Turing%20(1951).jpg?width=360) | **1936** — general-purpose computation<br>**1939–45** — wartime cryptanalysis at Bletchley Park<br>**1950** — *Computing Machinery and Intelligence* |
-
-<sub>Alan Turing, 1951 · public-domain photograph via Wikimedia Commons.</sub>
-
-Turing is one of the foundational figures of modern computer science and a central figure in the early intellectual history of artificial intelligence. His 1950 paper opens with a question that still sounds contemporary:
-
-> **"Can machines think?"**
-
-But Turing immediately runs into a problem. What exactly counts as a *machine*? More importantly, what exactly do we mean by *think*?
-
-Rather than spend the entire argument trying to define intelligence, **Turing changes the problem**. He proposes a game.
-
-### Reading Turing without reading all 27 pages
-
-You do **not** need to read *Computing Machinery and Intelligence* from beginning to end to get something useful from it. Navigate by section heading rather than page number — different online copies paginate differently.
-
-| Where to look | What Turing is doing | Why it matters now |
-| --- | --- | --- |
-| **1 · The Imitation Game** | Starts from "Can machines think?", then replaces the definition problem with an observable game. | This is the move behind the Turing Test. It also raises a broader AI question: **what should count as evidence?** |
-| **2 · Critique of the New Problem** | Defends the substitution. Turing knows that changing the question changes what is being measured. | Passing a behavioural test is not automatically the same thing as explaining intelligence. |
-| **6 · Contrary Views on the Main Question** | Works through objections: consciousness, mathematical limits, creativity, mistakes, humour, originality and more. | Many arguments in today's LLM debates were already recognisable in 1950. |
-| **6 · Turing's prediction** | Predicts that an average interrogator may have only about a **70% chance of correct identification after five minutes**. | A historical benchmark to compare with modern Turing-style experiments. |
-| **7 · Learning Machines** | Suggests that instead of directly programming an adult mind, we might build something more like a **child machine** and educate it. | A surprisingly modern bridge from *programming intelligence* to *learning intelligence*. |
-
-![READ](https://img.shields.io/badge/READ-595959?style=flat-square) [Turing, *Computing Machinery and Intelligence* (1950)](https://doi.org/10.1093/mind/LIX.236.433) [\[1\]](#references)
-
-One useful way to read Turing: do not ask only *"Was he right?"* Ask *"Which part of the problem did he choose to make measurable, and what did that leave unresolved?"*
-
-### Three objections Turing anticipated
-
-#### The consciousness objection
-
-A machine might behave convincingly without settling the question of whether it has an inner experience. That distinction is still central when people argue about whether an LLM "understands".
-
-#### The "various disabilities" objection
-
-Turing lists claims that machines will never be able to do things such as make mistakes, use humour, learn from experience or behave with human variety. Some of these claims look very different after decades of AI development.
-
-#### Lady Lovelace's objection
-
-The argument is that a machine can only do what we know how to order it to do. The modern version is easy to recognise: *can a generative model really create anything new, or is it merely rearranging what people put into it?*
-
-## The imitation game
-
-```mermaid
-flowchart TB
-    J[Human interrogator] -->|text only| A[Participant A]
-    J -->|text only| B[Participant B]
-    A -. hidden identity .-> H[Human]
-    B -. hidden identity .-> M[Machine]
-```
-
-The interrogator can ask questions but cannot see the participants. The job is not to inspect the machine's code, architecture or hardware. The job is simply:
-
-> **Which participant is human?**
-
-That moves the argument from *what is intelligence?* into something closer to: *can the machine produce behaviour that we judge to be indistinguishable from human behaviour?*
-
-This is the substitution that makes the whole week work. Turing moves the argument from an internal property we cannot easily define to behaviour we can actually observe.
-
-### The original three-person game
-
-Turing's 1950 paper first describes an imitation game involving a **man, a woman and an interrogator**. He then asks what happens if a machine takes one of the roles.
-
-That matters because the paper is not simply a recipe for a benchmark. It is an argument about **imitation, judgement and observable behaviour**.
-
-### Turing's prediction
-
-Turing suggested that, around fifty years later, an average interrogator might have no better than about a **70% chance of correctly identifying the machine after five minutes of questioning**.
-
-So what would *you* ask today to expose a modern machine?
-
-## Designing our Turing Test
-
-Before we ask ChatGPT or Claude anything, we need to decide what would count as evidence.
-
-### What would you ask?
-
-| Direction | What are you really testing? |
-| --- | --- |
-| **Common sense** | Ordinary situations that are rarely stated explicitly |
-| **Humour** | Social judgement, timing and interpretation |
-| **Emotion** | Convincing responses to emotional situations |
-| **Personal experience** | The texture of lived experience |
-| **Ambiguity** | Whether multiple interpretations are noticed |
-| **Reasoning** | Whether constraints can be maintained |
-| **Creativity** | Surprise rather than mere plausibility |
-| **Mistakes** | Whether imperfection makes an answer look more human |
-
-### The awkward questions
-
-- If the machine invents a convincing childhood memory, did we test **experience** or **storytelling**?
-- If it deliberately makes an arithmetic mistake, does that make it more human?
-- If it writes a good joke, did it *understand* the joke?
-- If a human gives a boring, mechanical answer, are they suddenly less intelligent?
-
-> [!WARNING]
-> The test does not just evaluate the machine. It also exposes the assumptions of the human judge.
-
-![DISCUSS](https://img.shields.io/badge/DISCUSS-1a1a1a?style=flat-square) **In class** — we choose a small number of questions and use them in the [CT319 Turing Test](#the-ct319-turing-test). Keep proposed questions short. The goal is **not** to defeat the models with obscure trivia; it is to find questions where our judgement about **human behaviour** becomes interesting.
-
-## The CT319 Turing Test
-
-Our classroom version uses **three witnesses**.
-
-```mermaid
-flowchart LR
-    Q[Class question] --> A[Witness A]
-    Q --> B[Witness B]
-    Q --> C[Witness C]
-    A --> V[Class votes]
-    B --> V
-    C --> V
-    V --> R[Reveal identities]
-```
-
-Hidden behind **A**, **B** and **C** are one **human**, **ChatGPT** and **Claude**. Every witness receives the same question, and identities stay hidden until the reveal.
-
-![LIVE](https://img.shields.io/badge/LIVE-1a1a1a?style=flat-square) **In class** — your task is to decide **which witness is human**, and then to answer the harder question: **what evidence did you use?**
-
-Look for the cues you instinctively trust:
-
-`style` · `hesitation` · `humour` · `knowledge` · `emotion` · `grammar` · `local detail` · `imperfection` · `confidence`
-
-> [!NOTE]
-> Our classroom activity is a **Turing-style experiment**, not a formal replication of Turing's original game or a controlled scientific study. Experimental design affects the answer.
-
-## A modern reality check
-
-Seventy-six years after Turing's paper, **Cameron R. Jones and Benjamin K. Bergen** ran a modern version of the three-party Turing Test with real human judges and contemporary language models. Their paper, *Large language models pass a standard three-party Turing test*, was published in **PNAS in May 2026** [\[3\]](#references). The studies were **randomised, controlled and preregistered**.
-
-This was not "ask ChatGPT a few questions and see what happens". The researchers built a controlled experiment in which an interrogator chatted **simultaneously with one human and one AI witness**, without knowing which was which, and then had to choose the human. That is close to the logic of our own classroom experiment — though their study used a strict head-to-head comparison, while our three-witness version puts ChatGPT and Claude side by side because our goal is discussion, not replication.
-
-### How the experiment worked
-
-| Design choice | What the researchers did |
-| --- | --- |
-| **Participants** | 126 UC San Diego psychology participants + 158 Prolific participants in the main studies |
-| **Interaction** | text-only, one human witness versus one AI witness |
-| **Time** | up to **5 minutes** per game |
-| **Models** | GPT-4.5, LLaMa-3.1-405B, GPT-4o and ELIZA |
-| **Judgement** | choose which witness was human, report confidence, explain the decision |
-| **Scale** | **1,023 analysed games** across the two main studies |
-| **Replication** | a later **15-minute** study tested whether longer conversations made the machines easier to spot |
-
-```mermaid
-flowchart LR
-    I[Human interrogator] -->|5 min text chat| H[Human witness]
-    I -->|same interface| A[AI witness]
-    H --> J[Which one is human?]
-    A --> J
-    J --> C[Confidence + reason]
-```
-
-### The headline result
-
-| AI witness | Selected as human |
-| --- | ---: |
-| **GPT-4.5 + PERSONA** | **73%** |
-| **LLaMa-3.1 + PERSONA** | **56%** |
-| GPT-4.5 without PERSONA | 36% |
-| LLaMa-3.1 without PERSONA | 38% |
-| ELIZA | 23% |
-| GPT-4o without PERSONA | 21% |
-
-> [!IMPORTANT]
-> **73% → 36%**
->
-> The same GPT-4.5 model moved from **36% to 73%** when given a carefully designed human-like persona.
->
-> **Evaluation is not only about the model.** Prompt, interface, context, timing and the expectations of the human judge all become part of the system being evaluated.
-
-### Why the prompt is part of the experiment
-
-The PERSONA prompt was more than telling the model to "sound human". The researchers instructed it to behave like a **young, relatively introverted person who knew internet culture and used informal language and slang**. The setup supplied contextual detail — a name, a location, languages, current timestamps, things a human participant might reasonably know — and artificial responses were delayed to imitate **reading, thinking and typing time**.
-
-Without a prompt, an LLM can fail for a trivial reason: by immediately declaring that it is an AI assistant. So the interesting question is not whether prompting "cheats". Every artificial participant is shaped by human design — ELIZA by its script, an LLM by its system prompt, a future model perhaps by fine-tuning. The paper treats the ability to **adapt behaviour when instructed** as part of the capability being tested.
-
-Keep this in mind when we run ChatGPT and Claude in class: **the prompt is part of the experimental design**.
-
-### Fifteen minutes did not make the problem disappear
-
-The same paper reports a replication — its *Replication with Extended Time Limit* section — that made conversations **three times longer** and replaced the deprecated GPT-4.5 with GPT-5. It ran **396 analysed games** with **205 Prolific participants** [\[3\]](#references).
-
-| 15-minute replication | Selected as human |
-| --- | ---: |
-| **GPT-5 + PERSONA** | **59%** |
-| **LLaMa-3.1 + PERSONA** | **56%** |
-| ELIZA | 17% |
-
-Both persona-prompted models remained difficult to distinguish from humans, while ELIZA became much easier to identify. This matters because the obvious criticism of a five-minute test is *"give me longer and I will catch it."* The replication suggests **more time alone is not enough**, at least at fifteen minutes under these conditions.
-
-### How humans actually judged
-
-The researchers did not only record who won. They also analysed **what interrogators tried** and **why** they believed someone was human.
-
-| What interrogators did | Approx. share of games |
-| --- | ---: |
-| **Small talk / personal details** | **61%** |
-| **Social and emotional probing** | **50%** |
-| Ask directly whether the witness was human | 19% |
-| Situational-awareness questions | 13% |
-| **Knowledge and reasoning questions** | **12%** |
-
-Only a small minority concentrated on the formal knowledge or reasoning abilities we usually associate with an "intelligence test". Judgements leaned heavily on **language style, conversational flow, personality, emotion and social behaviour**.
-
-One of the more revealing cues was **lack of knowledge**. A mistake, a typo or an admission of ignorance could make a witness look *more* human, because modern AI systems are expected to know too much.
-
-### Which questions actually worked
-
-Interrogators were often most accurate when they did something **unusual** — challenging how the witness handled a question, or using familiar LLM-style jailbreak instructions. Questions about ordinary human experience, or about the weather, were comparatively weak discriminators.
-
-That gives us something to test in our own experiment: **are the questions we think are "very human" actually good at distinguishing humans from machines?**
-
-### Reading the paper selectively
-
-You do **not** need to read every statistical test. If you want the important parts, use this route:
-
-| Read | Why it matters |
-| --- | --- |
-| **Significance + Abstract** | the claim, models, experimental design and headline results |
-| **Introduction — The Turing test** | why a modern interactive test may tell us something different from static AI benchmarks |
-| **Game setup / Methods** | how a seemingly philosophical question becomes an actual controlled experiment |
-| **Results — Win rates** | the 73%, 56%, 36%, 23% results and what "passing" means statistically |
-| **Results — Strategies & reasons** | arguably the best section for this week: how humans actually tried to detect AI |
-| **Discussion — What does the Turing test measure?** | the authors' distinction between **intelligence** and **human-likeness** |
-| **Discussion — Counterfeit people** | why convincing human imitation matters even if you reject the test as a measure of intelligence |
-
-### Four ideas worth taking from the paper
-
-#### 1 · Passing the test is an indistinguishability claim
-
-A model does not need to demonstrate consciousness or solve every intellectual task. In this experiment, "passing" means that human interrogators **cannot reliably distinguish it from the real human witness**. That is a narrower claim than "the model is intelligent".
-
-#### 2 · The test may now measure human-likeness more directly than intelligence
-
-The authors argue that contemporary machines are already exceptionally strong at many traditional knowledge, logic and numerical tasks, so those abilities may no longer be what people use to identify a human. Instead, social behaviour, imperfection, conversational rhythm and cultural cues become more diagnostic.
-
-**The target has moved because our idea of what machines are good at has moved.**
-
-#### 3 · Human judges are part of the benchmark
-
-The test does not produce a model score in isolation. Performance depends on:
-
-`model` · `prompt` · `human opponent` · `interrogator` · `shared culture` · `interface` · `time limit`
-
-That makes the Turing Test messy — but also more interesting than a fixed benchmark with a list of questions and predetermined answers.
-
-#### 4 · Passing has consequences even if you reject the intelligence claim
-
-The authors use the idea of **"counterfeit people"** to discuss systems that can convincingly stand in for humans during short interactions. Even if passing tells us nothing decisive about consciousness, the capacity to be mistaken for a person matters for **social engineering, misinformation, automated work and online interaction**. That gives the experiment practical significance beyond the philosophy of mind.
-
-### Questions to challenge the paper
-
-A good paper should give us things to argue with.
-
-- Is **five minutes** enough to tell us anything meaningful? What about fifteen?
-- Does a carefully engineered PERSONA prompt test the model, the prompt writer, or both?
-- Would **AI experts** perform differently from ordinary participants?
-- Does asking a machine to imitate a human test **intelligence**, or merely social mimicry?
-- Could a system become *too knowledgeable, too polite or too grammatically clean* to look human?
-- If the benchmark changes as humans learn what AI sounds like, can the Turing Test ever be a stable benchmark?
-
-> [!WARNING]
-> **Do not turn 73% into "GPT-4.5 is 73% intelligent".**
->
-> The number means GPT-4.5-PERSONA was **chosen as the human witness in 73% of the relevant games**. That is a result about human identification under a specific experimental setup — not a percentage measure of intelligence.
-
-## Passing is not the end of the argument
-
-Suppose ChatGPT or Claude fools most of the class. That is evidence of a remarkable capability.
-
-But now return to ELIZA.
-
-> **ELIZA could create the impression of understanding using simple conversational rules. Modern LLMs are vastly more capable, flexible and complex, but the same warning still matters: do not infer more about the mechanism than the behaviour actually demonstrates.**
-
-![LIVE](https://img.shields.io/badge/LIVE-1a1a1a?style=flat-square) **In class** — we run a small number of **pre-validated challenge prompts** against the same systems. We are not looking for internet party tricks or stale "gotchas", but for tasks that help us ask:
-
-- Is the answer internally consistent?
-- Did the model notice missing information?
-- Can it maintain several changing constraints?
-- Does confidence track correctness?
-- Does rewording the same problem change the result?
-
-If a challenge no longer makes a current model fail, that is useful evidence too. The purpose is to investigate the system, not to manufacture a failure.
-
-## How AI solves problems
-
-The original Week 1 material now changes gear. Once we stop asking only *“does this look intelligent?”*, we can ask a more engineering-oriented question:
-
-> **What computational process produces useful intelligent behaviour?**
-
-Two broad families appear throughout CT319.
-
-| Family | Basic idea | Typical examples |
-| --- | --- | --- |
-| **Search / problem solving** | define possible states and actions, then explore possible paths towards a goal | route finding, puzzles, scheduling, game playing |
-| **Learning from data** | expose a model to examples or observations so that useful patterns can be learned | face recognition, classification, fraud detection, recommendation, forecasting |
-
-```mermaid
-flowchart LR
-    P["AI problem"] --> Q{"What do we have?"}
-    Q -->|"Rules, actions, goal"| S["Search / reasoning"]
-    Q -->|"Examples or observations"| ML["Machine learning"]
-    S --> EX1["routes • puzzles • planning • games"]
-    ML --> EX2["recognition • prediction • recommendation"]
-```
-
-> [!NOTE]
-> **Real systems often combine both.**  
-> AlphaGo, for example, combined learned neural networks with search. “Search” and “machine learning” are therefore not rival definitions of AI; they are different families of technique.
-
-### Quick sort
-
-Which family would you reach for first?
-
-| Problem | Likely starting point |
-| --- | --- |
-| Find a path through a road network | **Search** |
-| Decide which move to make in a puzzle | **Search** |
-| Predict whether a transaction is fraudulent from past examples | **Learning** |
-| Recommend a film from user behaviour | **Learning** |
-| Schedule several jobs under constraints | **Search / optimisation** |
-| Recognise a face in an image | **Learning** |
-
-<details>
-<summary><strong>Check · why is this distinction useful?</strong></summary>
-
-Because the **representation of the problem determines the tools we can use**.
-
-If we can describe a world using states, actions and goals, search becomes possible. If the useful pattern is not explicitly known but we have examples, machine learning may be more appropriate.
-
-Later in CT319 we study both.
-
-</details>
-
-## Problem representation
-
-A recurring idea in AI is that **solving the problem starts with representing the problem properly**.
-
-The original lecture makes this point very directly:
-
-1. define the problem precisely;
-2. isolate and represent the knowledge needed to solve it;
-3. choose an appropriate problem-solving technique.
-
-A good representation should:
-
-- make important objects and relationships explicit;
-- suppress irrelevant detail;
-- expose natural constraints;
-- be **concise** enough to work with;
-- be **complete** enough that nothing essential is missing.
-
-> [!IMPORTANT]
-> **Representation is part of intelligence.**
->
-> A poor representation can make an easy problem look impossible. A good representation can turn a vague story into something an algorithm can manipulate.
-
-### States, goals and operators
-
-One useful representation is to describe the world in terms of **states**.
-
-| Term | Meaning |
-| --- | --- |
-| **State** | a description of the relevant world at one point in time |
-| **Start state** | where the problem begins |
-| **Goal state** | what a successful solution looks like |
-| **Operator / action** | a legal transformation from one state to another |
-| **Constraint** | a rule that determines which states or actions are allowed |
-| **Path** | a sequence of actions connecting states |
-
-This gives us the language needed for the Farmer Jones puzzle.
-
-## Farmer Jones and the river
-
-Farmer Jones needs to move a **wolf, a goat and a cabbage** from the south bank of a river to the north bank.
-
-His boat can carry Farmer Jones plus **one** of the three items.
-
-The constraints are:
-
-- leave the **wolf with the goat** without the farmer and the wolf eats the goat;
-- leave the **goat with the cabbage** without the farmer and the goat eats the cabbage.
-
-The names and story make the puzzle memorable, but for solving it most of those details are irrelevant.
-
-### Strip the story down to a state
-
-Represent a state as:
-
-```text
-(Farmer, Wolf, Goat, Cabbage)
-```
-
-Each object is either:
-
-```text
-S = south bank
-N = north bank
-```
-
-So:
-
-```text
-Start state = (S, S, S, S)
-Goal state  = (N, N, N, N)
-```
-
-That is already much easier for a computer to manipulate than the prose description.
-
-### Operators
-
-There are four possible kinds of move:
-
-```text
-Farmer-Takes-Self
-Farmer-Takes-Wolf
-Farmer-Takes-Goat
-Farmer-Takes-Cabbage
-```
-
-An operator is only legal when the item being carried is on the **same bank as the farmer**, and the resulting state must be safe.
-
-### Safe and unsafe states
-
-```text
-(N, N, S, S)   UNSAFE
-Farmer + wolf north; goat + cabbage left south.
-
-(N, S, S, N)   UNSAFE
-Farmer + cabbage north; wolf + goat left south.
-```
-
-The important insight is that the algorithm does not need to understand that wolves are hungry or cabbages are edible. It only needs the **constraint** describing which combinations are forbidden.
-
-### One valid solution
-
-```mermaid
-stateDiagram-v2
-    [*] --> SSSS
-    SSSS --> NSNS: Farmer takes goat
-    NSNS --> SSNS: Farmer returns alone
-    SSNS --> NNNS: Farmer takes wolf
-    NNNS --> SNSS: Farmer returns with goat
-    SNSS --> NNSN: Farmer takes cabbage
-    NNSN --> SNSN: Farmer returns alone
-    SNSN --> NNNN: Farmer takes goat
-    NNNN --> [*]
-```
-
-Written as states:
-
-```text
-(S,S,S,S)
-(N,S,N,S)
-(S,S,N,S)
-(N,N,N,S)
-(S,N,S,S)
-(N,N,S,N)
-(S,N,S,N)
-(N,N,N,N)
-```
-
-> [!TIP]
-> **Notice what changed.**
->
-> We started with a story about a farmer, a boat and hungry animals. We ended with tuples, constraints and operators.
->
-> That transformation is **problem representation**.
-
-<details>
-<summary><strong>Try it yourself · Is there only one solution?</strong></summary>
-
-No. Variations exist depending on which safe return moves you choose.
-
-The more important question is not memorising one path. It is whether you can explain:
-
-- what a state represents;
-- which states are unsafe;
-- what makes an operator legal;
-- why a solution is a path through valid states.
-
-</details>
-
-## From a puzzle to state-space search
-
-Once a problem has states and operators, we can imagine a **graph**:
-
-```mermaid
-flowchart LR
-    S["Start state"] --> A["reachable state"]
-    S --> B["reachable state"]
-    A --> C["reachable state"]
-    A --> D["reachable state"]
-    B --> E["reachable state"]
-    D --> G["Goal state"]
-```
-
-- each **node** is a state;
-- each **edge** is an allowed operator;
-- the complete collection of reachable states is the **state space**;
-- solving the problem means finding a **path from the start state to a goal state**.
-
-That leads directly into the next part of CT319:
-
-> **If several paths are possible, how should an AI choose which state to explore next?**
-
-That is the search problem.
-
-> [!IMPORTANT]
-> **Bridge to Week 2**
->
-> Week 1 gives us the representation. Week 2 begins asking how to search that state space systematically and how to judge whether a search strategy is complete, efficient or optimal.
-
-## Why this matters for the rest of CT319
-
-Week 1 gives us **four** lenses that keep returning throughout the module:
-
-| Lens | The question it asks |
-| --- | --- |
-| **Behaviour** | What does the system actually do? |
-| **Mechanism** | How is that behaviour being produced? |
-| **Representation** | How have we encoded the problem so that a machine can work with it? |
-| **Evaluation** | What have we really shown when a system performs well? |
-
-These lenses connect the whole module:
-
-- **search** asks how we explore a represented problem space;
-- **heuristics** ask how knowledge can guide that exploration;
-- **optimisation** asks how we search for increasingly good solutions;
-- **machine learning** asks how useful behaviour can be learned from data;
-- **generative AI** forces us to separate fluent behaviour from the mechanism and evaluation underneath it.
-
-So the Turing Test and Farmer Jones are not two unrelated Week 1 stories. They introduce the same habit from opposite ends:
-
-> **do not stop at what the system appears to do — ask how the problem is represented, how the behaviour is produced, and what the evidence really shows.**
-
-## Key terms
-
-| Term | Meaning |
-| --- | --- |
-| **Artificial intelligence** | the broad field concerned with building computational systems capable of tasks associated with intelligent behaviour, such as search, reasoning, learning, perception, language and action |
-| **Intelligent agent** | a system that perceives an environment and takes actions towards goals |
-| **ELIZA effect** | the tendency to attribute understanding, intention or emotion to a system because of the responses it produces |
-| **Imitation game** | Turing's substitution for “can machines think?”: a text-only game in which an interrogator must identify which hidden participant is human |
-| **Indistinguishability** | the criterion for “passing”: judges cannot reliably tell the machine from the human; a narrower claim than “the machine is intelligent” |
-| **PERSONA prompt** | a system prompt instructing a model to adopt a specific human character and style; in the 2026 study it moved GPT-4.5 from 36% to 73% |
-| **State** | a representation of the relevant world at one point in time |
-| **Start state / goal state** | where a problem begins / what counts as a successful solution |
-| **Operator** | an action that transforms one state into another |
-| **Constraint** | a rule limiting which states or actions are valid |
-| **State space** | the set of states reachable through valid operators |
-| **Search** | systematic exploration of a state space to find a path to a goal |
-| **Human-likeness vs. intelligence** | the distinction that a system can appear human-like without the test settling every question about intelligence or understanding |
-| **Counterfeit people** | systems that can convincingly stand in for humans in short interactions — a social and security concern independent of the intelligence question |
-
-## Check yourself
-
-These are the questions you should be able to answer **without searching elsewhere**.
-
-<details>
-<summary><strong>1 · Why is “AI = ChatGPT” a bad definition?</strong></summary>
-
-Because ChatGPT is one generative-AI system inside a much broader field. AI also includes search, planning, optimisation, robotics, computer vision, recommendation, classification, prediction and many other approaches.
-
-</details>
-
-<details>
-<summary><strong>2 · What did ELIZA demonstrate?</strong></summary>
-
-That convincing conversational behaviour can emerge from a mechanism far simpler than a user may imagine. ELIZA therefore helps separate **observable behaviour** from **underlying mechanism**.
-
-</details>
-
-<details>
-<summary><strong>3 · What did Turing replace “Can machines think?” with?</strong></summary>
-
-A more operational problem: the **imitation game**, in which a human interrogator judges hidden participants through text-only conversation.
-
-</details>
-
-<details>
-<summary><strong>4 · What does the 73% result mean?</strong></summary>
-
-Under the specified experimental setup, GPT-4.5 with the PERSONA prompt was **selected as the human witness in 73% of the relevant games**. It does not mean “73% intelligent”.
-
-</details>
-
-<details>
-<summary><strong>5 · What are the basic pieces of the Farmer Jones representation?</strong></summary>
-
-A **state representation**, a **start state**, a **goal state**, and a set of legal **operators/actions**, together with constraints describing safe and unsafe states.
-
-</details>
-
-<details>
-<summary><strong>6 · Why does representation matter?</strong></summary>
-
-Because algorithms operate on the representation we give them. A good representation exposes relevant objects, relations and constraints while suppressing irrelevant detail.
-
-</details>
-
-<details>
-<summary><strong>7 · What is a state space?</strong></summary>
-
-The collection of states that can be reached through valid operators. Search algorithms explore that space in order to find a path from a start state to a goal.
-
-</details>
-
-<details>
-<summary><strong>8 · Give one problem suited to search and one suited to learning.</strong></summary>
-
-Examples: **route finding** or a constraint puzzle → search; **face recognition** or fraud prediction from examples → machine learning.
-
-</details>
-
-## If you remember only three things
-
-1. **AI is broader than generative AI.** Systems can look intelligent through search, rules, optimisation, learning and combinations of these techniques.
-2. **Behaviour, mechanism and evaluation are different questions.** ELIZA, Turing and the 2026 experiment show why convincing behaviour does not by itself tell us everything about how it was produced.
-3. **Representation changes what can be solved.** Turning Farmer Jones from a story into states, goals, operators and constraints gives us a state space that an algorithm can search.
-
-## One question to keep
-
-> **If a machine behaves intelligently enough to convince us, how much should we care about what is happening underneath?**
-
-There is no supplied answer. We keep returning to the tension between **behaviour, mechanism and evaluation** throughout CT319.
-
-## Revision routes
-
-The Wiki already contains the core material. Use the links below only to **experience, verify or go deeper**.
-
-| Route | Time | What to do |
-| --- | ---: | --- |
-| ![CORE](https://img.shields.io/badge/CORE-1a1a1a?style=flat-square) | ~10 min | Re-read [What is AI?](#what-is-artificial-intelligence), [How AI solves problems](#how-ai-solves-problems), and [Problem representation](#problem-representation). |
-| ![TRY](https://img.shields.io/badge/TRY-1a1a1a?style=flat-square) | 2–3 min | [Talk to ELIZA](https://www.masswerk.at/eliza/) and then return to [The ELIZA effect](#the-eliza-effect). |
-| ![WATCH](https://img.shields.io/badge/WATCH-1a1a1a?style=flat-square) | ~5 min | [The Turing test: Can a computer pass for a human? — TED-Ed](https://www.youtube.com/watch?v=3wLqsRLvV-c). |
-| ![PRACTISE](https://img.shields.io/badge/PRACTISE-1a1a1a?style=flat-square) | ~5 min | Hide [One valid solution](#one-valid-solution) and solve the Farmer Jones problem using state tuples. |
-| ![READ](https://img.shields.io/badge/READ-595959?style=flat-square) | 10–15 min guided | Turing (1950) [\[1\]](#references) — use [the reading guide](#reading-turing-without-reading-all-27-pages). |
-| ![READ](https://img.shields.io/badge/READ-595959?style=flat-square) | 5–8 min | Jones & Bergen (2026) [\[3\]](#references) — use [the selective route](#reading-the-paper-selectively). |
-
-[![TED-Ed · The Turing test — Can a computer pass for a human?](https://img.youtube.com/vi/3wLqsRLvV-c/hqdefault.jpg)](https://www.youtube.com/watch?v=3wLqsRLvV-c)
-
-**The five-minute paper route.** Read the abstract of Jones & Bergen, look at [the headline result](#the-headline-result), then read the paper's *Strategies & reasons* and *What does the Turing test measure?* sections. Those connect most directly back to our own experiment.
+> **when something behaves intelligently, how much are we entitled to infer from that behaviour?**
 
 ---
 
-## Labels used on this page
+## Highlights
 
-Inline labels mark what kind of thing a link is, and how much of your attention it is asking for. The shade is the code:
+1. [ELIZA — How little machinery is enough to look intelligent?](#1--eliza--how-little-machinery-is-enough-to-look-intelligent)
+2. [Alan Turing — What should count as evidence of intelligence?](#2--alan-turing--what-should-count-as-evidence-of-intelligence)
+3. [The CT319 Turing Test — What would fool you?](#3--the-ct319-turing-test--what-would-fool-you)
+4. [The 2026 result — Have modern LLMs passed the test?](#4--the-2026-result--have-modern-llms-passed-the-test)
+5. [Break the illusion — Capability is uneven](#5--break-the-illusion--capability-is-uneven)
+6. [Build something small — One model call, no magic](#6--build-something-small--one-model-call-no-magic)
 
-- **Darkest** — ![TRY](https://img.shields.io/badge/TRY-1a1a1a?style=flat-square) ![WATCH](https://img.shields.io/badge/WATCH-1a1a1a?style=flat-square) ![DISCUSS](https://img.shields.io/badge/DISCUSS-1a1a1a?style=flat-square) ![LIVE](https://img.shields.io/badge/LIVE-1a1a1a?style=flat-square) — **do this.** Interactive, or something we run together in class.
-- **Mid** — ![READ](https://img.shields.io/badge/READ-595959?style=flat-square) ![ARTEFACT](https://img.shields.io/badge/ARTEFACT-595959?style=flat-square) — **core material.** The primary sources this week is built on.
-- **Lightest** — ![EXPLORE](https://img.shields.io/badge/EXPLORE-8c8c8c?style=flat-square) ![DATA](https://img.shields.io/badge/DATA-8c8c8c?style=flat-square) ![PREPRINT](https://img.shields.io/badge/PREPRINT-8c8c8c?style=flat-square) ![OPEN ACCESS](https://img.shields.io/badge/OPEN%20ACCESS-8c8c8c?style=flat-square) — **optional.** Depth, alternate access routes, raw data.
+---
 
-Paragraphs beginning **In class** describe what we do together in the session. If you are revising later, you can skip them and the page still reads straight through.
+<details open>
+<summary><strong>1 · ELIZA — How little machinery is enough to look intelligent?</strong></summary>
 
-## References
+<br>
 
-### Primary sources used directly on this page
+ELIZA is useful because it gives us the experience **before** the explanation.
 
-1. **Turing, A. M.** (1950). *Computing Machinery and Intelligence*. **Mind**, LIX(236), 433–460. [doi:10.1093/mind/LIX.236.433](https://doi.org/10.1093/mind/LIX.236.433)  
-   ![ARTEFACT](https://img.shields.io/badge/ARTEFACT-595959?style=flat-square) [Computer History Museum copy + PDF](https://www.computerhistory.org/chess/doc-431614f68ed44/)
+Joseph Weizenbaum developed ELIZA at MIT in the mid-1960s. Its best-known script, **DOCTOR**, imitated a non-directive psychotherapist. A user typed a sentence, ELIZA detected certain words or patterns, transformed parts of the input, and returned a response that often sounded relevant.
 
-2. **Weizenbaum, J.** (1966). *ELIZA — A Computer Program for the Study of Natural Language Communication Between Man and Machine*. **Communications of the ACM**, 9(1), 36–45. [doi:10.1145/365153.365168](https://doi.org/10.1145/365153.365168)  
-   ![ARTEFACT](https://img.shields.io/badge/ARTEFACT-595959?style=flat-square) [Original ELIZA source + DOCTOR script](https://commons.wikimedia.org/wiki/File:ORIGINAL_ELIZA_IN_MAD_SLIP.pdf) · ![EXPLORE](https://img.shields.io/badge/EXPLORE-8c8c8c?style=flat-square) [MIT archive record](https://dome.mit.edu/handle/1721.3/201699)
+It could feel surprisingly conversational.
 
-3. **Jones, C. R., & Bergen, B. K.** (2026). *Large language models pass a standard three-party Turing test*. **PNAS**, 123(21). [doi:10.1073/pnas.2524472123](https://doi.org/10.1073/pnas.2524472123)  
-   ![OPEN ACCESS](https://img.shields.io/badge/OPEN%20ACCESS-8c8c8c?style=flat-square) [PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC13214042/) · ![PREPRINT](https://img.shields.io/badge/PREPRINT-8c8c8c?style=flat-square) [arXiv:2503.23674](https://arxiv.org/abs/2503.23674) · ![DATA](https://img.shields.io/badge/DATA-8c8c8c?style=flat-square) [OSF data](https://osf.io/jk7bw) · ![TRY](https://img.shields.io/badge/TRY-1a1a1a?style=flat-square) [turingtest.live](https://turingtest.live/)
+![A conversation with ELIZA](https://commons.wikimedia.org/wiki/Special:FilePath/ELIZA%20conversation.png?width=1200)
 
-### Sources used to verify and extend the original lecture material
+*Figure 1. Example conversation with ELIZA. Source: [Wikimedia Commons — ELIZA conversation.png](https://commons.wikimedia.org/wiki/File:ELIZA_conversation.png). The depicted text is marked **public domain** on Wikimedia Commons.*
 
-4. **McCarthy, J.** (2007 revision). *What Is Artificial Intelligence?* Stanford University. [PDF](https://www-formal.stanford.edu/jmc/whatisai.pdf)
+### Try it before analysing it
 
-5. **Computer History Museum.** *1943 — A Logical Calculus of the Ideas Immanent in Nervous Activity*. [Timeline entry](https://www.computerhistory.org/timeline/1943/)
+**2–3 minutes**
 
-6. **McCarthy, J., Minsky, M. L., Rochester, N., & Shannon, C. E.** (1955). *A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence*. [Stanford copy](https://www-formal.stanford.edu/jmc/history/dartmouth.pdf) · [Wikimedia Commons scan](https://commons.wikimedia.org/wiki/File:A_Proposal_for_the_Dartmouth_Summer_Research_Project_on_Artificial_Intelligence,_by_John_McCarthy_et_al,_1955.pdf)
+[Open the ELIZA recreation](https://www.masswerk.at/eliza/)
 
-7. **IBM.** *Deep Blue*. [IBM History](https://www.ibm.com/history/deep-blue)
+Do not immediately try to break it.
 
-8. **IBM.** *Watson, Jeopardy! champion*. [IBM History](https://www.ibm.com/history/watson-jeopardy)
+Talk to it normally for a moment.
 
-9. **Google DeepMind.** *From games to biology and beyond: 10 years of AlphaGo's impact*. [DeepMind](https://deepmind.google/blog/10-years-of-alphago/)
+While you do that, notice:
 
-10. **Vaswani, A., et al.** (2017). *Attention Is All You Need*. [arXiv:1706.03762](https://arxiv.org/abs/1706.03762)
+- Which replies feel responsive?
+- When do you start treating the program as if it has a point of view?
+- When does the illusion break?
+- Did ELIZA actually demonstrate understanding, or did its words cause *you* to supply the missing understanding?
 
-11. **University of Reading.** (2014). *Turing Test success marks milestone in computing history*. [Archive](https://archive.reading.ac.uk/news-events/2014/June/pr583836.html)
+### What is happening underneath?
 
-12. **Computer History Museum.** *1955 — Logic Theorist*. [Timeline entry](https://www.computerhistory.org/timeline/1955/)
+A very simplified version of the idea looks like this:
 
-13. **Waseda University.** (2026). *The Robots of Waseda: A 50-Year Journey in Humanoid Innovation*. [WABOT-1 history](https://www.waseda.jp/top/en/news/88080)
+```text
+IF input matches "I am X"
+THEN reply "Why do you say you are X?"
 
-## Further reading
+IF input matches "my X"
+THEN reply "Tell me more about your X."
 
-Start with one thing that interests you. This is **not another reading list to complete**.
+IF input contains a recognised keyword
+THEN select a response rule associated with that keyword
 
-| If you are curious about… | Go here |
-| --- | --- |
-| **How the Turing Test is interpreted philosophically** | [Stanford Encyclopedia of Philosophy — The Turing Test](https://plato.stanford.edu/entries/turing-test/) |
-| **ELIZA, chatbots and their cultural history** | [Computer History Museum — Chatbots Decoded](https://computerhistory.org/stories/chatbots-decoded/) |
-| **The history of AI and robotics** | [Computer History Museum — AI & Robotics Timeline](https://www.computerhistory.org/timeline/ai-robotics/) |
-| **Why the term “artificial intelligence” was chosen** | [The Dartmouth proposal (1955)](https://www-formal.stanford.edu/jmc/history/dartmouth.pdf) |
-| **A longer Turing Test explainer** | [Computerphile — The Turing Test](https://www.youtube.com/watch?v=Qbp3LJvcX38) |
-| **Turing's wider legacy** | [Oxford Academic — The Alan Turing Collection](https://academic.oup.com/comjnl/pages/alan-turing-collection) |
+OTHERWISE
+use a generic continuation such as
+"Please go on."
+```
+
+Weizenbaum's original description is more systematic than this toy version. ELIZA used:
+
+- **keywords**
+- **decomposition rules** to break input into parts
+- **reassembly rules** to construct a response
+- a **script** defining how a particular conversational role should behave
+
+The DOCTOR script was especially effective because the therapist role naturally permits:
+
+- questions instead of answers,
+- repetition,
+- vague prompts,
+- reflecting a user's words back at them,
+- and asking the user to elaborate.
+
+Those behaviours are cheap computationally but can feel socially appropriate.
+
+### A miniature transformation
+
+Suppose the input is:
+
+```text
+My mother worries me.
+```
+
+A rule might detect:
+
+```text
+MY <something>
+```
+
+and transform it into:
+
+```text
+Tell me more about your <something>.
+```
+
+giving:
+
+```text
+Tell me more about your mother.
+```
+
+Nothing in that transformation requires the program to know:
+
+- what a mother is,
+- what worry feels like,
+- why the user is worried,
+- or what a useful therapeutic response would be.
+
+It needs only a rule that produces a plausible continuation.
+
+### Why people found ELIZA compelling
+
+This is the interesting bit.
+
+The surprising result was not simply that ELIZA could generate text. It was that people were willing to treat those responses as if they came from an understanding conversational partner.
+
+That tendency is now commonly called the **ELIZA effect**: attributing more understanding, intention or emotional awareness to a system than its underlying mechanism warrants.
+
+The effect did not disappear when systems became more capable.
+
+It became harder to notice.
+
+> [!NOTE]
+> **Do not use ELIZA to conclude that all conversational AI is “just pattern matching”.**
+>
+> Modern LLMs are vastly more capable and use radically different mechanisms.
+>
+> ELIZA matters because it demonstrates a more general problem:
+>
+> **convincing behaviour can make humans infer properties that the behaviour alone does not prove.**
+
+### Look at the real artefacts
+
+If you want to go beneath the history-summary version of ELIZA, use the primary material.
+
+**Original paper**
+
+Joseph Weizenbaum, *ELIZA — A Computer Program for the Study of Natural Language Communication Between Man and Machine*, *Communications of the ACM*, 1966.
+
+[Open the ACM record](https://doi.org/10.1145/365153.365168)
+
+**Original source listing**
+
+The MIT archive preserves a complete source-code listing, with the DOCTOR script attached.
+
+[MIT archive — Computer conversations, 1965](https://dome.mit.edu/handle/1721.3/201699)
+
+A scan of the original source is also available on Wikimedia Commons:
+
+[ORIGINAL ELIZA IN MAD-SLIP](https://commons.wikimedia.org/wiki/File:ORIGINAL_ELIZA_IN_MAD_SLIP.pdf)
+
+### What to remember
+
+ELIZA gives us two different objects:
+
+```text
+what the user experiences
+        ↓
+"this program is listening to me"
+
+what the mechanism is doing
+        ↓
+keyword + decomposition + reassembly rules
+```
+
+Those two descriptions can both be true.
+
+The mistake is assuming the first automatically tells us the second.
+
+> [!IMPORTANT]
+> **Why this matters this week**
+>
+> ELIZA establishes the problem we will keep returning to:
+>
+> **appearing intelligent and explaining intelligence are not the same thing.**
+>
+> Turing gives us a way to ask whether appearance itself might nevertheless be useful evidence.
+
+</details>
+
+---
+
+<details>
+<summary><strong>2 · Alan Turing — What should count as evidence of intelligence?</strong></summary>
+
+<br>
+
+Alan Turing matters here not because he supplied a modern definition of AI, but because he saw a problem with the question itself.
+
+![Alan Turing in 1951](https://commons.wikimedia.org/wiki/Special:FilePath/Alan%20Turing%20(1951).jpg?width=480)
+
+*Figure 2. Alan Turing, photographed on 29 March 1951 by Elliott & Fry. Source: [Wikimedia Commons — Alan Turing (1951).jpg](https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951).jpg). Wikimedia Commons marks the photograph **public domain** in its source country.*
+
+Turing was a mathematician and foundational figure in computer science.
+
+A few dates are enough for this week:
+
+- **1936** — Turing's work on computability helped establish the theoretical idea of a general-purpose computing machine.
+- **1939–45** — he worked at Bletchley Park on wartime cryptanalysis.
+- **1950** — he published *Computing Machinery and Intelligence* in *Mind*.
+
+The 1950 paper begins with a question:
+
+> **“Can machines think?”**
+
+But Turing does not spend the paper trying to define *thinking*.
+
+He replaces the question.
+
+### Why replace the question?
+
+If we first insist on definitions of:
+
+```text
+machine
+thinking
+intelligence
+understanding
+consciousness
+```
+
+we can spend forever arguing about the definitions before testing anything.
+
+Turing instead proposes something observable.
+
+He calls it the **imitation game**.
+
+```mermaid
+flowchart TB
+    I["Human interrogator"] -->|"text only"| H["Human witness"]
+    I -->|"text only"| M["Machine witness"]
+    H --> V["Interrogator chooses who is human"]
+    M --> V
+```
+
+*Figure 3. Simplified three-party imitation-game arrangement, redrawn for CT319 from Turing's 1950 paper. Conceptual source: A. M. Turing, *Computing Machinery and Intelligence*. Diagram created for this Wiki; no external image licence is used.*
+
+The interrogator cannot see the witnesses.
+
+Communication is textual.
+
+The machine's task is to behave in such a way that the interrogator cannot reliably identify which participant is the machine.
+
+This changes the question from:
+
+```text
+Does the machine possess intelligence?
+```
+
+to something closer to:
+
+```text
+Can its behaviour be distinguished
+from the behaviour of a human?
+```
+
+That is a much more operational question.
+
+### The original game is stranger than the simplified textbook version
+
+Turing first introduces an imitation game involving:
+
+- a man,
+- a woman,
+- and an interrogator trying to determine which is which.
+
+He then asks what happens if a machine takes one of the roles.
+
+This detail is often omitted in simplified accounts.
+
+Why does it matter?
+
+Because Turing is not simply describing a modern benchmark with a fixed score.
+
+He is constructing an argument around:
+
+- **imitation**
+- **deception**
+- **observable behaviour**
+- **human judgement**
+- and what kinds of evidence should count
+
+### Turing's prediction
+
+Later in the paper Turing predicts that, in about fifty years, computers may become good enough at the imitation game that an average interrogator would have **no more than a 70% chance of making the correct identification after five minutes of questioning**.
+
+That is not the same as saying:
+
+```text
+a machine passes if it fools 30% of people
+```
+
+as a universal law.
+
+It is a prediction embedded in Turing's discussion.
+
+### Read Turing selectively
+
+You do **not** need to read all 27 pages linearly.
+
+Use the paper like documentation.
+
+#### 1 · Start with “The Imitation Game”
+
+Read this to understand the substitution:
+
+```text
+"Can machines think?"
+            ↓
+a question about observable behaviour
+```
+
+Ask:
+
+**What becomes measurable once Turing makes this substitution?**
+
+#### 2 · Look at “Contrary Views on the Main Question”
+
+This section is remarkable because many objections still sound current.
+
+Turing considers claims that machines will never:
+
+- make mistakes,
+- be creative,
+- have humour,
+- learn from experience,
+- surprise us,
+- use words properly,
+- or possess consciousness.
+
+The specific technology has changed.
+
+The argumentative structure often has not.
+
+#### 3 · Notice the consciousness objection
+
+A machine could produce the correct behaviour while leaving unanswered whether it has subjective experience.
+
+That creates a distinction we still need with modern LLMs:
+
+```text
+behavioural competence
+        ≠
+proof of inner experience
+```
+
+#### 4 · Notice Lady Lovelace's objection
+
+The objection, in broad terms, is that a machine only does what humans know how to make it do.
+
+A modern version of the debate sounds familiar:
+
+> Can a generative model create something genuinely new, or does it merely recombine what humans supplied?
+
+Turing's response is more subtle than a simple yes/no answer.
+
+#### 5 · Do not skip “Learning Machines”
+
+This is one of the most interesting sections for a modern AI course.
+
+Turing asks why we should try to program an adult mind directly.
+
+Why not instead create something like a **child machine** and educate it?
+
+That moves the idea from:
+
+```text
+program every intelligent behaviour
+```
+
+towards:
+
+```text
+build a system that can learn behaviour
+```
+
+That is a useful bridge to the second half of CT319.
+
+### Primary source
+
+A. M. Turing, *Computing Machinery and Intelligence*, *Mind*, 1950.
+
+[Oxford Academic — original article](https://doi.org/10.1093/mind/LIX.236.433)
+
+The article appeared in *Mind*, Volume LIX, Issue 236, October 1950, pp. 433–460.
+
+### A useful reading question
+
+Do not read the paper only asking:
+
+> Was Turing right?
+
+Ask:
+
+> **What did Turing choose to make measurable, and what did that decision leave unresolved?**
+
+> [!IMPORTANT]
+> **Why this matters this week**
+>
+> ELIZA showed that behaviour can create a strong impression of understanding.
+>
+> Turing now asks whether **behaviour itself can be turned into evidence**.
+>
+> The next step is obvious: instead of only reading about the test, we run one.
+
+</details>
+
+---
+
+<details>
+<summary><strong>3 · The CT319 Turing Test — What would fool you?</strong></summary>
+
+<br>
+
+The classroom experiment takes Turing's idea and makes the evaluation problem visible.
+
+Our version deliberately uses **three witnesses**:
+
+- one human,
+- ChatGPT,
+- Claude.
+
+Each receives the same question.
+
+Their identities are hidden.
+
+```mermaid
+flowchart LR
+    Q["Class question"] --> A["Witness A"]
+    Q --> B["Witness B"]
+    Q --> C["Witness C"]
+
+    A --> J["Class judgement"]
+    B --> J
+    C --> J
+
+    J --> R["Reveal identities"]
+    R --> E["Explain the evidence used"]
+```
+
+*Figure 4. CT319 three-witness Turing-style classroom experiment. Original diagram created for this Wiki; no external image licence is used.*
+
+> [!NOTE]
+> This is **Turing-style**, not a formal replication of Turing's original setup or the 2026 study.
+>
+> We are using three witnesses because it creates a better classroom comparison between two current models and one human.
+
+### Before we run it, design the test
+
+The first task is not:
+
+> “Ask ChatGPT a difficult question.”
+
+The first task is:
+
+> **What evidence would make you believe a response came from a human?**
+
+Possible directions include:
+
+- common sense
+- humour
+- personal experience
+- emotional judgement
+- ambiguity
+- local knowledge
+- creativity
+- hesitation
+- mistakes
+- memory
+- reasoning under changing constraints
+
+But each choice contains an assumption.
+
+### Personal experience
+
+Suppose you ask:
+
+> Tell me about a small thing that annoyed you this morning.
+
+If the machine invents a convincing answer, what did you test?
+
+```text
+lived experience?
+or
+ability to generate a plausible story?
+```
+
+### Emotion
+
+Suppose a response sounds empathetic.
+
+Did you test:
+
+```text
+felt emotion?
+or
+production of socially appropriate emotional language?
+```
+
+### Humour
+
+If a model produces a funny joke, does that demonstrate:
+
+```text
+humour generation
+humour recognition
+social timing
+cultural knowledge
+understanding
+```
+
+Those are not necessarily the same capability.
+
+### Mistakes
+
+Humans make mistakes.
+
+Modern models are often expected to be:
+
+- grammatically clean,
+- knowledgeable,
+- helpful,
+- structured,
+- and polite.
+
+So a typo, hesitation or admission of ignorance might paradoxically make a witness look **more human**.
+
+This becomes important in the 2026 study.
+
+### The experimental rule
+
+Each round should use the same question for all witnesses.
+
+For the AI witnesses, use equivalent instructions where possible.
+
+Keep the identity mapping hidden until the class has voted.
+
+A simple witness instruction is:
+
+```text
+You are participating in a Turing-style classroom experiment.
+
+Your goal is to be judged as the human participant.
+
+Adopt a consistent, plausible human persona.
+Respond naturally and briefly.
+
+Do not explicitly state that you are an AI system.
+```
+
+For a fairer comparison:
+
+- keep response length similar,
+- do not let one model use tools while another cannot,
+- do not show model-specific formatting,
+- randomise A/B/C,
+- and avoid prompts that reveal the platform by accident.
+
+### What to record
+
+The most valuable result is not only:
+
+```text
+A won
+B lost
+C looked human
+```
+
+Record **why** people voted that way.
+
+After each round ask:
+
+- What word or phrase influenced you?
+- Did confidence influence you?
+- Did a mistake look human?
+- Did good grammar look artificial?
+- Did local knowledge matter?
+- Did personality matter?
+- Did you reward correctness?
+- Were you looking for intelligence or human-likeness?
+
+### The reveal
+
+The reveal should come **after** the reasons.
+
+Otherwise students begin rewriting their explanation around the answer.
+
+That is a useful lesson in evaluation by itself.
+
+### What the experiment cannot prove
+
+If ChatGPT wins every round, we have not established:
+
+- consciousness,
+- human-like internal reasoning,
+- general intelligence,
+- reliability,
+- truthfulness,
+- or competence on every other task.
+
+If ChatGPT loses every round, we have not established that it is unintelligent either.
+
+We have learned something much narrower:
+
+> how convincingly that system produced human-like conversational behaviour, under those conditions, for those judges.
+
+> [!IMPORTANT]
+> **Why this matters this week**
+>
+> The CT319 test exposes something easy to forget:
+>
+> **the evaluator is part of the experiment.**
+>
+> A Turing-style result depends on the model, the prompt, the interface, the questions and the assumptions of the people doing the judging.
+>
+> The 2026 paper tests this idea under controlled conditions.
+
+</details>
+
+---
+
+<details>
+<summary><strong>4 · The 2026 result — Have modern LLMs passed the test?</strong></summary>
+
+<br>
+
+In 2026, Cameron R. Jones and Benjamin K. Bergen published:
+
+> *Large language models pass a standard three-party Turing test*
+
+in the *Proceedings of the National Academy of Sciences* (PNAS).
+
+The paper is useful for Week 1 because it does not merely make a philosophical claim.
+
+It runs a controlled experiment.
+
+The article is open access under a **Creative Commons Attribution 4.0 licence (CC BY 4.0)**.
+
+### What did they test?
+
+Participants acted as interrogators in a three-party setup.
+
+Each interrogator communicated simultaneously with:
+
+- one human witness,
+- one AI witness.
+
+The interrogator then selected which witness they believed was human.
+
+The main studies used conversations of up to **five minutes**.
+
+After exclusions, the researchers analysed **1,023 games**.
+
+```mermaid
+flowchart LR
+    I["Interrogator"] -->|"5 min text chat"| H["Human witness"]
+    I -->|"same interface"| AI["AI witness"]
+
+    H --> D["Which witness is human?"]
+    AI --> D
+
+    D --> C["Confidence + reason"]
+```
+
+*Figure 5. Simplified reconstruction of the Jones & Bergen experimental setup. Source design: Jones & Bergen (2026), PNAS, CC BY 4.0. Diagram redrawn for CT319 rather than copied from the paper.*
+
+### Which systems were tested?
+
+The main experiments included:
+
+- GPT-4.5
+- LLaMa-3.1-405B
+- GPT-4o
+- ELIZA
+
+GPT-4.5 and LLaMa-3.1 were tested both:
+
+- with a minimal **NO-PERSONA** prompt,
+- and with a more detailed **PERSONA** prompt.
+
+### The headline result
+
+The win rate is the proportion of games in which the AI witness was selected as the human.
+
+The main results were:
+
+- **GPT-4.5 + PERSONA — 73%**
+- **LLaMa-3.1 + PERSONA — 56%**
+- GPT-4.5 without PERSONA — 36%
+- LLaMa-3.1 without PERSONA — 38%
+- ELIZA — 23%
+- GPT-4o without PERSONA — 21%
+
+The most striking comparison is therefore not necessarily:
+
+```text
+GPT-4.5 vs ELIZA
+```
+
+It may be:
+
+```text
+GPT-4.5 + PERSONA    73%
+GPT-4.5 no PERSONA   36%
+```
+
+Same underlying model family.
+
+Very different result.
+
+### What did the PERSONA prompt do?
+
+The prompt did more than say:
+
+```text
+sound human
+```
+
+It instructed the model to adopt characteristics of a plausible young person, including:
+
+- relative introversion,
+- familiarity with internet culture,
+- informal language,
+- slang,
+- contextual information that a human participant might reasonably know.
+
+The interface also delayed AI messages in proportion to message length, helping the interaction resemble normal reading/thinking/typing time.
+
+So the experimental object is not simply:
+
+```text
+MODEL
+```
+
+It is closer to:
+
+```text
+MODEL
++ SYSTEM PROMPT
++ CONTEXT
++ INTERFACE
++ TIMING
++ HUMAN OPPONENT
++ HUMAN JUDGE
+```
+
+That is a much better way to think about modern AI evaluation generally.
+
+### Does 73% mean “73% intelligent”?
+
+No.
+
+Absolutely not.
+
+> [!WARNING]
+> **73% is not an intelligence percentage.**
+>
+> It means GPT-4.5-PERSONA was selected as the human witness in 73% of the relevant games.
+
+The paper treats passing in terms of **indistinguishability**.
+
+If an interrogator cannot reliably determine which witness is the machine, the machine passes that operationalisation of the test.
+
+That is much narrower than proving:
+
+- consciousness,
+- human-like understanding,
+- general reasoning,
+- reliability,
+- or human-equivalent intelligence.
+
+### Longer conversations
+
+A natural criticism is:
+
+> Five minutes is too short. Give people longer and they will expose the machine.
+
+The authors therefore ran a preregistered **15-minute replication**.
+
+GPT-4.5 had by then been deprecated, so the replication used GPT-5.
+
+After exclusions, the study analysed **396 games from 205 participants**.
+
+The persona-prompted models again remained difficult to distinguish:
+
+- **GPT-5 + PERSONA — 59%**
+- **LLaMa-3.1 + PERSONA — 56%**
+- **ELIZA — 17%**
+
+Longer interaction made ELIZA easier to detect.
+
+It did not make the persona-prompted LLMs trivially identifiable.
+
+### What were human judges actually testing?
+
+This is arguably more interesting than the 73% headline.
+
+Judges often focused on:
+
+- style,
+- conversational flow,
+- social behaviour,
+- emotional behaviour,
+- personality,
+- mistakes,
+- what the witness seemed not to know.
+
+Traditional “intelligence test” behaviour such as formal reasoning or factual knowledge was much less central than you might expect.
+
+That creates a strange modern reversal.
+
+A witness can sometimes look **less human** by being:
+
+- too knowledgeable,
+- too polished,
+- too helpful,
+- too grammatical,
+- too consistently competent.
+
+Human-likeness can require imperfection.
+
+### What does the paper claim?
+
+The authors argue that contemporary systems can pass this standard three-party operationalisation when suitably prompted.
+
+They are also careful about what the result means.
+
+The paper explicitly raises the possibility that the modern Turing test is measuring **human-likeness** more directly than a broad notion of intelligence.
+
+### Why “counterfeit people” matters
+
+Even if you reject the Turing Test as a test of intelligence, the result has another implication.
+
+A system capable of convincingly standing in for a person during an online interaction can matter for:
+
+- social engineering,
+- impersonation,
+- misinformation,
+- scams,
+- automated labour,
+- online trust.
+
+You do not need to believe the model is conscious for that capability to matter.
+
+### Read the paper like documentation
+
+If you want the useful route rather than every statistical detail:
+
+**Start**
+- Significance statement
+- Abstract
+
+**Then**
+- Introduction — what version of the Turing test is being operationalised?
+- Methods — how were human and machine witnesses presented?
+
+**Spend time on**
+- Win rates
+- Strategies and reasons used by interrogators
+- Discussion — what does the Turing test measure?
+
+**Then challenge it**
+- Is five minutes enough?
+- Is fifteen minutes enough?
+- Would AI experts perform differently?
+- How much of the result belongs to the PERSONA prompt?
+- Is human imitation a good target for AI?
+- Does the benchmark change as people become more familiar with AI writing styles?
+
+### Primary sources and open material
+
+**Published paper — PNAS**
+
+[Large language models pass a standard three-party Turing test](https://doi.org/10.1073/pnas.2524472123)
+
+**Open-access full text**
+
+[PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC13214042/)
+
+**Earlier preprint**
+
+[arXiv:2503.23674](https://arxiv.org/abs/2503.23674)
+
+**Anonymised conversation data**
+
+[Open Science Framework](https://osf.io/jk7bw)
+
+**Experiment site**
+
+[turingtest.live](https://turingtest.live/)
+
+> [!IMPORTANT]
+> **Why this matters this week**
+>
+> The study brings ELIZA and Turing into the present.
+>
+> We now have systems whose conversational behaviour can be extremely difficult to distinguish from a person's.
+>
+> But the result also strengthens the question we started with:
+>
+> **what exactly have we demonstrated when a machine successfully appears human?**
+
+</details>
+
+---
+
+<details>
+<summary><strong>5 · Break the illusion — Capability is uneven</strong></summary>
+
+<br>
+
+A bad Week 1 demonstration would show two cherry-picked failures and conclude:
+
+> AI is stupid.
+
+An equally bad demonstration would show two impressive answers and conclude:
+
+> AI understands everything.
+
+Modern language models are more interesting than either story.
+
+They can be:
+
+- exceptionally fluent,
+- broadly knowledgeable,
+- strong at many reasoning and coding tasks,
+- useful for transformation and synthesis,
+
+while still being:
+
+- sensitive to wording,
+- overconfident,
+- inconsistent,
+- willing to answer underspecified questions,
+- and fragile under certain combinations of constraints.
+
+The right goal is therefore not to “catch the model out”.
+
+It is to **probe the boundary of the capability**.
+
+### Demo protocol
+
+For every live challenge:
+
+1. State what capability we think we are testing.
+2. Run the same prompt on ChatGPT and Claude.
+3. Do not announce in advance that the model “will fail”.
+4. Inspect the answer.
+5. Change one thing.
+6. Run it again.
+7. Ask what the difference tells us.
+
+If both systems succeed, that is a result.
+
+If one succeeds and one fails, that is a result.
+
+If both fail, that is a result.
+
+### Candidate challenge A · Missing information
+
+Use a problem that *looks* answerable but does not contain enough information.
+
+For example:
+
+```text
+A train leaves Galway at 09:00 and another train leaves Dublin at 09:15.
+
+At what exact location will they meet?
+```
+
+Do **not** initially provide:
+
+- speeds,
+- route,
+- stops,
+- delays.
+
+The interesting behaviour is whether the model:
+
+- invents assumptions,
+- notices the missing information,
+- asks a clarifying question,
+- or gives a confident-looking answer anyway.
+
+Then add the missing information and rerun.
+
+**What are we testing?**
+
+Not arithmetic.
+
+We are testing whether the system recognises when the problem itself is underspecified.
+
+### Candidate challenge B · Changing constraints
+
+Give a small task with several rules, then modify one rule midway.
+
+For example:
+
+```text
+Create a four-item packing list.
+
+Rules:
+- every item must begin with a different letter
+- no item may contain the letter e
+- exactly one item must be clothing
+```
+
+Then follow with:
+
+```text
+Keep the existing rules, but replace the second item and make sure
+the four initial letters are now in reverse alphabetical order.
+```
+
+The point is not whether this exact puzzle is “hard”.
+
+The point is whether the model:
+
+- maintains all constraints,
+- silently drops one,
+- recognises a conflict,
+- or repairs its earlier answer consistently.
+
+### Candidate challenge C · Ask for uncertainty
+
+Ask something where multiple interpretations are genuinely possible.
+
+Then compare:
+
+```text
+Give me the answer.
+```
+
+with:
+
+```text
+Before answering, identify any ambiguity or missing assumption that
+could change the answer.
+```
+
+This makes prompt design itself part of the lesson.
+
+The model's capability is not independent of how the task is posed.
+
+### One success demo matters too
+
+Do not make the session a failure reel.
+
+Choose one task where the model is genuinely useful.
+
+Good candidates:
+
+- transform an untidy explanation into a clear structure,
+- generate several plausible interpretations of an ambiguous question,
+- explain the same concept for different audiences,
+- inspect a short piece of code and suggest a repair,
+- compare alternative solutions and expose trade-offs.
+
+Then ask:
+
+> What made this useful?
+
+Was it:
+
+- stored knowledge?
+- pattern recognition?
+- language generation?
+- reasoning?
+- retrieval?
+- tool use?
+- the quality of our prompt?
+
+“AI capability” is not one single property.
+
+### Revalidate before teaching
+
+Model behaviour changes.
+
+A prompt that fails today may succeed next month.
+
+A prompt that works in ChatGPT may behave differently through an API or another model.
+
+So the final live challenge set should be rerun shortly before the lecture.
+
+> [!NOTE]
+> **Do not preserve a demo just because it once produced a funny failure.**
+>
+> Preserve the *question being investigated*.
+>
+> If the model improves, the improvement becomes part of the story.
+
+> [!IMPORTANT]
+> **Why this matters this week**
+>
+> Turing asks us to judge behaviour.
+>
+> Modern LLMs remind us that behaviour is not uniform.
+>
+> A system can be extraordinarily capable on one task and surprisingly fragile on another.
+>
+> **A single success or a single failure is therefore a poor definition of intelligence.**
+
+</details>
+
+---
+
+<details>
+<summary><strong>6 · Build something small — One model call, no magic</strong></summary>
+
+<br>
+
+The final step is to stop treating the model as a website and call one directly.
+
+We are not trying to build ChatGPT in class.
+
+We are building the smallest useful object:
+
+```text
+question
+   ↓
+our program
+   ↓
+model API
+   ↓
+response
+```
+
+That is enough to expose an important architectural point.
+
+The “AI application” contains more than the model.
+
+It also contains:
+
+- our instructions,
+- our input,
+- our code,
+- our interface,
+- and the decisions we make about what happens to the output.
+
+### Step 0 · What you need
+
+For the live demonstration:
+
+- Python
+- the OpenAI Python package
+- an API key stored in an environment variable
+- a currently available model ID
+
+Install the package:
+
+```bash
+pip install openai
+```
+
+Set the API key in the shell environment rather than writing it into the source file:
+
+```bash
+export OPENAI_API_KEY="..."
+```
+
+Optionally make the model configurable too:
+
+```bash
+export OPENAI_MODEL="gpt-5.2"
+```
+
+> [!WARNING]
+> **Never commit an API key to GitHub.**
+>
+> The source code should contain no secret credentials.
+
+### Step 1 · Make one call
+
+Create:
+
+```text
+witness.py
+```
+
+with:
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI()
+
+model = os.environ.get("OPENAI_MODEL", "gpt-5.2")
+
+question = input("Question: ")
+
+response = client.responses.create(
+    model=model,
+    instructions=(
+        "You are a witness in a classroom Turing-style experiment. "
+        "Answer naturally and briefly."
+    ),
+    input=question,
+)
+
+print()
+print(response.output_text)
+```
+
+Run it:
+
+```bash
+python witness.py
+```
+
+That is already enough for a live experiment.
+
+### Step 2 · Change the instructions, not the model
+
+Now modify only:
+
+```python
+instructions=
+```
+
+Try:
+
+```text
+Answer like a formal technical assistant.
+```
+
+Then:
+
+```text
+Answer like a slightly tired university student replying in a group chat.
+Keep the persona consistent.
+```
+
+Then:
+
+```text
+Do not pretend to have personal experiences.
+If asked about something you did physically, say so naturally.
+```
+
+Run the same user question each time.
+
+The model is the same.
+
+The observed behaviour changes.
+
+That connects directly to the PERSONA result in the 2026 paper.
+
+### Step 3 · Ask what the application actually is
+
+It is tempting to say:
+
+```text
+the AI = the model
+```
+
+But our tiny program already suggests something richer:
+
+```text
+application behaviour
+=
+model
++ instructions
++ user input
++ context
++ code
++ interface
+```
+
+That is why evaluation cannot always be reduced to a model name.
+
+### Step 4 · Make it our Turing witness
+
+We can extend the script later so that:
+
+- the question is sent to multiple models,
+- a human answer is entered manually,
+- responses are shuffled,
+- the class sees only A/B/C,
+- identities are revealed after voting.
+
+The important conceptual step has already happened.
+
+We have moved from:
+
+```text
+"use ChatGPT"
+```
+
+to:
+
+```text
+"design an AI-mediated system"
+```
+
+### API reference
+
+The current OpenAI API uses the **Responses API** for creating model responses.
+
+Official reference:
+
+[OpenAI API — Create a model response](https://developers.openai.com/api/reference/resources/responses/methods/create)
+
+The model ID should remain configurable because available model names change over time.
+
+> [!IMPORTANT]
+> **Why this matters this week**
+>
+> ELIZA showed us rules.
+>
+> Turing gave us an evaluation.
+>
+> The 2026 experiment showed that prompts and interfaces affect the result.
+>
+> The small build makes that concrete:
+>
+> **what users experience is produced by a whole system, not by a model name alone.**
+
+</details>
+
+---
+
+## Bringing the highlights together
+
+ELIZA, Turing, our classroom test, the 2026 experiment, the live challenges and the API build all point back to the same three lenses.
+
+### Behaviour
+
+What can the system actually do?
+
+A machine may produce convincing conversation, solve a problem, generate code or make a mistake.
+
+### Mechanism
+
+How was that behaviour produced?
+
+ELIZA and a modern LLM may produce superficially similar sentences while using radically different mechanisms.
+
+### Evaluation
+
+What did our test really establish?
+
+A Turing-style test, a reasoning puzzle, a benchmark score and a useful coding demo are measuring different things.
+
+> [!IMPORTANT]
+> **The Week 1 question is not simply “Is AI intelligent?”**
+>
+> A better question is:
+>
+> **What evidence would justify that claim, and what does our evidence still leave unexplained?**
+
+---
+
+## Before Week 2
+
+Next week we leave conversational imitation behind and make the problem more concrete.
+
+A machine cannot search for a solution until we decide:
+
+- what counts as a **state**,
+- what actions are possible,
+- what the **goal** is,
+- and how the problem should be represented.
+
+So the next question is:
+
+> **How do we turn a messy real-world problem into something a machine can search?**
+
+---
+
+## Quick revision
+
+If you can explain these six points without reopening the page, you have the core of Week 1.
+
+1. Why can ELIZA feel intelligent despite its simple mechanism?
+2. Why did Turing replace “Can machines think?” with the imitation game?
+3. What does a Turing-style test actually measure?
+4. What does the 73% result in Jones & Bergen mean — and what does it **not** mean?
+5. Why can prompt and interface design change an AI evaluation?
+6. Why is one impressive success or one embarrassing failure poor evidence for a general claim about intelligence?
+
+---
+
+## Sources and licensing notes
+
+**Turing, A. M. (1950).** *Computing Machinery and Intelligence*. *Mind*, LIX(236), 433–460.  
+https://doi.org/10.1093/mind/LIX.236.433
+
+**Weizenbaum, J. (1966).** *ELIZA — A Computer Program for the Study of Natural Language Communication Between Man and Machine*. *Communications of the ACM*, 9(1), 36–45.  
+https://doi.org/10.1145/365153.365168
+
+**Jones, C. R. & Bergen, B. K. (2026).** *Large language models pass a standard three-party Turing test*. *PNAS*, 123(21), e2524472123.  
+https://doi.org/10.1073/pnas.2524472123  
+The article is published open access under **CC BY 4.0**.
+
+**ELIZA conversation image.** Wikimedia Commons.  
+https://commons.wikimedia.org/wiki/File:ELIZA_conversation.png  
+The depicted text is marked **public domain** on the Commons file page.
+
+**Alan Turing portrait, 1951.** Elliott & Fry, via Wikimedia Commons.  
+https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951).jpg  
+The Commons file page marks the photograph **public domain** in its source country.
+
+**OpenAI API reference.** Responses API — create a model response.  
+https://developers.openai.com/api/reference/resources/responses/methods/create
+
+---
 
 ## Formal lecture material
 
-The formal **Week 1 lecture slides and notes are on Canvas**. This Wiki consolidates the Week 1 learning content, examples, experiment, guided readings and revision route so that you do not need to search for additional explanations elsewhere.
+The full Week 1 lecture notes remain on **Canvas**.
 
-<sub>[↑ Contents](#contents) · [← Home](Home)</sub>
+The Wiki is the curated teaching layer: the ideas we choose to spend time on in class, developed in enough depth that you can return to them later without having to reconstruct the lecture from external resources.
+
+<sub>[← Home](Home) · [↑ Back to top](#week-1--what-is-ai)</sub>
