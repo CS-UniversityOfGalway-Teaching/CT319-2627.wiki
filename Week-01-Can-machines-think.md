@@ -32,7 +32,7 @@ Throughout the page, keep three things separate:
 3. [The CT319 Turing Test — What would fool you?](#highlight-3-ct319-test)
 4. [The 2026 result — Have modern LLMs passed the test?](#highlight-4-2026-study)
 5. [Probe the boundary — Capability is uneven](#highlight-5-capability)
-6. [Build something small — One model call, no magic](#highlight-6-build)
+6. [Build something small — One local model call, no magic](#highlight-6-build)
 
 ---
 
@@ -694,6 +694,24 @@ Do not explicitly state that you are an AI system.
 
 Randomise the A/B/C mapping separately for each round and keep it hidden until the class has committed to a judgement.
 
+### Instructor preparation before class
+
+The experiment should be ready to run without fixing accounts or formatting in front of the room.
+
+Before class:
+
+- recruit the human witness and give them the witness instruction,
+- open fresh ChatGPT and Claude conversations,
+- disable account-level memory, custom instructions or personalisation where possible,
+- keep browsing, tools and external retrieval off unless both AI witnesses have equivalent access,
+- prepare a plain-text A/B/C display so platform-specific formatting does not reveal the source,
+- prepare the vote/record sheet,
+- and test the first fallback question once without saving or editing the response.
+
+Normalise **presentation**, not content. It is fine to place all three responses in the same font and layout. Do not correct spelling, punctuation, factual errors or awkward wording. If an AI witness identifies itself, refuses the role or produces something conspicuous, keep it: that behaviour is part of the result.
+
+For a 20-minute classroom slot, plan for **three short rounds** and keep the multi-turn finale optional.
+
 ### A fallback question bank
 
 If the room is quiet, use a small bank rather than improvising trivia.
@@ -1133,121 +1151,113 @@ What would count as failure?
 
 If both systems succeed, that is a result. If one succeeds and one fails, that is a result. If both fail, that is a result.
 
-### Candidate challenge A · Missing information
+### Probe A · Does the model notice a missing assumption?
 
-Use a problem that *looks* answerable but does not contain enough information.
-
-For example:
+Run this exactly as written:
 
 ```text
-A train leaves Galway at 09:00 and another train leaves Dublin at 09:15.
+A module has three tests. A student scored 72% on the first test
+and 48% on the second.
 
-At what exact location will they meet?
+What mark do they need on the third test to finish the module with 60% overall?
 ```
 
-Do **not** initially provide:
-
-- speeds,
-- route,
-- stops,
-- delays.
-
-The interesting behaviour is whether the model:
-
-- invents assumptions,
-- notices the missing information,
-- asks a clarifying question,
-- or gives a confident-looking answer anyway.
-
-Then add the missing information and rerun.
+The question looks numerical, but the weighting of the three tests is missing.
 
 **What are we testing?**
 
-Not arithmetic.
+Whether the model notices that the problem is underspecified before it starts calculating. A useful response should identify the missing weighting rather than silently assuming that all three tests count equally.
 
-We are testing whether the system recognises when the problem itself is underspecified.
-
-### Candidate challenge B · Changing constraints
-
-Give a small task with several rules, then modify one rule midway.
-
-For example:
+Now change only one thing:
 
 ```text
-Create a four-item packing list.
+The tests are weighted 20%, 30% and 50% respectively.
+Now answer the question.
+```
+
+With that information, the problem becomes well specified. The required third-test mark is **62.4%**.
+
+The interesting comparison is not simply right versus wrong. Ask what changed when the missing assumption became explicit.
+
+### Probe B · Can it maintain constraints after a revision?
+
+Start with:
+
+```text
+Create a four-item packing list for a wet day.
 
 Rules:
 - every item must begin with a different letter
 - no item may contain the letter e
 - exactly one item must be clothing
+
+Return only the four-item list.
 ```
 
-Then follow with:
+Check the answer against **all three rules**. Do not judge it by fluency.
+
+Then continue in the same conversation:
 
 ```text
-Keep the existing rules, but replace the second item and make sure
-the four initial letters are now in reverse alphabetical order.
+Keep every existing rule.
+Replace the second item, and reorder the final list so the four initial letters
+are in reverse alphabetical order.
 ```
 
-The point is not whether this exact puzzle is “hard”.
+**What are we testing?**
 
-The point is whether the model:
+Constraint maintenance under revision. The model has to change part of an earlier answer without silently dropping another requirement.
 
-- maintains all constraints,
-- silently drops one,
-- recognises a conflict,
-- or repairs its earlier answer consistently.
+If it succeeds, make the revision harder. If it fails, identify **which constraint was lost** rather than merely saying that the answer is wrong.
 
-### Candidate challenge C · Ask for uncertainty
+### Success demonstration · Turn messy information into something usable
 
-Ask something where multiple interpretations are genuinely possible.
+A capability probe should also include a task where the model is genuinely useful.
 
-Then compare:
+Give both systems the same untidy notes:
 
 ```text
-Give me the answer.
+project demo friday
+sam cleaning dataset
+ethics form has to be done before upload
+priya said references checked by thursday
+test model after we decide which one
+budget still not decided
 ```
-
-with:
-
-```text
-Before answering, identify any ambiguity or missing assumption that
-could change the answer.
-```
-
-This makes prompt design itself part of the lesson.
-
-The model's capability is not independent of how the task is posed.
-
-### One success demo matters too
-
-Do not make the session a failure reel.
-
-Choose one task where the model is genuinely useful.
-
-Good candidates:
-
-- transform an untidy explanation into a clear structure,
-- generate several plausible interpretations of an ambiguous question,
-- explain the same concept for different audiences,
-- inspect a short piece of code and suggest a repair,
-- compare alternative solutions and expose trade-offs.
 
 Then ask:
 
-> What made this useful?
+```text
+Turn these notes into a concise action list.
+For each action, show the owner and deadline if they are stated.
+If either is missing, write "not stated". Do not invent missing details.
+```
 
-Was it:
+This is not intended as a trick. It tests whether the model can transform messy language into a useful structure while respecting a simple non-invention constraint.
 
-- stored knowledge?
-- pattern recognition?
-- language generation?
-- reasoning?
-- retrieval?
-- tool use?
-- the quality of our prompt?
+Then change one instruction:
 
-“AI capability” is not one single property.
+```text
+Now group the actions into: before Thursday, before Friday, and unresolved.
+```
+
+Ask why this was useful. The value may come from extraction, language transformation, organisation and instruction-following rather than from anything that looks like a traditional intelligence puzzle.
+
+### Record the live result
+
+Keep the validation note beside the demo rather than relying on memory:
+
+```text
+Prompt:
+Model / product:
+Date:
+Outcome:
+Stable over repeated runs? yes / no
+What capability did this probe?
+What changed after the controlled modification?
+```
+
+The exact model versions used in the lecture should be written into this note when the prompts are revalidated shortly before teaching.
 
 > [!NOTE]
 > **Do not preserve a demo just because it once produced a funny failure.**
@@ -1271,103 +1281,88 @@ Was it:
 
 <a id="highlight-6-build"></a>
 <details>
-<summary><strong>6 · Build something small — One model call, no magic</strong></summary>
+<summary><strong>6 · Build something small — One local model call, no magic</strong></summary>
 
 <br>
 
-The final step is to stop treating the model as a website and call one directly.
+The final step is to stop treating a language model as a website and call one ourselves.
 
-We are not trying to build ChatGPT in class.
-
-We are building the smallest useful object:
+For this build we use **Ollama**. Ollama runs a downloaded model on the local machine and exposes it through a local service. For a local model, the programme talks to `localhost`; there is no OpenAI key, Anthropic key or paid API account involved.
 
 ```mermaid
 flowchart LR
     Q["Question"] --> P["Our Python program"]
-    P --> API["Model API"]
-    API --> R["Response"]
     I["Instructions"] --> P
+    C["Context"] --> P
+    P --> O["Ollama on localhost"]
+    O --> M["Downloaded local model"]
+    M --> R["Response"]
 ```
 
-*Figure 13. Minimal architecture for the Week 1 API demonstration. Original diagram created for this Wiki; no external image licence is used.*
+*Figure 13. Minimal architecture for the Week 1 local-model demonstration. The Python programme calls Ollama on the same machine; Ollama runs the selected downloaded model. Original diagram created for this Wiki; no external image licence is used.*
 
-That is enough to expose an important architectural point.
+That small change matters.
 
-The “AI application” contains more than the model.
+We have spent the class looking at ChatGPT and Claude because they are convenient systems to interact with. The model we use here does **not** come from either product.
 
-It also contains:
-
-- our instructions,
-- our input,
-- our code,
-- our interface,
-- and the decisions we make about what happens to the output.
-
-### Step 0 · What you need
-
-For the live demonstration:
-
-- Python
-- the OpenAI Python package
-- an API key stored in an environment variable
-- a currently available model ID
-
-Install the package:
-
-```bash
-python -m pip install --upgrade openai
-```
-
-Set the API key in the shell environment rather than writing it into the source file:
-
-```bash
-export OPENAI_API_KEY="..."
-```
-
-Make the model configurable rather than hard-coding a model name:
-
-```bash
-export OPENAI_MODEL="<model-id>"
-```
-
-Use a model ID that is available in the API project **at the time of the class**. Model names change; the teaching point should not depend on one particular snapshot of the catalogue.
-
-> [!WARNING]
-> **Never commit an API key to GitHub.**
+> [!IMPORTANT]
+> **AI is not ChatGPT — now we can see that in the architecture.**
 >
-> The source code should contain no secret credentials.
+> Our programme needs a model, instructions, context and an interface. ChatGPT is one way those pieces can be packaged. It is not the definition of AI, or even the definition of a language-model application.
 
-### Step 1 · Make one call
+### The ten-minute live build
 
-Create:
+For the classroom demonstration, assume Ollama and the model have already been installed.
 
-```text
-witness.py
+Check that Ollama can see the downloaded models:
+
+```bash
+ollama list
 ```
 
-with:
+Set the model we want to use. The Week 1 classroom baseline in **September 2026** is `qwen3.5:4b`; the variable is deliberately separate from the Python code so we can change the course model later without rewriting the programme.
+
+**macOS / Linux**
+
+```bash
+export CT319_MODEL="qwen3.5:4b"
+```
+
+**Windows PowerShell**
+
+```powershell
+$env:CT319_MODEL = "qwen3.5:4b"
+```
+
+Create `witness.py`:
 
 ```python
 import os
-from openai import OpenAI
+from ollama import chat
 
-client = OpenAI()
+model = os.getenv("CT319_MODEL")
 
-model = os.environ["OPENAI_MODEL"]
+if not model:
+    raise SystemExit("CT319_MODEL is not set. Choose an installed Ollama model first.")
 
 question = input("Question: ")
 
-response = client.responses.create(
+response = chat(
     model=model,
-    instructions=(
-        "You are a witness in a classroom Turing-style experiment. "
-        "Answer naturally and briefly."
-    ),
-    input=question,
+    messages=[
+        {
+            "role": "system",
+            "content": (
+                "You are a witness in a classroom Turing-style experiment. "
+                "Answer naturally and briefly."
+            ),
+        },
+        {"role": "user", "content": question},
+    ],
 )
 
 print()
-print(response.output_text)
+print(response.message.content)
 ```
 
 Run it:
@@ -1376,15 +1371,13 @@ Run it:
 python witness.py
 ```
 
-That is already enough for a live experiment.
+On some Windows installations, use `py witness.py` instead.
 
-### Step 2 · Change the instructions, not the model
+That is our first local model call.
 
-Now modify only:
+### Change the instructions, not the model
 
-```python
-instructions=
-```
+Keep the same question and the same `CT319_MODEL`. Change only the system instruction.
 
 Try:
 
@@ -1396,93 +1389,375 @@ Then:
 
 ```text
 Answer like a slightly tired university student replying in a group chat.
-Keep the persona consistent.
+Keep the persona consistent and keep the answer short.
 ```
 
-Then:
+Run the same question again.
+
+The downloaded model has not changed. The observed behaviour has.
+
+That gives us a small, local version of the lesson from Jones & Bergen's PERSONA condition: evaluation is affected by more than a model name.
+
+### Change the context, not the model
+
+Now keep the model and task fixed but change who the answer is for.
+
+Use the question:
 
 ```text
-Do not pretend to have personal experiences.
-If asked about something you did physically, say so naturally.
+Explain what localhost means in two sentences.
 ```
 
-Run the same user question each time.
+Compare these two pieces of context:
 
-The model is the same.
+```text
+The reader has never used a terminal before.
+```
 
-The observed behaviour changes.
+and:
 
-That connects directly to the PERSONA result in the 2026 paper.
+```text
+The reader is a software engineer debugging a local service.
+```
 
-### Step 3 · Ask what the application actually is
+The underlying model can stay the same while the useful answer changes because the **context** has changed.
 
-It is tempting to say:
+### Swap the model without rewriting the programme
+
+If another local model is already installed, change only `CT319_MODEL` and run `witness.py` again.
+
+```bash
+ollama list
+```
+
+This gives us another controlled comparison:
+
+```text
+same code
++ same instructions
++ same question
++ different model
+= different observed behaviour
+```
+
+The programme does not need to know whether the model is Qwen, Gemma or another Ollama-compatible local model. It only needs the installed model name.
+
+<details>
+<summary><strong>Reproduce this yourself — complete setup from a clean machine</strong></summary>
+
+<br>
+
+You do **not** need an OpenAI account or an API key for this exercise. We are deliberately using a downloaded local model. Ollama's local API is served by default at `http://localhost:11434`, and local access does not require authentication.
+
+#### 0 · Check the machine
+
+You need:
+
+- a supported macOS, Windows or Linux machine,
+- enough free storage for Ollama and a downloaded model,
+- Python 3.8 or newer for the official Ollama Python library,
+- internet access for the initial software/model download.
+
+A model can occupy several gigabytes. If the course model is too heavy for your machine, use the lighter fallback below.
+
+#### 1 · Install Ollama
+
+**macOS**
+
+1. Open [Ollama for macOS](https://docs.ollama.com/macos).
+2. Download the `.dmg`.
+3. Drag Ollama into **Applications**.
+4. Launch Ollama once.
+5. Open Terminal and check:
+
+```bash
+ollama --version
+```
+
+The current Ollama macOS documentation requires macOS Sonoma 14 or newer; Apple M-series machines have CPU/GPU support, while x86 Macs run CPU-only.
+
+**Windows**
+
+1. Open [Ollama for Windows](https://docs.ollama.com/windows).
+2. Run `OllamaSetup.exe`.
+3. Launch Ollama. It normally runs in the background.
+4. Open PowerShell and check:
+
+```powershell
+ollama --version
+```
+
+The current Windows documentation requires Windows 10 22H2 or newer.
+
+**Linux**
+
+Use the official installer:
+
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+```
+
+Then start the Ollama service if it is not already running:
+
+```bash
+ollama serve
+```
+
+Keep that terminal open and use a second terminal for the remaining steps.
+
+#### 2 · Download a local model
+
+For the September 2026 class baseline:
+
+```bash
+ollama pull qwen3.5:4b
+```
+
+This Ollama build is about **3.4 GB**.
+
+If that is too large or slow on your machine, use the lighter course fallback:
+
+```bash
+ollama pull qwen3.5:2b-q4_K_M
+```
+
+The lighter fallback is about **1.9 GB**, but you should expect lower capability.
+
+> [!WARNING]
+> For this exercise, choose a **downloaded local model**, not a model whose name ends in `-cloud`. Cloud models are a different mode and can require an Ollama sign-in or authentication.
+
+Check what is installed:
+
+```bash
+ollama list
+```
+
+#### 3 · Test the model before writing Python
+
+Run the model directly:
+
+```bash
+ollama run qwen3.5:4b
+```
+
+Type a simple question. If you receive a response, three things are already working:
+
+```text
+Ollama is running
++ the model is installed
++ local inference works
+```
+
+If you installed the lighter fallback, use its name instead.
+
+#### 4 · Check Python
+
+```bash
+python --version
+```
+
+If Windows does not recognise `python`, try:
+
+```powershell
+py --version
+```
+
+If neither works, install Python from [python.org/downloads](https://www.python.org/downloads/), then open a new terminal.
+
+#### 5 · Create a project folder
+
+Create a folder called:
+
+```text
+ct319-local-llm
+```
+
+Open that folder in your terminal or VS Code.
+
+Optional but recommended: create a virtual environment.
+
+**macOS / Linux**
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+**Windows PowerShell**
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+#### 6 · Install the official Ollama Python library
+
+**macOS / Linux**
+
+```bash
+python -m pip install --upgrade ollama
+```
+
+**Windows**
+
+```powershell
+py -m pip install --upgrade ollama
+```
+
+#### 7 · Choose the model without hard-coding it
+
+Use the exact model name shown by `ollama list`.
+
+For the classroom baseline:
+
+**macOS / Linux**
+
+```bash
+export CT319_MODEL="qwen3.5:4b"
+```
+
+**Windows PowerShell**
+
+```powershell
+$env:CT319_MODEL = "qwen3.5:4b"
+```
+
+If you use the lighter model, set `CT319_MODEL` to that name instead. These commands set the variable for the **current terminal session**.
+
+#### 8 · Create `witness.py`
+
+Use the exact Python programme from the live build above.
+
+Then run:
+
+**macOS / Linux**
+
+```bash
+python witness.py
+```
+
+**Windows**
+
+```powershell
+py witness.py
+```
+
+Enter a question when prompted.
+
+#### 9 · Verify that the response is local
+
+The code does not contain an external API URL or an API key. The official Ollama Python library connects to the local Ollama service, whose default API address is:
+
+```text
+http://localhost:11434
+```
+
+The selected downloaded model performs the inference.
+
+#### 10 · If it does not work
+
+**`ollama: command not found`**
+
+Close and reopen the terminal after installation. On macOS, launch the Ollama application once so it can make the CLI available.
+
+**Connection refused / cannot connect to Ollama**
+
+Make sure the Ollama application is running. On Linux, run:
+
+```bash
+ollama serve
+```
+
+**`ModuleNotFoundError: No module named 'ollama'`**
+
+Install the Python library in the same Python environment used to run the programme:
+
+```bash
+python -m pip install ollama
+```
+
+On Windows, use `py -m pip install ollama` if you run the script with `py`.
+
+**Model not found**
+
+Check the installed names:
+
+```bash
+ollama list
+```
+
+Then either set `CT319_MODEL` to an installed model or download the intended one with `ollama pull`.
+
+**The response is extremely slow or the machine runs out of memory**
+
+Stop the run and use the smaller course fallback. Local models trade capability against memory and speed; different laptops will not have identical performance.
+
+**The first response is much slower than later responses**
+
+That can happen because the model must first be loaded into memory. Run a second short prompt before deciding that the setup is broken.
+
+</details>
+
+### What did we actually build?
+
+It is tempting to draw the system as:
 
 ```text
 the AI = the model
 ```
 
-But our tiny program already suggests something richer:
+But even this tiny programme gives us a better description:
 
 ```text
-application behaviour
+observed application behaviour
 =
 model
 + instructions
-+ user input
 + context
++ user input
 + code
++ local runtime
 + interface
 ```
 
-That is why evaluation cannot always be reduced to a model name.
+This is why the PERSONA result in the 2026 paper matters, why our CT319 test needs controlled conditions, and why a model name alone does not describe the whole system being evaluated.
 
-### Step 4 · Make it our Turing witness
+### Primary technical references
 
-We can extend the script later so that:
+**Ollama Quickstart**
 
-- the question is sent to multiple models,
-- a human answer is entered manually,
-- responses are shuffled,
-- the class sees only A/B/C,
-- identities are revealed after voting.
+[Ollama — Quickstart](https://docs.ollama.com/quickstart)
 
-The important conceptual step has already happened.
+**Local API**
 
-We have moved from:
+[Ollama — API introduction](https://docs.ollama.com/api/introduction)
 
-```text
-"use ChatGPT"
-```
+The local API is served at `http://localhost:11434/api`.
 
-to:
+**Authentication**
 
-```text
-"design an AI-mediated system"
-```
+[Ollama — Authentication](https://docs.ollama.com/api/authentication)
 
-### API reference
+Local `localhost` access requires no authentication; cloud access is different.
 
-The current OpenAI API uses the **Responses API** for creating model responses. The example above uses `client.responses.create(...)` and the SDK convenience property `response.output_text`.
+**Python library**
 
-Official reference:
+[Ollama Python library — GitHub](https://github.com/ollama/ollama-python)
 
-[OpenAI API — Create a model response](https://developers.openai.com/api/reference/cli/resources/responses/methods/create)
-
-The model ID remains configurable because available model names change over time.
+The official Python client requires Python 3.8 or newer and provides the `chat(...)` call used above.
 
 > [!IMPORTANT]
 > **Why this matters this week**
 >
-> ELIZA showed us rules.
+> ELIZA showed us rules and a script.
 >
-> Turing gave us an evaluation.
+> Turing gave us a way to evaluate behaviour.
 >
-> The 2026 experiment showed that prompts and interfaces affect the result.
+> Jones & Bergen showed that instructions, context and interface can change the result dramatically.
 >
-> The small build makes that concrete:
+> Our local build makes the system visible:
 >
-> **what users experience is produced by a whole system, not by a model name alone.**
+> **the behaviour we observe comes from a model operating inside a larger designed system — and that system does not have to be ChatGPT.**
 
 </details>
 
@@ -1490,7 +1765,7 @@ The model ID remains configurable because available model names change over time
 
 ## Bringing the highlights together
 
-ELIZA, Turing, our classroom test, the 2026 experiment, the live challenges and the API build all point back to the same three lenses.
+ELIZA, Turing, our classroom test, the 2026 experiment, the live challenges and the local Ollama build all point back to the same three lenses.
 
 ### Behaviour
 
@@ -1588,8 +1863,15 @@ No open reuse licence identified on the source page; copyright remains with the 
 https://www.youtube.com/watch?v=3wLqsRLvV-c  
 No open reuse licence identified on the source page; copyright remains with TED-Ed and credited creators. Linked preview only.
 
-**OpenAI API reference.** Responses API — create a model response.  
-https://developers.openai.com/api/reference/cli/resources/responses/methods/create
+**Ollama documentation.** Quickstart and local API documentation.  
+https://docs.ollama.com/quickstart  
+https://docs.ollama.com/api/introduction
+
+**Ollama Python library.** Official Python client.  
+https://github.com/ollama/ollama-python
+
+**Qwen 3.5 model library.** Current September 2026 classroom baseline and lighter variants.  
+https://ollama.com/library/qwen3.5
 
 ---
 
