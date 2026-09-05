@@ -170,7 +170,7 @@ Keep that last question. It returns when we get to ChatGPT and Claude.
 ## Alan Turing
 
 | | **Alan Turing (1912–1954)** |
-| --- | --- |
+| --- |
 | ![Alan Turing in 1951](https://commons.wikimedia.org/wiki/Special:FilePath/Alan%20Turing%20(1951).jpg?width=360) | **1936** — general-purpose computation<br>**1939–45** — cryptanalysis at Bletchley Park<br>**1950** — *Computing Machinery and Intelligence* |
 
 <sub>Alan Turing, 1951 · public-domain photograph via Wikimedia Commons.</sub>
