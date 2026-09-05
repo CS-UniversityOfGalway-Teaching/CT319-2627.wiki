@@ -38,11 +38,11 @@ flowchart LR
 > **1966. No web. No large language model. No neural chatbot.**  
 > Yet ELIZA could still make people feel that a computer was listening to them.
 
-ELIZA was created by **Joseph Weizenbaum at MIT in the mid-1960s**. Its most famous script, **DOCTOR**, imitated a Rogerian psychotherapist by matching patterns in what a user typed and transforming parts of the input into a reply.
+<sub>ELIZA was created by **Joseph Weizenbaum at MIT in the mid-1960s**. Its most famous script, **DOCTOR**, imitated a Rogerian psychotherapist by matching patterns in what a user typed and transforming parts of the input into a reply.</sub>
 
-![A conversation with ELIZA](https://commons.wikimedia.org/wiki/Special:FilePath/ELIZA%20conversation.png?width=900)
+![A conversation with ELIZA](https://commons.wikimedia.org/wiki/Special:FilePath/ELIZA%20conversation.png?width=1200)
 
-<sub>Example ELIZA conversation · public-domain text image via Wikimedia Commons.</sub>
+<sub><em>Example ELIZA conversation · public-domain text image via Wikimedia Commons.</em></sub>
 
 > [!TIP]
 > **Look at the interface before you look at the mechanism.**  
@@ -61,7 +61,7 @@ YOU:   I don't think I am ready.
 ELIZA: Why don't you think you are ready?
 ```
 
-Nothing here requires ELIZA to maintain a rich model of your life, understand examinations or experience concern. Yet the conversation can still **feel** responsive.
+<sub>Nothing here requires ELIZA to maintain a rich model of your life, understand examinations or experience concern. Yet the conversation can still **feel** responsive.</sub>
 
 > [!NOTE]
 > **The interesting part of ELIZA is not how clever the program was. It is how readily humans supplied the missing intelligence themselves.**
@@ -90,33 +90,33 @@ ELIZA separates two things that are easy to confuse:
 1. **the behaviour we observe**, and
 2. **the mechanism producing that behaviour**.
 
-A system can produce convincing conversational behaviour using a mechanism that is much simpler than the user imagines.
+<sub>A system can produce convincing conversational behaviour using a mechanism that is much simpler than the user imagines.</sub>
 
-This tendency to attribute understanding, intention or emotion to a system because of its responses is often discussed as the **ELIZA effect**.
+<sub>This tendency to attribute understanding, intention or emotion to a system because of its responses is often discussed as the **ELIZA effect**.</sub>
 
 </details>
 
 <details>
 <summary><strong>Primary source · What did Weizenbaum actually build?</strong></summary>
 
-Weizenbaum's original ELIZA paper describes a system based on **keyword-triggered decomposition rules** and **reassembly rules**. In other words, it analyses parts of the user's sentence, matches a rule, transforms the text and produces a response.
+<sub>Weizenbaum's original ELIZA paper describes a system based on **keyword-triggered decomposition rules** and **reassembly rules**. In other words, it analyses parts of the user's sentence, matches a rule, transforms the text and produces a response.</sub>
 
-That is a much more concrete description than saying ELIZA was an early form of “AI”.
+<sub>That is a much more concrete description than saying ELIZA was an early form of “AI”.</sub>
 
 - [Weizenbaum, *ELIZA — a computer program for the study of natural language communication between man and machine* (1966)](https://doi.org/10.1145/365153.365168)
 - [Original ELIZA source code + DOCTOR script](https://commons.wikimedia.org/wiki/File:ORIGINAL_ELIZA_IN_MAD_SLIP.pdf)
 - [MIT archive record for the 1965 source listing](https://dome.mit.edu/handle/1721.3/201699)
 
-<kbd>EXPLORE</kbd> If you are curious, open the original source listing and search for the **DOCTOR** script. The interesting question is not whether the code “looks intelligent”; it is how those rules create an interaction that *feels* intelligent.
+![EXPLORE](https://img.shields.io/badge/EXPLORE-8c8c8c?style=flat-square) If you are curious, open the original source listing and search for the **DOCTOR** script. The interesting question is not whether the code “looks intelligent”; it is how those rules create an interaction that *feels* intelligent.
 
 </details>
 
 ### Try ELIZA
 
-<kbd>TRY</kbd> **2–3 min**  
+![TRY](https://img.shields.io/badge/TRY-1a1a1a?style=flat-square) **2–3 min**  
 [Talk to ELIZA](https://www.masswerk.at/eliza/)
 
-Do not deliberately try to break it immediately. Have an ordinary conversation first.
+<sub>Do not deliberately try to break it immediately. Have an ordinary conversation first.</sub>
 
 **While you use it, think about:**
 
@@ -140,22 +140,22 @@ Do not deliberately try to break it immediately. Have an ordinary conversation f
 
 <sub>Alan Turing, 1951 · public-domain photograph via Wikimedia Commons.</sub>
 
-Turing is one of the foundational figures of modern computer science and a central figure in the early intellectual history of artificial intelligence.
+<sub>Turing is one of the foundational figures of modern computer science and a central figure in the early intellectual history of artificial intelligence.</sub>
 
 His 1950 paper opens with a question that still sounds contemporary:
 
 > ## “Can machines think?”
 
-But Turing immediately runs into a problem. What exactly counts as a *machine*? More importantly, what exactly do we mean by *think*?
+<sub>But Turing immediately runs into a problem. What exactly counts as a *machine*? More importantly, what exactly do we mean by *think*?</sub>
 
-Rather than spend the entire argument trying to define intelligence, **Turing changes the problem**.
+<sub>Rather than spend the entire argument trying to define intelligence, **Turing changes the problem**.</sub>
 
 He proposes a game.
 
 ### Read Turing without reading all 27 pages
 <sub>📄 A guided route through the 1950 paper</sub>
 
-You do **not** need to read *Computing Machinery and Intelligence* from beginning to end to get something useful from it.
+<sub>You do **not** need to read *Computing Machinery and Intelligence* from beginning to end to get something useful from it.</sub>
 
 > [!TIP]
 > **Use the section headings, not page numbers.** Different online copies paginate differently.
@@ -171,19 +171,14 @@ You do **not** need to read *Computing Machinery and Intelligence* from beginnin
 <details>
 <summary><strong>Three arguments in §6 worth noticing</strong></summary>
 
-**The consciousness objection**  
-A machine might behave convincingly without settling the question of whether it has an inner experience. That distinction is still central when people argue about whether an LLM “understands”.
-
-**The “various disabilities” objection**  
-Turing lists claims that machines will never be able to do things such as make mistakes, use humour, learn from experience or behave with human variety. Some of these claims look very different after decades of AI development.
-
-**Lady Lovelace's objection**  
-The argument is that a machine can only do what we know how to order it to do. The modern version is easy to recognise: *can a generative model really create anything new, or is it merely rearranging what people put into it?*
+| The consciousness objection | The “various disabilities” objection | Lady Lovelace's objection |
+| --- | --- | --- |
+| <sub>A machine might behave convincingly without settling the question of whether it has an inner experience. That distinction is still central when people argue about whether an LLM “understands”.</sub> | <sub>Turing lists claims that machines will never be able to do things such as make mistakes, use humour, learn from experience or behave with human variety. Some of these claims look very different after decades of AI development.</sub> | <sub>The argument is that a machine can only do what we know how to order it to do. The modern version is easy to recognise: *can a generative model really create anything new, or is it merely rearranging what people put into it?*</sub> |
 
 </details>
 
-<kbd>READ</kbd> [Turing, *Computing Machinery and Intelligence* (1950)](https://doi.org/10.1093/mind/LIX.236.433)  
-<kbd>ARTEFACT</kbd> [Computer History Museum copy + PDF](https://www.computerhistory.org/chess/doc-431614f68ed44/)
+![READ](https://img.shields.io/badge/READ-595959?style=flat-square) [Turing, *Computing Machinery and Intelligence* (1950)](https://doi.org/10.1093/mind/LIX.236.433)  
+![ARTEFACT](https://img.shields.io/badge/ARTEFACT-595959?style=flat-square) [Computer History Museum copy + PDF](https://www.computerhistory.org/chess/doc-431614f68ed44/)
 
 > [!NOTE]
 > **One useful way to read Turing:** do not ask only *“Was he right?”* Ask *“Which part of the problem did he choose to make measurable, and what did that leave unresolved?”*
@@ -203,7 +198,7 @@ flowchart TB
     B -. hidden identity .-> M[Machine]
 ```
 
-The interrogator can ask questions but cannot see the participants.
+<sub>The interrogator can ask questions but cannot see the participants.</sub>
 
 The job is not to inspect the machine's code, architecture or hardware. The job is simply:
 
@@ -232,7 +227,7 @@ That matters because the paper is not simply a recipe for a benchmark. It is an 
 
 ### Turing's prediction
 
-Turing suggested that, around fifty years later, an average interrogator might have no better than about a **70% chance of correctly identifying the machine after five minutes of questioning**.
+<sub>Turing suggested that, around fifty years later, an average interrogator might have no better than about a **70% chance of correctly identifying the machine after five minutes of questioning**.</sub>
 
 > [!IMPORTANT]
 > **So what would you ask today to expose a modern machine?**
@@ -244,7 +239,7 @@ Turing suggested that, around fifty years later, an average interrogator might h
 ## 4 · Design our Turing Test
 <sub>🧪 Decide the evidence before you collect it</sub>
 
-Before we ask ChatGPT or Claude anything, we need to decide what would count as evidence.
+<sub>Before we ask ChatGPT or Claude anything, we need to decide what would count as evidence.</sub>
 
 ### What would you ask?
 
@@ -271,9 +266,9 @@ Before we ask ChatGPT or Claude anything, we need to decide what would count as 
 
 ### In class
 
-<kbd>DISCUSS</kbd> We will choose a small number of questions and use them in the **CT319 Turing Test**.
+![DISCUSS](https://img.shields.io/badge/DISCUSS-1a1a1a?style=flat-square) We will choose a small number of questions and use them in the **CT319 Turing Test**.
 
-Keep proposed questions short. The goal is **not** to defeat the models with obscure trivia. The goal is to find questions where our judgement about **human behaviour** becomes interesting.
+<sub>Keep proposed questions short. The goal is **not** to defeat the models with obscure trivia. The goal is to find questions where our judgement about **human behaviour** becomes interesting.</sub>
 
 [↑ Back to top](#week-1--can-machines-think)
 
@@ -282,7 +277,7 @@ Keep proposed questions short. The goal is **not** to defeat the models with obs
 ## 5 · The CT319 Turing Test
 <sub>🕵️ Live classroom experiment</sub>
 
-Our classroom version uses **three witnesses**.
+<sub>Our classroom version uses **three witnesses**.</sub>
 
 ```mermaid
 flowchart LR
@@ -303,7 +298,7 @@ Hidden behind **A**, **B** and **C** are:
 | one participant | **ChatGPT** |
 | one participant | **Claude** |
 
-Every witness receives the same question. Their identities stay hidden until the reveal.
+<sub>Every witness receives the same question. Their identities stay hidden until the reveal.</sub>
 
 > ## Your task
 > **Which witness is human?**
@@ -324,9 +319,9 @@ Look for the cues you instinctively trust:
 ## 6 · A modern reality check
 <sub>📊 Jones & Bergen, PNAS 2026 · What happens when modern LLMs take the test?</sub>
 
-Seventy-five years after Turing's paper, **Cameron R. Jones and Benjamin K. Bergen** ran a modern version of the three-party Turing Test with real human judges and contemporary language models.
+<sub>Seventy-five years after Turing's paper, **Cameron R. Jones and Benjamin K. Bergen** ran a modern version of the three-party Turing Test with real human judges and contemporary language models.</sub>
 
-Their paper, *Large language models pass a standard three-party Turing test*, was published in **PNAS in May 2026**. The studies were **randomised, controlled and preregistered**.
+<sub>Their paper, *Large language models pass a standard three-party Turing test*, was published in **PNAS in May 2026**. The studies were **randomised, controlled and preregistered**.</sub>
 
 > [!IMPORTANT]
 > ## This was not “ask ChatGPT a few questions and see what happens”
@@ -375,18 +370,18 @@ flowchart LR
 
 ### What was in the PERSONA prompt?
 
-This was more than simply telling the model to “sound human”. The researchers instructed it to behave like a **young, relatively introverted person who knew internet culture and used informal language/slang**.
+<sub>This was more than simply telling the model to “sound human”. The researchers instructed it to behave like a **young, relatively introverted person who knew internet culture and used informal language/slang**.</sub>
 
-The setup also supplied contextual details such as a name, location, languages, current timestamps and information that human participants might reasonably know. Artificial responses were delayed to imitate **reading, thinking and typing time**.
+<sub>The setup also supplied contextual details such as a name, location, languages, current timestamps and information that human participants might reasonably know. Artificial responses were delayed to imitate **reading, thinking and typing time**.</sub>
 
 <details>
 <summary><strong>Gem · Why the prompt matters</strong></summary>
 
-Without a prompt, an LLM could fail for a trivial reason — for example by immediately declaring that it is an AI assistant.
+<sub>Without a prompt, an LLM could fail for a trivial reason — for example by immediately declaring that it is an AI assistant.</sub>
 
-So the interesting question is not simply whether prompting “cheats”. Every artificial participant is shaped by human design: ELIZA by its script, an LLM by its system prompt, and potentially a future model by fine-tuning.
+<sub>So the interesting question is not simply whether prompting “cheats”. Every artificial participant is shaped by human design: ELIZA by its script, an LLM by its system prompt, and potentially a future model by fine-tuning.</sub>
 
-The paper therefore treats the ability to **adapt behaviour when instructed** as part of the capability being tested.
+<sub>The paper therefore treats the ability to **adapt behaviour when instructed** as part of the capability being tested.</sub>
 
 For CT319, keep this in mind when we run ChatGPT and Claude: **the prompt is part of the experimental design**.
 
@@ -394,7 +389,7 @@ For CT319, keep this in mind when we run ChatGPT and Claude: **the prompt is par
 
 ### Fifteen minutes did not make the problem disappear
 
-A later replication made the conversations **three times longer** and replaced the deprecated GPT-4.5 with GPT-5.
+<sub>A later replication made the conversations **three times longer** and replaced the deprecated GPT-4.5 with GPT-5.</sub>
 
 | 15-minute replication | Selected as human |
 | --- | ---: |
@@ -402,14 +397,14 @@ A later replication made the conversations **three times longer** and replaced t
 | **LLaMa-3.1 + PERSONA** | **56%** |
 | ELIZA | 17% |
 
-Both persona-prompted LLMs remained difficult for interrogators to distinguish from humans, while ELIZA became much easier to identify.
+<sub>Both persona-prompted LLMs remained difficult for interrogators to distinguish from humans, while ELIZA became much easier to identify.</sub>
 
 > [!TIP]
 > This matters because an obvious criticism of a five-minute test is simply: *“Give me longer and I will catch it.”* The replication suggests that **more time alone is not enough**, at least at fifteen minutes under these conditions.
 
 ### The most interesting result may be how humans judged
 
-The researchers did not only record who won. They also analysed **what interrogators tried** and **why they believed someone was human**.
+<sub>The researchers did not only record who won. They also analysed **what interrogators tried** and **why they believed someone was human**.</sub>
 
 | What interrogators did | Approx. share of games |
 | --- | ---: |
@@ -419,7 +414,7 @@ The researchers did not only record who won. They also analysed **what interroga
 | Situational-awareness questions | 13% |
 | **Knowledge and reasoning questions** | **12%** |
 
-Only a small minority concentrated on the kind of formal knowledge or reasoning abilities we often associate with an “intelligence test”. Instead, judgements leaned heavily on **language style, conversational flow, personality, emotion and social behaviour**.
+<sub>Only a small minority concentrated on the kind of formal knowledge or reasoning abilities we often associate with an “intelligence test”. Instead, judgements leaned heavily on **language style, conversational flow, personality, emotion and social behaviour**.</sub>
 
 > [!NOTE]
 > One of the more revealing cues was **lack of knowledge**. A mistake, typo or admission of ignorance could make a witness look *more* human, because modern AI systems are expected to know too much.
@@ -427,9 +422,9 @@ Only a small minority concentrated on the kind of formal knowledge or reasoning 
 <details>
 <summary><strong>Gem · The best questions were not necessarily the obvious ones</strong></summary>
 
-The paper reports that interrogators were often most accurate when they did something **unusual**, challenged how the witness handled a question, or used familiar LLM-style jailbreak instructions.
+<sub>The paper reports that interrogators were often most accurate when they did something **unusual**, challenged how the witness handled a question, or used familiar LLM-style jailbreak instructions.</sub>
 
-Questions about ordinary human experience or the weather were comparatively weak discriminators.
+<sub>Questions about ordinary human experience or the weather were comparatively weak discriminators.</sub>
 
 This gives us something useful to test in our own classroom experiment: **are the questions we think are “very human” actually good at distinguishing humans from machines?**
 
@@ -437,7 +432,7 @@ This gives us something useful to test in our own classroom experiment: **are th
 
 ### Read this paper selectively
 
-You do **not** need to read every statistical test. If you want the important parts, use this route:
+<sub>You do **not** need to read every statistical test. If you want the important parts, use this route:</sub>
 
 | Read | Why it matters |
 | --- | --- |
@@ -454,7 +449,7 @@ You do **not** need to read every statistical test. If you want the important pa
 <details>
 <summary><strong>1 · Passing the test is an indistinguishability claim</strong></summary>
 
-A model does not need to demonstrate consciousness or solve every intellectual task. In this experiment, “passing” means that human interrogators **cannot reliably distinguish it from the real human witness**.
+<sub>A model does not need to demonstrate consciousness or solve every intellectual task. In this experiment, “passing” means that human interrogators **cannot reliably distinguish it from the real human witness**.</sub>
 
 That is a narrower claim than “the model is intelligent”.
 
@@ -463,9 +458,9 @@ That is a narrower claim than “the model is intelligent”.
 <details>
 <summary><strong>2 · The Turing Test may now measure human-likeness more directly than intelligence</strong></summary>
 
-The authors argue that contemporary machines are already exceptionally strong at many traditional knowledge, logic and numerical tasks. Those abilities may therefore no longer be what people use to identify a human.
+<sub>The authors argue that contemporary machines are already exceptionally strong at many traditional knowledge, logic and numerical tasks. Those abilities may therefore no longer be what people use to identify a human.</sub>
 
-Instead, social behaviour, imperfection, conversational rhythm and cultural cues become more diagnostic.
+<sub>Instead, social behaviour, imperfection, conversational rhythm and cultural cues become more diagnostic.</sub>
 
 **The target has moved because our idea of what machines are good at has moved.**
 
@@ -478,16 +473,16 @@ The test does not produce a model score in isolation. Performance depends on:
 
 `model` · `prompt` · `human opponent` · `interrogator` · `shared culture` · `interface` · `time limit`
 
-That makes the Turing Test messy — but also unusually interesting compared with a fixed benchmark containing a list of questions and predetermined answers.
+<sub>That makes the Turing Test messy — but also unusually interesting compared with a fixed benchmark containing a list of questions and predetermined answers.</sub>
 
 </details>
 
 <details>
 <summary><strong>4 · Passing has consequences even if you reject the intelligence claim</strong></summary>
 
-The authors use the idea of **“counterfeit people”** to discuss systems that can convincingly stand in for humans during short interactions.
+<sub>The authors use the idea of **“counterfeit people”** to discuss systems that can convincingly stand in for humans during short interactions.</sub>
 
-Even if passing a Turing Test tells us nothing decisive about consciousness, the capacity to be mistaken for a person matters for **social engineering, misinformation, automated work and online interaction**.
+<sub>Even if passing a Turing Test tells us nothing decisive about consciousness, the capacity to be mistaken for a person matters for **social engineering, misinformation, automated work and online interaction**.</sub>
 
 That gives the experiment practical significance beyond the philosophy of mind.
 
@@ -495,7 +490,7 @@ That gives the experiment practical significance beyond the philosophy of mind.
 
 ### Questions to challenge the paper
 
-A good paper should give us things to argue with.
+<sub>A good paper should give us things to argue with.</sub>
 
 - Is **five minutes** enough to tell us anything meaningful? What about fifteen?
 - Does a carefully engineered PERSONA prompt test the model, the prompt writer, or both?
@@ -511,11 +506,11 @@ A good paper should give us things to argue with.
 
 ### Read · inspect · explore
 
-- <kbd>READ</kbd> [PNAS — final 2026 paper](https://doi.org/10.1073/pnas.2524472123)
-- <kbd>OPEN ACCESS</kbd> [PubMed Central — full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC13214042/)
-- <kbd>PREPRINT</kbd> [arXiv — HTML / PDF version](https://arxiv.org/abs/2503.23674)
-- <kbd>DATA</kbd> [OSF — anonymised conversation data](https://osf.io/jk7bw)
-- <kbd>TRY</kbd> [turingtest.live — experiment site referenced by the authors](https://turingtest.live/)
+- ![READ](https://img.shields.io/badge/READ-595959?style=flat-square) [PNAS — final 2026 paper](https://doi.org/10.1073/pnas.2524472123)
+- ![OPEN ACCESS](https://img.shields.io/badge/OPEN%20ACCESS-8c8c8c?style=flat-square) [PubMed Central — full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC13214042/)
+- ![PREPRINT](https://img.shields.io/badge/PREPRINT-8c8c8c?style=flat-square) [arXiv — HTML / PDF version](https://arxiv.org/abs/2503.23674)
+- ![DATA](https://img.shields.io/badge/DATA-8c8c8c?style=flat-square) [OSF — anonymised conversation data](https://osf.io/jk7bw)
+- ![TRY](https://img.shields.io/badge/TRY-1a1a1a?style=flat-square) [turingtest.live — experiment site referenced by the authors](https://turingtest.live/)
 
 > [!TIP]
 > **Best five-minute revision route:** read the abstract, inspect the result table above, then read **Strategies & reasons** and **What does the Turing test measure?** Those two sections connect directly back to our CT319 experiment.
@@ -537,9 +532,9 @@ But now return to ELIZA.
 
 ### Break the illusion
 
-<kbd>LIVE</kbd> In class we will run a small number of **pre-validated challenge prompts** against the same systems.
+![LIVE](https://img.shields.io/badge/LIVE-1a1a1a?style=flat-square) In class we will run a small number of **pre-validated challenge prompts** against the same systems.
 
-We are not looking for internet party tricks or stale “gotchas”. We are looking for tasks that help us ask:
+<sub>We are not looking for internet party tricks or stale “gotchas”. We are looking for tasks that help us ask:</sub>
 
 - Is the answer internally consistent?
 - Did the model notice missing information?
@@ -559,10 +554,10 @@ We are not looking for internet party tricks or stale “gotchas”. We are look
 
 [![TED-Ed · The Turing test — Can a computer pass for a human?](https://img.youtube.com/vi/3wLqsRLvV-c/hqdefault.jpg)](https://www.youtube.com/watch?v=3wLqsRLvV-c)
 
-<kbd>WATCH</kbd> **about 5 min**  
+![WATCH](https://img.shields.io/badge/WATCH-1a1a1a?style=flat-square) **about 5 min**  
 [The Turing test: Can a computer pass for a human? — TED-Ed](https://www.youtube.com/watch?v=3wLqsRLvV-c)
 
-Use this as a quick revision route rather than another compulsory lecture.
+<sub>Use this as a quick revision route rather than another compulsory lecture.</sub>
 
 ---
 
@@ -576,7 +571,7 @@ Use this as a quick revision route rather than another compulsory lecture.
 > **Mechanism** — How is that behaviour being produced?  
 > **Evaluation** — What have we really shown when a system performs well?
 
-Search algorithms, heuristics, optimisation, machine learning and modern generative AI all look different when we keep those three lenses separate.
+<sub>Search algorithms, heuristics, optimisation, machine learning and modern generative AI all look different when we keep those three lenses separate.</sub>
 
 ---
 
@@ -609,10 +604,10 @@ We will keep returning to the tension between **behaviour, mechanism and evaluat
 
 | Type | Time | Resource |
 | --- | ---: | --- |
-| <kbd>TRY</kbd> | 2–3 min | [Talk to ELIZA](https://www.masswerk.at/eliza/) |
-| <kbd>WATCH</kbd> | ~5 min | [The Turing test — TED-Ed](https://www.youtube.com/watch?v=3wLqsRLvV-c) |
-| <kbd>READ</kbd> | 10–15 min guided | [Turing, *Computing Machinery and Intelligence* (1950)](https://doi.org/10.1093/mind/LIX.236.433) — use the reading guide above |
-| <kbd>READ</kbd> | 5–8 min | [Jones & Bergen, selected parts of the 2026 PNAS Turing Test paper](https://doi.org/10.1073/pnas.2524472123) |
+| ![TRY](https://img.shields.io/badge/TRY-1a1a1a?style=flat-square) | 2–3 min | [Talk to ELIZA](https://www.masswerk.at/eliza/) |
+| ![WATCH](https://img.shields.io/badge/WATCH-1a1a1a?style=flat-square) | ~5 min | [The Turing test — TED-Ed](https://www.youtube.com/watch?v=3wLqsRLvV-c) |
+| ![READ](https://img.shields.io/badge/READ-595959?style=flat-square) | 10–15 min guided | [Turing, *Computing Machinery and Intelligence* (1950)](https://doi.org/10.1093/mind/LIX.236.433) — use the reading guide above |
+| ![READ](https://img.shields.io/badge/READ-595959?style=flat-square) | 5–8 min | [Jones & Bergen, selected parts of the 2026 PNAS Turing Test paper](https://doi.org/10.1073/pnas.2524472123) |
 
 ### Explore further
 
