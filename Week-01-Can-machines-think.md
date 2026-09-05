@@ -1,8 +1,17 @@
-**Can a machine appear intelligent without understanding anything?**
+# Can a machine appear intelligent without understanding anything?
 
-Week 1 of CT319 approaches that question through one continuous story. A 1960s pattern-matching program convinced people it was listening to them. Alan Turing, writing earlier still, decided that "can machines think?" was the wrong question and replaced it with a game he could actually run. We run our own version of that game in class. And in 2026, a controlled study found that GPT-4.5 was judged to be the human *more often than the real human was*.
+This week, we are going to **test that question rather than just talk about it**.
 
-The story is deliberately told out of chronological order: ELIZA (1966) comes before Turing (1950) because the experience of being fooled is more useful to have **before** you read the argument about what being fooled proves.
+We begin with **ELIZA**, a chatbot built in the 1960s that could make a conversation feel surprisingly convincing despite using very simple rules. From there, we go back to **Alan Turing** and his famous question: *Can machines think?*
+
+Turing's answer was not to define intelligence. Instead, he proposed a test based on what we can actually observe.
+
+We will then design and run our own **CT319 Turing Test**, using a human participant, ChatGPT and Claude, before comparing what happens in class with a controlled 2026 study of modern language models.
+
+> [!NOTE]
+> **Why start with ELIZA before Turing?**
+>
+> Deliberately. It is more useful to experience how easily a machine can appear convincing **before** asking what that appearance actually proves.
 
 ![CT319](https://img.shields.io/badge/CT319-Artificial%20Intelligence-1a1a1a?style=flat-square) ![Week 1](https://img.shields.io/badge/Week-1-595959?style=flat-square) ![~20 min read](https://img.shields.io/badge/reading%20time-20%20min-8c8c8c?style=flat-square) ![Story + live test](https://img.shields.io/badge/format-story%20%2B%20live%20test-8c8c8c?style=flat-square)
 
