@@ -51,7 +51,7 @@ These are related, but they are not interchangeable. Observing intelligent-looki
 
 <a id="highlight-1-eliza"></a>
 <details open>
-<summary><strong>[WK-01-01] ELIZA — How little machinery is enough to look intelligent?</strong></summary>
+<summary><h3>[WK-01-01] ELIZA — How little machinery is enough to look intelligent?</h3></summary>
 
 <br>
 
