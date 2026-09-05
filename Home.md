@@ -12,4 +12,4 @@ The **formal lecture slides and notes live on Canvas**. This wiki is not a repla
 
 ## How the week pages are organised
 
-Every week page opens with a short lead, a complete table of contents, and a legend explaining the inline labels. Paragraphs beginning **In class** describe what we do together in the session — if you are revising later, you can skip them and the page still reads straight through. Full citations are gathered in a **References** section at the foot of each page.
+Every week page opens with a short lead and a table of contents, then runs straight into the material. Paragraphs beginning **In class** describe what we do together in the session — if you are revising later, you can skip them and the page still reads straight through. Full citations, plus a legend for the inline labels, are gathered at the foot of each page.
