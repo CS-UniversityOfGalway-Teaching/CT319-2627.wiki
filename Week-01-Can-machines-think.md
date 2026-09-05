@@ -1,215 +1,397 @@
 # Week 1 - Can machines think?
 
 > **This week's question**  
-> Can a machine appear intelligent without understanding anything?
+> **Can a machine appear intelligent without understanding anything?**
 
-The formal Week 1 lecture slides and notes are on Canvas. This page is the companion material for the discussion, experiment and revision.
-
----
-
-## Start here - meet ELIZA
-
-**[TRY - 2 MIN] [Talk to ELIZA](https://www.masswerk.at/eliza/)**
-
-Do this before reading the explanation below.
-
-Talk to ELIZA for a couple of minutes. Try an ordinary conversation rather than deliberately trying to break it.
-
-While you are using it, ask yourself:
-
-- Does ELIZA seem to understand what you are saying?
-- What made a reply feel convincing?
-- At what point did the illusion start to break?
-
-### What just happened?
-
-ELIZA was created by Joseph Weizenbaum at MIT in the mid-1960s. Its best-known script, **DOCTOR**, imitated a Rogerian psychotherapist. It did not use a large language model, a neural network or internet-scale training data. It worked largely through rules, keywords and transformations of what the user typed.
-
-The surprising part was not the sophistication of the program. It was the reaction of the people using it. Some users invested the conversation with emotion and meaning even when they knew the program did not understand them.
-
-**GEM**  
-A convincing conversation can make us attribute more intelligence to a system than its mechanism may justify.
-
-[Explore ELIZA and the history of chatbots - Computer History Museum](https://computerhistory.org/stories/chatbots-decoded/)
+This page is the Week 1 companion for CT319. The formal lecture slides and notes remain on Canvas. Everything below is here so you can revisit the **story, experiment, discussion and key ideas** without having to reconstruct the class from separate links.
 
 ---
 
-## Alan Turing
+## The story for this week
 
-Alan Turing was one of the founding figures of computer science and artificial intelligence.
+**ELIZA → Alan Turing → the imitation game → our own Turing Test → modern LLMs → what did we actually test?**
 
-Three dates are enough for this week's story:
+```mermaid
+flowchart LR
+    A["ELIZA<br/>1966"] --> B["Alan Turing<br/>1950"]
+    B --> C["The imitation game"]
+    C --> D["Design our test"]
+    D --> E["Human vs ChatGPT vs Claude"]
+    E --> F["Did they pass?"]
+    F --> G["What does passing mean?"]
+```
+
+---
+
+# 1. Start here - meet ELIZA
+
+Before ChatGPT, before the web, and long before modern neural networks, there was **ELIZA**.
+
+ELIZA was created by **Joseph Weizenbaum at MIT in the mid-1960s**. Its most famous script, **DOCTOR**, imitated a Rogerian psychotherapist by matching patterns in what a user typed and transforming parts of the input into a reply.
+
+A conversation might look like this:
+
+```text
+YOU:   I am worried about my exams.
+ELIZA: Why do you say you are worried about your exams?
+
+YOU:   My revision is going badly.
+ELIZA: Tell me more about your revision.
+
+YOU:   I don't think I am ready.
+ELIZA: Why don't you think you are ready?
+```
+
+Nothing here requires ELIZA to maintain a rich model of your life, understand examinations or experience concern. Yet the conversation can still **feel** responsive.
+
+> [!IMPORTANT]
+> **The interesting part of ELIZA is not how clever the program was. It is how readily humans supplied the missing intelligence themselves.**
+
+### What is ELIZA actually doing?
+
+A simplified version of the trick is:
+
+```text
+IF input contains "I am X"
+THEN reply "Why do you say you are X?"
+
+IF input contains "my X"
+THEN reply "Tell me more about your X."
+
+OTHERWISE
+reply with a generic continuation such as
+"Please go on."
+```
+
+<details>
+<summary><strong>Why this matters</strong></summary>
+
+ELIZA is useful because it separates two things that are easy to confuse:
+
+1. **the behaviour we observe**, and
+2. **the mechanism producing that behaviour**.
+
+A system can produce convincing conversational behaviour using a mechanism that is much simpler than the user imagines.
+
+This tendency to attribute understanding, intention or emotion to a system because of its responses is often discussed as the **ELIZA effect**.
+
+</details>
+
+### Try it
+
+**TRY · 2-3 min**  
+[Talk to ELIZA](https://www.masswerk.at/eliza/)
+
+Don't deliberately try to break it immediately. Have an ordinary conversation first.
+
+While you use it, ask yourself:
+
+- When did a reply feel convincing?
+- When did the illusion begin to break?
+- Were you reacting to what ELIZA *understood*, or to what its words encouraged you to imagine?
+
+> [!NOTE]
+> **Hold onto that last question. We will ask it again when we get to ChatGPT and Claude.**
+
+---
+
+# 2. Enter Alan Turing
+
+![Alan Turing in 1951](https://commons.wikimedia.org/wiki/Special:FilePath/Alan%20Turing%20(1951).jpg?width=420)
+
+*Alan Turing, 1951. Public-domain photograph via Wikimedia Commons.*
+
+Alan Turing is one of the foundational figures of modern computer science and a central figure in the early intellectual history of artificial intelligence.
+
+For this week, three moments are enough:
 
 | Year | Why it matters |
 | --- | --- |
 | **1936** | Turing formalised the idea of a general-purpose computing machine. |
-| **1939-45** | His wartime cryptanalytic work at Bletchley Park helped turn computation into a practical engineering problem. |
-| **1950** | He published *Computing Machinery and Intelligence* and opened with a deceptively simple question. |
+| **1939-45** | His wartime cryptanalytic work at Bletchley Park connected abstract computation with real machines and real problems. |
+| **1950** | He published *Computing Machinery and Intelligence*. |
+
+The paper opens with a question that still sounds contemporary:
 
 > **Can machines think?**
 
-Turing quickly recognised a problem. Before answering the question, we would have to agree on what *machine* and *think* mean.
+But Turing immediately runs into a problem. What exactly counts as a *machine*? More importantly, what exactly do we mean by *think*?
 
-Instead, he replaced the philosophical question with something that could be observed.
+Rather than spend the entire argument trying to define intelligence, Turing changes the problem.
+
+He proposes a game.
 
 ---
 
-## The imitation game
+# 3. The imitation game
 
-The idea is simple.
+The modern simplified version looks like this:
 
-An interrogator communicates through text with hidden participants. One is human; another is a machine. The interrogator can ask questions and must decide which participant is human.
+```mermaid
+flowchart TB
+    J[Human interrogator] -->|text only| A[Participant A]
+    J -->|text only| B[Participant B]
+    A -. hidden identity .-> H[Human]
+    B -. hidden identity .-> M[Machine]
+```
 
-The important shift is this:
+The interrogator can ask questions but cannot see the participants.
 
-**We are no longer inspecting how the machine works. We are judging its behaviour.**
+The job is not to inspect the machine's code, architecture or hardware.
+
+The job is simply:
+
+> **Which participant is human?**
+
+That changes the question from:
+
+> *What is intelligence?*
+
+into something closer to:
+
+> *Can the machine produce behaviour that we judge to be indistinguishable from human behaviour?*
+
+> [!TIP]
+> **Teaching marker:** Turing moves the argument from an internal property we cannot easily define to behaviour we can actually observe.
 
 ### A historical wrinkle
 
-Turing's 1950 paper first introduces the imitation game using a man, a woman and an interrogator. He then asks what happens when a machine takes one of the roles. The simplified **human versus machine** description usually taught today is therefore only part of the original argument.
+Turing's original 1950 paper does not begin with the simplified human-versus-machine version usually shown today. His initial imitation game involves a **man, a woman and an interrogator**. He then asks what happens if a machine takes one of the roles.
+
+That matters because the paper is not simply a recipe for a benchmark. It is an argument about **imitation, judgement and observable behaviour**.
 
 ### Turing's prediction
 
-Turing suggested that, about fifty years later, computers might play the game well enough that an average interrogator would have no more than a **70% chance of making the correct identification after five minutes of questioning**.
+Turing suggested that, around fifty years later, an average interrogator might have no better than about a **70% chance of correctly identifying the machine after five minutes of questioning**.
 
-**DISCUSS**
+That prediction gives us a useful challenge for today.
 
-If you cannot reliably distinguish the machine from the human, what have you demonstrated?
-
-- intelligence?
-- human-like behaviour?
-- good deception?
-- limitations in the judge?
-- something else?
-
-[READ - ORIGINAL SOURCE] [Turing, *Computing Machinery and Intelligence* (1950)](https://doi.org/10.1093/mind/LIX.236.433)
-
-[WATCH - 6 MIN] [The Turing test - TED-Ed](https://www.youtube.com/watch?v=3wLqsRLvV-c)
-
-[GO DEEPER] [The Turing Test - Computerphile](https://www.youtube.com/watch?v=Qbp3LJvcX38)
+> **How would you design a test that exposes a modern machine?**
 
 ---
 
-## Design the CT319 test
+# 4. Design our Turing Test
 
-Before we run a Turing-style test, we need to decide what counts as evidence.
+Before we ask ChatGPT or Claude anything, we need to decide what would count as evidence.
 
-What would **you** ask if your job were to expose the machine?
+## What would you ask?
 
-Possible directions include:
+Possible directions:
 
-- common sense
-- humour
-- emotion
-- personal experience
-- ambiguity
-- reasoning
-- social situations
-- creativity
-- mistakes
+| Direction | What are you really testing? |
+| --- | --- |
+| **Common sense** | Can the participant deal with ordinary situations that are rarely stated explicitly? |
+| **Humour** | Can it recognise or produce something socially appropriate and funny? |
+| **Emotion** | Can it respond convincingly to emotional situations? |
+| **Personal experience** | Can it produce the texture of lived experience? |
+| **Ambiguity** | Can it notice when a question has more than one plausible interpretation? |
+| **Reasoning** | Can it keep constraints straight and reach a defensible conclusion? |
+| **Creativity** | Can it produce something surprising rather than merely plausible? |
+| **Mistakes** | Does being imperfect make an answer look *more* human? |
 
-But every choice creates another question.
+Now the awkward part:
 
-If the machine invents a convincing personal story, have you tested experience or storytelling?  
-If it deliberately makes an arithmetic mistake, does that make it more human?  
-If it understands a joke, what exactly does *understands* mean?
+- If the machine invents a convincing childhood memory, did we test **experience** or **storytelling**?
+- If it deliberately makes an arithmetic mistake, does that make it more human?
+- If it writes a good joke, did it *understand* the joke?
+- If a human gives a boring, mechanical answer, are they suddenly less intelligent?
 
-**IN CLASS**  
-We will build the questions first, then use them in the CT319 Turing Test.
+> [!IMPORTANT]
+> **The test does not just evaluate the machine. It also exposes the assumptions of the human judge.**
+
+### In class
+
+We will choose a small number of questions and use them in the **CT319 Turing Test**.
+
+Keep your proposed questions short. The goal is not to defeat the models with obscure trivia. The goal is to find questions where your judgement about **human behaviour** becomes interesting.
 
 ---
 
-## The CT319 Turing Test
+# 5. The CT319 Turing Test
 
-Our classroom experiment uses three anonymous witnesses:
+Our classroom version uses **three witnesses**:
+
+```mermaid
+flowchart LR
+    Q[Class question] --> A[Witness A]
+    Q --> B[Witness B]
+    Q --> C[Witness C]
+
+    A --> V[Class votes]
+    B --> V
+    C --> V
+
+    V --> R[Reveal identities]
+```
+
+Hidden behind **A**, **B** and **C** are:
 
 - one human
 - ChatGPT
 - Claude
 
-The class supplies questions. The answers are shown anonymously as **A**, **B** and **C**. Your task is to identify the human.
+Every witness receives the same question. The identities are hidden until the reveal.
 
-This is a classroom variant rather than a replication of Turing's exact experimental setup.
+Your job is to decide:
 
-When judging the answers, pay attention to **why** you make each choice. The reason may be more interesting than whether you are correct.
+> **Which witness is human?**
 
-**DISCUSS**
+But there is a second question which is more important:
 
-What cues are you using?
+> **What evidence did you use?**
 
-Writing style? Hesitation? Knowledge? Humour? Emotion? Grammar? Local knowledge? Imperfection?
+Look for the cues you instinctively trust:
+
+**style · hesitation · humour · knowledge · emotion · grammar · local detail · imperfection · confidence**
+
+### This is not a perfect replication
+
+Our classroom activity is a **Turing-style experiment**, not a formal replication of Turing's original game or a controlled scientific study.
+
+That distinction matters. Experimental design affects the answer.
 
 ---
 
-## A 2026 reality check
+# 6. A modern reality check
 
-A preregistered study published in *Proceedings of the National Academy of Sciences* tested modern language models in a three-party Turing test.
+In 2026, a preregistered study published in *Proceedings of the National Academy of Sciences* reported results from three-party Turing tests involving modern language models.
 
-Participants had five-minute text conversations with a human and an AI system, then selected the participant they believed was human.
+Participants had short text conversations with a human and an AI witness and then chose which participant they believed was human.
 
-The striking result:
+The headline result is striking:
 
 | System | Selected as human |
 | --- | ---: |
-| GPT-4.5 with a human-like persona prompt | **73%** |
-| GPT-4.5 without the persona prompt | **36%** |
-| ELIZA | **23%** |
+| **GPT-4.5 + human-like persona prompt** | **73%** |
+| **GPT-4.5 without the persona prompt** | **36%** |
+| **ELIZA** | **23%** |
 
-The persona result matters. Performance was not simply a property of *the model*. The instructions given to the model changed the outcome dramatically.
+The most interesting comparison may not be GPT-4.5 versus ELIZA.
 
-**GEM**  
-AI evaluation is always an evaluation of a **system under particular conditions** - model, prompt, task, interface and human judge all matter.
+It may be:
 
-The authors argue that suitably prompted modern systems can pass this form of Turing test. They also explicitly raise the harder question of whether the test is really measuring intelligence, or the ability to imitate human behaviour.
+**73% with the persona prompt → 36% without it.**
 
-[READ - 5 MIN] [Jones and Bergen, *Large language models pass a standard three-party Turing test* (PNAS, 2026)](https://doi.org/10.1073/pnas.2524472123)
+> [!IMPORTANT]
+> **Evaluation is never just 'how good is the model?'**  
+> We are evaluating a model **under particular conditions**: prompt, task, interface, time limit and human judge.
 
----
+That is a lesson we will keep returning to throughout CT319.
 
-## Passing is not the end of the argument
+<details>
+<summary><strong>So did GPT-4.5 prove that it is intelligent?</strong></summary>
 
-Suppose ChatGPT or Claude fools the class.
+Not automatically.
 
-That tells us something important about what modern language models can do.
+The result shows that, under the experimental conditions used in the study, suitably prompted language models can be highly convincing **human imitators**.
 
-It does **not**, by itself, tell us:
+It does not by itself establish:
 
-- whether the system is conscious
-- whether it understands language in the same way humans do
-- how it produced the answer
-- whether its reasoning is reliable
-- whether it will behave consistently on a different task
+- consciousness
+- human-like understanding
+- reliable reasoning
+- a particular internal mechanism
+- competence on unrelated tasks
 
-This is why we will also challenge the same systems with tasks where fluent conversation is not enough.
+The behavioural result is important. The interpretation is the argument.
 
-The objective is not to prove that an LLM is "stupid". If a challenge no longer works, that is useful evidence too.
-
----
-
-## Take home
-
-If you remember only three things from Week 1:
-
-1. **Turing changed the question.** Instead of defining intelligence first, he proposed judging observable behaviour through the imitation game.
-2. **Humans readily infer understanding from conversation.** ELIZA demonstrated this long before modern large language models.
-3. **Passing for human is not the same as explaining intelligence.** Modern LLMs can be extraordinarily convincing, but a behavioural test does not tell us what mechanism produced that behaviour.
-
-### One question to keep
-
-> **If a machine behaves intelligently enough to convince us, how much should we care about what is happening underneath?**
-
-We will keep returning to that distinction between **behaviour** and **mechanism** throughout CT319.
+</details>
 
 ---
 
-## Useful links
+# 7. Passing is not the end of the argument
 
-- [ELIZA simulator](https://www.masswerk.at/eliza/)
-- [Computer History Museum - Chatbots Decoded](https://computerhistory.org/stories/chatbots-decoded/)
-- [Turing's 1950 paper](https://doi.org/10.1093/mind/LIX.236.433)
-- [TED-Ed - The Turing test](https://www.youtube.com/watch?v=3wLqsRLvV-c)
-- [Computerphile - The Turing Test](https://www.youtube.com/watch?v=Qbp3LJvcX38)
-- [Jones and Bergen, PNAS 2026](https://doi.org/10.1073/pnas.2524472123)
+Suppose ChatGPT or Claude fools most of the class.
 
-**Lecture slides and notes**  
-See Canvas for the formal Week 1 material.
+That is evidence of a remarkable capability.
+
+But now return to ELIZA.
+
+ELIZA could create the *impression* of understanding using simple conversational rules. Modern LLMs are vastly more capable, flexible and complex, but the same philosophical warning still matters:
+
+> **Do not infer more about the mechanism than the behaviour actually demonstrates.**
+
+This is why we will also test the models on tasks where fluent conversation is not enough.
+
+### Break the illusion
+
+In class we will run a small number of **pre-validated challenge prompts** against the same systems.
+
+We are not looking for internet party tricks or stale "gotchas".
+
+We are looking for tasks that help us ask:
+
+- Is the answer internally consistent?
+- Did the model notice missing information?
+- Can it maintain several changing constraints?
+- Does confidence track correctness?
+- Does rewording the same problem change the result?
+
+> [!NOTE]
+> If a challenge no longer makes a current model fail, that is useful evidence too. The purpose is to investigate the system, not to manufacture a failure.
+
+---
+
+# 8. Watch this - one short explanation
+
+[![TED-Ed: The Turing test - Can a computer pass for a human?](https://img.youtube.com/vi/3wLqsRLvV-c/hqdefault.jpg)](https://www.youtube.com/watch?v=3wLqsRLvV-c)
+
+**WATCH · about 5 min**  
+[The Turing test: Can a computer pass for a human? - TED-Ed](https://www.youtube.com/watch?v=3wLqsRLvV-c)
+
+You do not need to watch this during the lecture if we have already covered the idea. It is here as a quick revision route.
+
+---
+
+# 9. If you remember only three things
+
+### 1. Turing changed the question
+Instead of solving the definition of intelligence first, he proposed judging **observable behaviour** through an imitation game.
+
+### 2. Conversation makes humans infer understanding
+ELIZA demonstrated this decades before modern LLMs.
+
+### 3. Passing for human and explaining intelligence are different problems
+Modern language models can be extraordinarily convincing, but a behavioural result does not tell us everything about **how** that behaviour was produced.
+
+---
+
+# 10. One question to keep
+
+> ## If a machine behaves intelligently enough to convince us, how much should we care about what is happening underneath?
+
+There is no supplied answer.
+
+We will keep returning to the tension between **behaviour, mechanism and evaluation** throughout CT319.
+
+---
+
+# Small revision pack
+
+## TRY · 2-3 min
+[Talk to ELIZA](https://www.masswerk.at/eliza/)
+
+## WATCH · about 5 min
+[The Turing test - TED-Ed](https://www.youtube.com/watch?v=3wLqsRLvV-c)
+
+## READ · selected parts only
+[Turing, *Computing Machinery and Intelligence* (1950)](https://doi.org/10.1093/mind/LIX.236.433)
+
+For Week 1, focus on the opening formulation of the imitation game and Turing's later prediction. You do **not** need to treat the whole paper as compulsory reading.
+
+## GEM · modern result
+[Jones and Bergen, *Large language models pass a standard three-party Turing test* (PNAS, 2026)](https://doi.org/10.1073/pnas.2524472123)
+
+The numbers worth remembering are **73%, 36%, 23%** and, more importantly, **why changing the prompt changed the result**.
+
+## EXPLORE · optional
+[Computer History Museum - Chatbots Decoded](https://computerhistory.org/stories/chatbots-decoded/)
+
+## GO DEEPER · optional
+[Computerphile - The Turing Test](https://www.youtube.com/watch?v=Qbp3LJvcX38)
+
+---
+
+## Formal lecture material
+
+The formal **Week 1 lecture slides and notes are on Canvas**. This Wiki page is the companion for the story, experiment, discussion and revision material.
