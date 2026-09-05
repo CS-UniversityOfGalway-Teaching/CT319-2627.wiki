@@ -1,6 +1,6 @@
 # Week 1 · Can machines think?
 
-![CT319](https://img.shields.io/badge/CT319-Artificial%20Intelligence-6f42c1?style=flat-square) ![Week 1](https://img.shields.io/badge/Week-1-blue?style=flat-square) ![~18 min read](https://img.shields.io/badge/reading%20time-18%20min-informational?style=flat-square) ![Story + live test](https://img.shields.io/badge/format-story%20%2B%20live%20test-orange?style=flat-square)
+![CT319](https://img.shields.io/badge/CT319-Artificial%20Intelligence-6f42c1?style=flat-square) ![Week 1](https://img.shields.io/badge/Week-1-blue?style=flat-square) ![~20 min read](https://img.shields.io/badge/reading%20time-20%20min-informational?style=flat-square) ![Story + live test](https://img.shields.io/badge/format-story%20%2B%20live%20test-orange?style=flat-square)
 
 <sub>[← Home](Home) · **CT319 Artificial Intelligence** · Week 1</sub>
 
@@ -39,6 +39,14 @@ flowchart LR
 > Yet ELIZA could still make people feel that a computer was listening to them.
 
 ELIZA was created by **Joseph Weizenbaum at MIT in the mid-1960s**. Its most famous script, **DOCTOR**, imitated a Rogerian psychotherapist by matching patterns in what a user typed and transforming parts of the input into a reply.
+
+![A conversation with ELIZA](https://commons.wikimedia.org/wiki/Special:FilePath/ELIZA%20conversation.png?width=900)
+
+<sub>Example ELIZA conversation · public-domain text image via Wikimedia Commons.</sub>
+
+> [!TIP]
+> **Look at the interface before you look at the mechanism.**  
+> ELIZA is useful because the *experience* comes first. A few lines of apparently responsive dialogue are enough for us to start supplying intention, empathy and understanding ourselves.
 
 ### A short conversation
 
@@ -88,6 +96,21 @@ This tendency to attribute understanding, intention or emotion to a system becau
 
 </details>
 
+<details>
+<summary><strong>Primary source · What did Weizenbaum actually build?</strong></summary>
+
+Weizenbaum's original ELIZA paper describes a system based on **keyword-triggered decomposition rules** and **reassembly rules**. In other words, it analyses parts of the user's sentence, matches a rule, transforms the text and produces a response.
+
+That is a much more concrete description than saying ELIZA was an early form of “AI”.
+
+- [Weizenbaum, *ELIZA — a computer program for the study of natural language communication between man and machine* (1966)](https://doi.org/10.1145/365153.365168)
+- [Original ELIZA source code + DOCTOR script](https://commons.wikimedia.org/wiki/File:ORIGINAL_ELIZA_IN_MAD_SLIP.pdf)
+- [MIT archive record for the 1965 source listing](https://dome.mit.edu/handle/1721.3/201699)
+
+<kbd>EXPLORE</kbd> If you are curious, open the original source listing and search for the **DOCTOR** script. The interesting question is not whether the code “looks intelligent”; it is how those rules create an interaction that *feels* intelligent.
+
+</details>
+
 ### Try ELIZA
 
 <kbd>TRY</kbd> **2–3 min**  
@@ -128,6 +151,42 @@ But Turing immediately runs into a problem. What exactly counts as a *machine*? 
 Rather than spend the entire argument trying to define intelligence, **Turing changes the problem**.
 
 He proposes a game.
+
+### Read Turing without reading all 27 pages
+<sub>📄 A guided route through the 1950 paper</sub>
+
+You do **not** need to read *Computing Machinery and Intelligence* from beginning to end to get something useful from it.
+
+> [!TIP]
+> **Use the section headings, not page numbers.** Different online copies paginate differently.
+
+| Where to look | What Turing is doing | Why it matters now |
+| --- | --- | --- |
+| **§1 · The Imitation Game** | Starts from **“Can machines think?”**, then replaces the definition problem with an observable game. | This is the move behind the Turing Test. It also raises a broader AI question: **what should count as evidence?** |
+| **§2 · Critique of the New Problem** | Defends the substitution. Turing knows that changing the question changes what is being measured. | Passing a behavioural test is not automatically the same thing as explaining intelligence. |
+| **§6 · Contrary Views on the Main Question** | Works through objections: consciousness, mathematical limits, creativity, mistakes, humour, originality and more. | Many arguments that appear in today's LLM debates were already recognisable in 1950. |
+| **§6 · Turing's prediction** | Predicts that an average interrogator may have only about a **70% chance of correct identification after five minutes**. | This gives us a historical benchmark to compare with modern Turing-style experiments. |
+| **§7 · Learning Machines** | Suggests that instead of directly programming an adult mind, we might build something more like a **child machine** and educate it. | This is a surprisingly modern bridge from *programming intelligence* to *learning intelligence*. |
+
+<details>
+<summary><strong>Three arguments in §6 worth noticing</strong></summary>
+
+**The consciousness objection**  
+A machine might behave convincingly without settling the question of whether it has an inner experience. That distinction is still central when people argue about whether an LLM “understands”.
+
+**The “various disabilities” objection**  
+Turing lists claims that machines will never be able to do things such as make mistakes, use humour, learn from experience or behave with human variety. Some of these claims look very different after decades of AI development.
+
+**Lady Lovelace's objection**  
+The argument is that a machine can only do what we know how to order it to do. The modern version is easy to recognise: *can a generative model really create anything new, or is it merely rearranging what people put into it?*
+
+</details>
+
+<kbd>READ</kbd> [Turing, *Computing Machinery and Intelligence* (1950)](https://doi.org/10.1093/mind/LIX.236.433)  
+<kbd>ARTEFACT</kbd> [Computer History Museum copy + PDF](https://www.computerhistory.org/chess/doc-431614f68ed44/)
+
+> [!NOTE]
+> **One useful way to read Turing:** do not ask only *“Was he right?”* Ask *“Which part of the problem did he choose to make measurable, and what did that leave unresolved?”*
 
 [↑ Back to top](#week-1--can-machines-think)
 
@@ -350,6 +409,20 @@ Use this as a quick revision route rather than another compulsory lecture.
 
 ---
 
+## Why this matters for the rest of CT319
+<sub>🧭 Three lenses we will keep using</sub>
+
+> [!IMPORTANT]
+> Week 1 is not only a history lesson. It gives us three questions that will keep coming back throughout the module:
+>
+> **Behaviour** — What does the system actually do?  
+> **Mechanism** — How is that behaviour being produced?  
+> **Evaluation** — What have we really shown when a system performs well?
+
+Search algorithms, heuristics, optimisation, machine learning and modern generative AI all look different when we keep those three lenses separate.
+
+---
+
 ## 9 · If you remember only three things
 <sub>🎯 The exam-worthy summary</sub>
 
@@ -373,19 +446,31 @@ We will keep returning to the tension between **behaviour, mechanism and evaluat
 ---
 
 ## Small revision pack
-<sub>📚 Five ways to revise, ranked by time</sub>
+<sub>📚 Start small, then follow the rabbit hole if you want to</sub>
+
+### Quick revision
 
 | Type | Time | Resource |
 | --- | ---: | --- |
 | <kbd>TRY</kbd> | 2–3 min | [Talk to ELIZA](https://www.masswerk.at/eliza/) |
 | <kbd>WATCH</kbd> | ~5 min | [The Turing test — TED-Ed](https://www.youtube.com/watch?v=3wLqsRLvV-c) |
-| <kbd>READ</kbd> | selected parts | [Turing, *Computing Machinery and Intelligence* (1950)](https://doi.org/10.1093/mind/LIX.236.433) |
+| <kbd>READ</kbd> | 10–15 min guided | [Turing, *Computing Machinery and Intelligence* (1950)](https://doi.org/10.1093/mind/LIX.236.433) — use the reading guide above |
 | <kbd>GEM</kbd> | ~3 min | [Jones and Bergen, three-party Turing test (PNAS, 2026)](https://doi.org/10.1073/pnas.2524472123) |
-| <kbd>EXPLORE</kbd> | optional | [Computer History Museum — Chatbots Decoded](https://computerhistory.org/stories/chatbots-decoded/) |
-| <kbd>GO DEEPER</kbd> | optional | [Computerphile — The Turing Test](https://www.youtube.com/watch?v=Qbp3LJvcX38) |
+
+### Explore further
+
+| If you are curious about… | Go here |
+| --- | --- |
+| **How the Turing Test is interpreted philosophically** | [Stanford Encyclopedia of Philosophy — The Turing Test](https://plato.stanford.edu/entries/turing-test/) |
+| **Turing's paper as a historical artefact** | [Computer History Museum — *Computing Machinery and Intelligence*](https://www.computerhistory.org/chess/doc-431614f68ed44/) |
+| **The original ELIZA paper** | [Joseph Weizenbaum, 1966](https://doi.org/10.1145/365153.365168) |
+| **The actual ELIZA source + DOCTOR script** | [Wikimedia Commons — original source listing](https://commons.wikimedia.org/wiki/File:ORIGINAL_ELIZA_IN_MAD_SLIP.pdf) |
+| **ELIZA, chatbots and their cultural history** | [Computer History Museum — Chatbots Decoded](https://computerhistory.org/stories/chatbots-decoded/) |
+| **A longer Turing Test explainer** | [Computerphile — The Turing Test](https://www.youtube.com/watch?v=Qbp3LJvcX38) |
+| **Turing's wider legacy** | [Oxford Academic — The Alan Turing Collection](https://academic.oup.com/comjnl/pages/alan-turing-collection) |
 
 > [!TIP]
-> **For the Turing paper:** focus on the opening formulation of the imitation game and Turing's later prediction. You do **not** need to treat the whole paper as compulsory reading.
+> **Do not treat this as another reading list.** Start with one thing that interests you. The Wiki is designed so that the optional material is there when you want to go deeper.
 
 ---
 
