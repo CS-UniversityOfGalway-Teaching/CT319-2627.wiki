@@ -428,27 +428,32 @@ Being precise here is the point of the section.
 
 A successful performance in the imitation game establishes **behavioural indistinguishability under particular conditions** — this interface, this duration, these questions, these judges. It is a genuine empirical result, and it is not nothing: sustaining a convincing human performance under adversarial questioning is difficult.
 
-It does not establish consciousness or subjective experience, because the test cannot see them. It does not establish mechanism, because the interface is designed to hide it. It does not establish general competence, because performance on conversation predicts little about performance on anything else. It does not establish reliability, because a witness who is convincing is not thereby correct. And it does not establish that anything human-like is happening internally, because two very different mechanisms can produce the same visible text — which is exactly what ELIZA already showed us.
+It does not establish:
+
+- **consciousness or subjective experience** — the test cannot see them
+- **mechanism** — the interface is designed to hide it
+- **general competence** — performance in conversation predicts little about performance at anything else
+- **reliability** — a witness who is convincing is not thereby correct
+- **human-like internal reasoning** — two very different mechanisms can produce the same visible text, which is exactly what ELIZA already showed us
 
 **`BEHAVIOUR`** is what the test measures. **`MECHANISM`** is what the test is built to exclude. **`EVALUATION`** is the work of keeping those two apart when a result arrives.
 
 ### Read the paper
 
-📄 **Paper · Turing (1950)**  
-[*Computing Machinery and Intelligence*](https://doi.org/10.1093/mind/LIX.236.433)
+- 📄 [***Computing Machinery and Intelligence***](https://doi.org/10.1093/mind/LIX.236.433) — A. M. Turing, *Mind*, LIX(236), 433–460. The paper itself.
+- 🔗 [**Turing Digital Archive — AMT/B/9**](https://turingarchive.kings.cam.ac.uk/publications-lectures-and-talks-amtb/amt-b-9) — the archival record at King's College, Cambridge, if you want the item in its original context.
 
-A. M. Turing, *Mind*, LIX(236), 433–460.
+It is readable without a technical background, and worth approaching in pieces rather than straight through. Four places repay attention:
 
-The paper is readable without a technical background and is worth approaching in pieces rather than straight through. Four places repay attention:
+- **Section 1, The Imitation Game** — the original man-and-woman setup and the substitution. Read this first, and notice how quickly Turing moves from the question to the procedure.
+- **Section 6, Contrary Views on the Main Question** — the objections. Notice that he states each one in its strongest form before answering it.
+- **The consciousness objection and Lady Lovelace's objection**, both inside section 6 — the two arguments still in circulation today, worth comparing against their modern versions.
+- **Section 7, Learning Machines** — the child-machine proposal, and the closest thing in the paper to a prediction that came true.
 
-- **§1 · The Imitation Game** — the original man-and-woman setup and the substitution. Read this first, and notice how quickly Turing moves from the question to the procedure.
-- **§6 · Contrary Views on the Main Question** — the objections. Notice that Turing states each one in its strongest form before answering it.
-- **The consciousness objection and Lady Lovelace's objection**, both within §6 — the two arguments still in circulation today, worth comparing against their modern versions.
-- **§7 · Learning Machines** — the child-machine proposal, and the closest thing in the paper to a prediction that came true.
+Two things to hold on to:
 
-What to notice: Turing is arguing about *evidence*, not announcing a benchmark. What not to over-interpret: the five-minute, 70% forecast, which is an estimate of future capability and not a scoring rule.
-
-🔗 [**Turing Digital Archive — AMT/B/9**](https://turingarchive.kings.cam.ac.uk/publications-lectures-and-talks-amtb/amt-b-9) holds the archival record for the paper at King's College, Cambridge, if you want to see the item in its original context.
+- **Notice** that Turing is arguing about what should count as *evidence*. He is not announcing a benchmark.
+- **Do not over-interpret** the five-minute, 70% forecast. It is an estimate of future capability, not a scoring rule.
 
 ### Watch · a short visual explanation
 
@@ -472,15 +477,11 @@ That is the experiment we turn to next.
 
 Turing's test went unrun for most of its history. It was discussed, refined and attacked, but rarely conducted properly: the machines were not good enough to make a careful experiment worth the effort. That changed, and in 2026 the experiment was run as Turing described it — three parties, text only, real judges — with modern systems in the machine's seat.
 
-📄 **Paper · Jones & Bergen (2026)**  
-[*Large language models pass a standard three-party Turing test*](https://doi.org/10.1073/pnas.2524472123)
-
-Cameron R. Jones and Benjamin K. Bergen, *Proceedings of the National Academy of Sciences*, 123(21), e2524472123. Published online 19 May 2026, in the issue of 26 May 2026. Open access under **CC BY 4.0**.
-
-- 🔗 [Open-access full text — PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC13214042/)
-- 🔗 [Preprint — arXiv:2503.23674](https://arxiv.org/abs/2503.23674), the earlier version, published as *Large Language Models Pass the Turing Test*
-- 🔗 [Anonymised conversation data — OSF](https://osf.io/jk7bw)
-- 🔗 [turingtest.live](https://turingtest.live/), the experiment site used by the authors
+- 📄 [***Large language models pass a standard three-party Turing test***](https://doi.org/10.1073/pnas.2524472123) — Cameron R. Jones and Benjamin K. Bergen, *PNAS*, 123(21), e2524472123. Published online 19 May 2026, in the issue of 26 May 2026. Open access under **CC BY 4.0**.
+- 🔗 [**PubMed Central**](https://pmc.ncbi.nlm.nih.gov/articles/PMC13214042/) — open-access full text.
+- 🔗 [**arXiv:2503.23674**](https://arxiv.org/abs/2503.23674) — the earlier preprint, titled *Large Language Models Pass the Turing Test*.
+- 🔗 [**OSF**](https://osf.io/jk7bw) — the anonymised conversation data.
+- 🔗 [**turingtest.live**](https://turingtest.live/) — the experiment site used by the authors.
 
 The studies were randomised, controlled and preregistered, which is what makes the paper worth a full section. It is not an argument about whether machines can think. It is a measurement, and measurements can be interrogated.
 
@@ -601,11 +602,16 @@ Suppose we reject the Turing test entirely as a measure of intelligence. The res
 
 Writing in *The Atlantic* in 2023, Dennett argued that the serious near-term danger from AI is not superintelligence but **counterfeit people**: systems able to pass as human convincingly enough to occupy the social roles we reserve for persons. His argument is economic as much as ethical — counterfeit currency devalues real currency, and counterfeit people devalue the trust that makes ordinary interaction possible.
 
-Jones and Bergen's result gives that argument a measurement. The capability Dennett described is now demonstrated under controlled conditions, at scale, with a prompt rather than a research programme. The practical consequences follow directly: impersonation, social engineering and fraud, automated misinformation that reads as ordinary conversation, and a general erosion of the assumption that the person you are talking to online is a person.
+Jones and Bergen's result gives that argument a measurement. The capability Dennett described is now demonstrated under controlled conditions, at scale, with a prompt rather than a research programme. The practical consequences follow directly:
 
-Note what this does *not* require. None of it depends on the system understanding anything. Human-likeness is sufficient on its own, which is why a test we might dismiss as philosophically uninformative can still be measuring something that matters.
+- impersonation of real people
+- social engineering and fraud
+- automated misinformation that reads as ordinary conversation
+- a general erosion of the assumption that whoever you are talking to online is a person
 
-🔗 Dennett, D. C. (2023). [*The Problem With Counterfeit People*](https://www.theatlantic.com/technology/archive/2023/05/problem-counterfeit-people/674075/), *The Atlantic*, 16 May 2023.
+Note what none of this requires. It does not depend on the system understanding anything. Human-likeness is sufficient on its own, which is why a test we might dismiss as philosophically uninformative can still be measuring something that matters.
+
+- 🔗 [***The Problem With Counterfeit People***](https://www.theatlantic.com/technology/archive/2023/05/problem-counterfeit-people/674075/) — Daniel C. Dennett, *The Atlantic*, 16 May 2023.
 
 ### Questions worth pressing
 
@@ -667,38 +673,29 @@ Everything between the script and the model happens on the classroom computer. T
 
 ### Why local, and why not ChatGPT or Claude
 
-Using a local model instead of a commercial chat product is a deliberate choice, and each reason is worth stating.
+Using a local model instead of a commercial chat product is a deliberate choice, and each reason is worth stating:
 
-It is **closer to Jones and Bergen**. Their AI witnesses were models given instructions through an API, not products with their own interface and personality. If we use a consumer chat product we are testing that product's presentation as much as the model underneath it.
+- **Closer to Jones and Bergen.** Their AI witnesses were models given instructions through an API, not products with their own interface and personality.
+- **It removes interface tells.** ChatGPT and Claude have recognisable habits — characteristic formatting, particular hedging phrases, a house style. Those belong to a deployed assistant, not to language models generally, and they would hand the class an answer that has nothing to do with our question.
+- **No accounts, keys or payment.** Nobody needs a subscription to take part, or to reproduce this at home.
+- **It demonstrates that AI is not ChatGPT.** A model running on a laptop, reached over `localhost`, makes the point better than any slide.
+- **It lets us open the whole system.** The model, the instructions, the interface and the scoring are all in front of us and all modifiable.
 
-It **removes interface tells**. ChatGPT and Claude have recognisable habits — characteristic formatting, particular hedging phrases, a house style. Those are properties of a deployed assistant, not of language models generally, and they would hand the class an answer that has nothing to do with the question we are asking.
-
-It **needs no accounts, keys or payment**. Nobody is required to have a subscription in order to take part or to reproduce this at home.
-
-It **demonstrates that AI is not ChatGPT**. A model running on a laptop, reached over `localhost`, makes the point more effectively than any slide.
-
-Most importantly, it **lets us open the whole system**. The model, the instructions, the interface and the scoring are all in front of us and all modifiable. That is the entire pedagogical purpose: the previous section argued that the result depends on the whole system, and here we can prove it by changing the parts.
+That last one is the point. The previous section argued that the result depends on the whole system rather than the model alone; here we can prove it by changing the parts one at a time.
 
 ### The experiment script
 
-📦 **Experiment script · CT319 Turing Test**  
-[`ct319_turing_test.py`](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/scripts/week-01/ct319_turing_test.py)
+- 📦 [**`ct319_turing_test.py`**](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/scripts/week-01/ct319_turing_test.py) — the experiment script. Python standard library only; nothing to install.
 
-The script is short and deliberately unclever. What matters is the handful of decisions it makes on our behalf, because each one is guarding against a specific way the experiment could mislead us.
+The script is short and deliberately unclever. What matters is the handful of decisions it makes on our behalf, because each one guards against a specific way the experiment could mislead us:
 
-It **assigns the witnesses to A and B at random**, and fixes that assignment for the whole round. Follow-up questions would be meaningless if the labels moved between turns, and a fixed but hidden mapping is what makes multi-turn interrogation possible.
-
-It **hides the human witness's answer while it is typed**, using `getpass`. On a projected terminal this is essential — without it the class simply reads which answer appeared as it was being written.
-
-It **sends the same question to both witnesses** and maintains the model's conversation history across turns, so the AI witness can be questioned properly rather than answering each question cold.
-
-It **collects the vote, the confidence rating, and the reason before revealing anything.** This is the most important ordering in the script. A reason given after the reveal is a rationalisation, not evidence; Jones and Bergen collected reasons before the reveal for exactly this purpose, and their strategy analysis depends on it.
-
-It **appends a one-line summary to a CSV** — timestamp, model, mode, number of turns, the true mapping, the vote, whether it was correct, the confidence and the stated reason — so that results accumulate across runs and can be compared.
-
-It **does not store the witnesses' answers.** Only the summary is recorded. Nobody's improvised contribution is kept.
-
-The model is **not hard-coded**. The script reads the environment variable `CT319_MODEL`, and exits with a helpful message if it is unset. The teaching point must not depend on one model snapshot, and the script is written so that it does not.
+- **Assigns the witnesses to A and B at random**, and fixes that assignment for the whole round. Follow-ups would be meaningless if the labels moved between turns.
+- **Hides the human witness's answer while it is typed**, using `getpass`. On a projected terminal this is essential — otherwise the class simply reads the answer as it appears.
+- **Sends the same question to both witnesses**, and keeps the model's conversation history across turns, so the AI witness can be interrogated properly rather than answering each question cold.
+- **Collects the vote, the confidence and the reason before revealing anything.** The most important ordering in the script: a reason given after the reveal is a rationalisation, not evidence.
+- **Appends a one-line summary to a CSV** — timestamp, model, mode, turns, the true mapping, the vote, whether it was correct, the confidence and the stated reason — so results accumulate across runs.
+- **Does not store the witnesses' answers.** Only the summary is kept.
+- **Does not hard-code the model.** It reads `CT319_MODEL` and exits with a helpful message if that is unset, so the teaching point never depends on one model snapshot.
 
 ### Run 1 · The basic witness
 
@@ -957,39 +954,25 @@ If you can answer these without reopening the page, you have the core of Week 1.
 
 ## Sources and licensing notes
 
-📄 **Turing, A. M. (1950).** *Computing Machinery and Intelligence*. *Mind*, LIX(236), 433–460.  
-https://doi.org/10.1093/mind/LIX.236.433
+### Papers and articles
 
-📄 **Weizenbaum, J. (1966).** *ELIZA — A Computer Program for the Study of Natural Language Communication Between Man and Machine*. *Communications of the ACM*, 9(1), 36–45.  
-https://doi.org/10.1145/365153.365168
-
-📄 **Jones, C. R. & Bergen, B. K. (2026).** *Large language models pass a standard three-party Turing test*. *PNAS*, 123(21), e2524472123.  
-https://doi.org/10.1073/pnas.2524472123  
-The article is published open access under **CC BY 4.0**.
-
-**Dennett, D. C. (2023).** *The Problem With Counterfeit People*. *The Atlantic*, 16 May 2023.  
-https://www.theatlantic.com/technology/archive/2023/05/problem-counterfeit-people/674075/
-
-**Finding ELIZA / ELIZA Archaeology Project.** Interactive reconstruction and recovered-source walkthrough.  
-https://findingeliza.org/  
-Project materials © 2024–2026 the project authors except where indicated; the original ELIZA source scan linked above is CC0.
+- 📄 [***Computing Machinery and Intelligence***](https://doi.org/10.1093/mind/LIX.236.433) — A. M. Turing, *Mind*, LIX(236), 433–460, 1950.
+- 📄 [***ELIZA — A Computer Program for the Study of Natural Language Communication Between Man and Machine***](https://doi.org/10.1145/365153.365168) — Joseph Weizenbaum, *Communications of the ACM*, 9(1), 36–45, 1966.
+- 📄 [***Large language models pass a standard three-party Turing test***](https://doi.org/10.1073/pnas.2524472123) — Cameron R. Jones and Benjamin K. Bergen, *PNAS*, 123(21), e2524472123, 2026. Open access under **CC BY 4.0**.
+- 🔗 [***The Problem With Counterfeit People***](https://www.theatlantic.com/technology/archive/2023/05/problem-counterfeit-people/674075/) — Daniel C. Dennett, *The Atlantic*, 16 May 2023.
+- 🔗 [**Finding ELIZA / ELIZA Archaeology Project**](https://findingeliza.org/) — interactive reconstruction and recovered-source walkthrough. Project materials © 2024–2026 the project authors except where indicated; the original ELIZA source scan is CC0.
 
 ### Images and video
 
-Every external image and video on this page carries its source, creator, year and licence status in its own caption, at the point of use. That is where the attribution lives; it is not repeated here.
-
-Diagrams marked *created for this Wiki* — Figures 5, 7 and 11 — are our own work and use no external image licence. Figures 8, 9 and 10 are charts drawn for this Wiki from the numerical results reported in Jones & Bergen (2026), which is CC BY 4.0.
+- Every external image and video carries its source, creator, year and licence status **in its own caption**, at the point of use. Attribution lives there and is not duplicated here.
+- Figures 5, 7 and 11 are diagrams **created for this Wiki**. They are our own work and use no external image licence.
+- Figures 8, 9 and 10 are charts drawn for this Wiki from the numerical results reported in Jones & Bergen (2026), which is **CC BY 4.0**.
 
 ### Software and tooling
 
-**Ollama.** Local model runtime used for the Week 1 experiment.  
-https://docs.ollama.com/quickstart · https://docs.ollama.com/api/introduction
-
-**Qwen 3.5 model library.** The September 2026 classroom baseline and its lighter variants.  
-https://ollama.com/library/qwen3.5
-
-**CT319 experiment script.** Written for this module; standard library only.  
-`scripts/week-01/ct319_turing_test.py`
+- 🔗 [**Ollama**](https://docs.ollama.com/quickstart) — local model runtime used for the Week 1 experiment. See also the [local API documentation](https://docs.ollama.com/api/introduction).
+- 🔗 [**Qwen 3.5 model library**](https://ollama.com/library/qwen3.5) — the September 2026 classroom baseline and its lighter variants.
+- 📦 [**`ct319_turing_test.py`**](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/scripts/week-01/ct319_turing_test.py) — written for this module; Python standard library only.
 
 ---
 
