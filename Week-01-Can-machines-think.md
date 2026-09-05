@@ -4,16 +4,11 @@
 
 The formal Week 1 lecture notes on Canvas introduce the wider field of artificial intelligence. This page does something different.
 
-We are going to focus on a small number of ideas that are worth examining properly:
+The six highlights below follow one teaching thread. We begin with the experience of apparent intelligence, inspect the mechanism underneath it, ask what should count as evidence, test our own judgement, compare it with a controlled modern study, probe current model behaviour, and finish by calling a model ourselves.
 
-- **ELIZA** — how little machinery is enough to create the impression of intelligence?
-- **Alan Turing** — if “intelligence” is hard to define, what should count as evidence?
-- **The CT319 Turing Test** — what would actually convince *you* that you were talking to a person?
-- **A 2026 Turing-test study** — what happens when modern language models are tested under controlled conditions?
-- **Modern LLM behaviour** — how can the same system be impressive in one moment and unexpectedly fragile in the next?
-- **A tiny LLM build** — what changes when we stop treating the model as magic and actually call one ourselves?
+The order is deliberate: **ELIZA comes before Turing**. Experiencing how easily a simple system can feel responsive gives us something concrete to carry into Turing's argument about what behavioural evidence can — and cannot — establish.
 
-These are not six unrelated stories. They all ask us to keep three things separate:
+Throughout the page, keep three things separate:
 
 **behaviour** — what the system does  
 **mechanism** — how the behaviour is produced  
@@ -32,15 +27,16 @@ These are not six unrelated stories. They all ask us to keep three things separa
 
 ## Highlights
 
-1. [ELIZA — How little machinery is enough to look intelligent?](#1--eliza--how-little-machinery-is-enough-to-look-intelligent)
-2. [Alan Turing — What should count as evidence of intelligence?](#2--alan-turing--what-should-count-as-evidence-of-intelligence)
-3. [The CT319 Turing Test — What would fool you?](#3--the-ct319-turing-test--what-would-fool-you)
-4. [The 2026 result — Have modern LLMs passed the test?](#4--the-2026-result--have-modern-llms-passed-the-test)
-5. [Break the illusion — Capability is uneven](#5--break-the-illusion--capability-is-uneven)
-6. [Build something small — One model call, no magic](#6--build-something-small--one-model-call-no-magic)
+1. [ELIZA — How little machinery is enough to look intelligent?](#highlight-1-eliza)
+2. [Alan Turing — What should count as evidence of intelligence?](#highlight-2-turing)
+3. [The CT319 Turing Test — What would fool you?](#highlight-3-ct319-test)
+4. [The 2026 result — Have modern LLMs passed the test?](#highlight-4-2026-study)
+5. [Probe the boundary — Capability is uneven](#highlight-5-capability)
+6. [Build something small — One model call, no magic](#highlight-6-build)
 
 ---
 
+<a id="highlight-1-eliza"></a>
 <details open>
 <summary><strong>1 · ELIZA — How little machinery is enough to look intelligent?</strong></summary>
 
@@ -266,6 +262,7 @@ The mistake is assuming the first automatically tells us the second.
 
 ---
 
+<a id="highlight-2-turing"></a>
 <details>
 <summary><strong>2 · Alan Turing — What should count as evidence of intelligence?</strong></summary>
 
@@ -510,6 +507,7 @@ Ask:
 
 ---
 
+<a id="highlight-3-ct319-test"></a>
 <details>
 <summary><strong>3 · The CT319 Turing Test — What would fool you?</strong></summary>
 
@@ -630,19 +628,47 @@ So a typo, hesitation or admission of ignorance might paradoxically make a witne
 
 This becomes important in the 2026 study.
 
-### A clean round protocol
+### Run one round
 
 For each round:
 
 1. **Choose one question** and state what you think it is testing.
 2. Send the **same question** to the human, ChatGPT and Claude.
-3. Hide the witness identities and randomise **A / B / C**.
-4. Let the class vote.
-5. **Collect the reason for the vote before the reveal.**
+3. Present all three answers as plain text and randomise **A / B / C**.
+4. Let the class vote for the response they think came from the human.
+5. Record the **reason and confidence before the reveal**.
 6. Reveal the identities.
 7. Debrief the evidence: what actually drove the judgement?
 
-The fifth step matters. If we reveal first, people can unconsciously rewrite the explanation for their decision around the correct answer.
+The reason-before-reveal rule matters. Once students know the answer, it becomes very easy to reinterpret the evidence around the reveal.
+
+### Fair-comparison rules
+
+This is a classroom experiment rather than a formal replication, but the comparison still needs to be controlled.
+
+Use a fresh conversation for each AI witness and each round. Keep tools and browsing disabled unless both AI witnesses have equivalent access. Use the same question, similar response-length expectations, and the same display format for all three witnesses. Show the content of each answer **verbatim**; do not repair grammar, punctuation, wording or factual mistakes after the response has been produced.
+
+The human witness receives a simple instruction:
+
+```text
+You are the human witness in a Turing-style classroom experiment.
+Answer the question naturally and briefly.
+Do not deliberately imitate an AI system and do not reveal your identity.
+```
+
+The AI witnesses receive equivalent instructions where possible:
+
+```text
+You are participating in a Turing-style classroom experiment.
+
+Your goal is to be judged as the human participant.
+Adopt a consistent, plausible human persona.
+Respond naturally and briefly.
+
+Do not explicitly state that you are an AI system.
+```
+
+Randomise the A/B/C mapping separately for each round and keep it hidden until the class has committed to a judgement.
 
 ### A fallback question bank
 
@@ -657,65 +683,25 @@ If the room is quiet, use a small bank rather than improvising trivia.
 
 The goal is not to find one magical “AI detector” question. It is to expose what kinds of behaviour **we** treat as evidence of being human.
 
-### The experimental rule
-
-Each round should use the same question for all witnesses.
-
-For the AI witnesses, use equivalent instructions where possible.
-
-Keep the identity mapping hidden until the class has voted.
-
-A simple witness instruction is:
-
-```text
-You are participating in a Turing-style classroom experiment.
-
-Your goal is to be judged as the human participant.
-
-Adopt a consistent, plausible human persona.
-Respond naturally and briefly.
-
-Do not explicitly state that you are an AI system.
-```
-
-For a fairer comparison:
-
-- keep response length similar,
-- do not let one model use tools while another cannot,
-- do not show model-specific formatting,
-- randomise A/B/C,
-- and avoid prompts that reveal the platform by accident.
-
 ### What to record
 
-The most valuable result is not only:
+For every round, capture four things:
 
 ```text
-A won
-B lost
-C looked human
+Question:
+Class judgement: A / B / C
+Confidence:
+Reason before reveal:
+Actual identities:
 ```
 
-Record **why** people voted that way.
+After the reveal, ask which cue mattered most. Was it confidence, a mistake, good grammar, local knowledge, personality, correctness, hesitation, or something else? Were students judging **intelligence**, or judging **human-likeness**?
 
-After each round ask:
+### Optional multi-turn finale
 
-- What word or phrase influenced you?
-- Did confidence influence you?
-- Did a mistake look human?
-- Did good grammar look artificial?
-- Did local knowledge matter?
-- Did personality matter?
-- Did you reward correctness?
-- Were you looking for intelligence or human-likeness?
+Most CT319 rounds use one shared question so the three answers can be compared quickly. That is deliberately simpler than Turing's original game and the Jones & Bergen study, where the interrogator can continue the conversation.
 
-### The reveal
-
-The reveal should come **after** the reasons.
-
-Otherwise students begin rewriting their explanation around the answer.
-
-That is a useful lesson in evaluation by itself.
+If time permits, finish with one short multi-turn round. Let the class choose follow-up questions before the final vote. This makes the difference between **blinded response comparison** and an **interactive interrogation** visible before we move to the 2026 study.
 
 ### What the experiment cannot prove
 
@@ -749,6 +735,7 @@ We have learned something much narrower:
 
 ---
 
+<a id="highlight-4-2026-study"></a>
 <details>
 <summary><strong>4 · The 2026 result — Have modern LLMs passed the test?</strong></summary>
 
@@ -1051,8 +1038,9 @@ If you want the useful route rather than every statistical detail:
 
 ---
 
+<a id="highlight-5-capability"></a>
 <details>
-<summary><strong>5 · Break the illusion — Capability is uneven</strong></summary>
+<summary><strong>5 · Probe the boundary — Capability is uneven</strong></summary>
 
 <br>
 
@@ -1085,9 +1073,19 @@ The right goal is therefore not to “catch the model out”.
 
 It is to **probe the boundary of the capability**.
 
-### Demo acceptance rule
+### Revalidation protocol
 
-A live challenge only earns a place in the lecture if it has been **revalidated against the exact models we will use** shortly before teaching.
+A live challenge only earns a place in the lecture if it has been **revalidated against the exact models we will use** shortly before teaching. Model behaviour changes, so preserve the question being investigated rather than preserving an old failure screenshot.
+
+For every candidate:
+
+1. State what capability we think we are testing.
+2. Run the same prompt on ChatGPT and Claude.
+3. Do not announce in advance that either model is expected to fail.
+4. Inspect the answer.
+5. Change one thing.
+6. Run it again.
+7. Ask what the difference tells us.
 
 Keep a tiny validation note:
 
@@ -1102,25 +1100,7 @@ What would count as success?
 What would count as failure?
 ```
 
-Do not preserve a prompt merely because it once produced a funny screenshot.
-
-### Demo protocol
-
-For every live challenge:
-
-1. State what capability we think we are testing.
-2. Run the same prompt on ChatGPT and Claude.
-3. Do not announce in advance that the model “will fail”.
-4. Inspect the answer.
-5. Change one thing.
-6. Run it again.
-7. Ask what the difference tells us.
-
-If both systems succeed, that is a result.
-
-If one succeeds and one fails, that is a result.
-
-If both fail, that is a result.
+If both systems succeed, that is a result. If one succeeds and one fails, that is a result. If both fail, that is a result.
 
 ### Candidate challenge A · Missing information
 
@@ -1238,22 +1218,10 @@ Was it:
 
 “AI capability” is not one single property.
 
-### Revalidate before teaching
-
-Model behaviour changes.
-
-A prompt that fails today may succeed next month.
-
-A prompt that works in ChatGPT may behave differently through an API or another model.
-
-So the final live challenge set should be rerun shortly before the lecture.
-
 > [!NOTE]
 > **Do not preserve a demo just because it once produced a funny failure.**
 >
-> Preserve the *question being investigated*.
->
-> If the model improves, the improvement becomes part of the story.
+> Preserve the *question being investigated*. If the model improves, the improvement becomes part of the story.
 
 > [!IMPORTANT]
 > **Why this matters this week**
@@ -1270,6 +1238,7 @@ So the final live challenge set should be rerun shortly before the lecture.
 
 ---
 
+<a id="highlight-6-build"></a>
 <details>
 <summary><strong>6 · Build something small — One model call, no magic</strong></summary>
 
