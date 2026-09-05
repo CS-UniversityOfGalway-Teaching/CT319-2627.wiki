@@ -49,11 +49,7 @@ These are related, but they are not interchangeable. Observing intelligent-looki
 
 ---
 
-<a id="highlight-1-eliza"></a>
-<details open>
-<summary><strong>[WK-01-01] ELIZA — How little machinery is enough to look intelligent?</strong></summary>
-
-<br>
+## [WK-01-01] ELIZA — How little machinery is enough to look intelligent?
 
 ELIZA is a useful place to begin because there is a noticeable gap between **what the conversation feels like** and **what the program is actually doing**.
 
@@ -90,6 +86,7 @@ That gap is the reason ELIZA still matters.
 
 DOCTOR gave ELIZA the role of a non-directive psychotherapist. This became the best-known version of the program, which is why ELIZA and DOCTOR are often treated as if they were the same thing.
 
+> [!NOTE]
 > **ELIZA ≠ DOCTOR**
 >
 > **ELIZA** provided the conversational machinery  
@@ -293,6 +290,7 @@ A later reference to something previously mentioned can easily feel like evidenc
 
 But ELIZA's memory was narrow and mechanical. The recovered implementation shows that stored material was recalled through a small control mechanism rather than through a general representation of the conversation.
 
+> [!IMPORTANT]
 > **About ELIZA's memory**
 >
 > Saying that **ELIZA had memory** is technically correct.
@@ -313,6 +311,7 @@ This tendency became known as the **ELIZA effect**: people attribute more unders
 
 **`EVALUATION`** A convincing interaction tells us something about the behaviour we observed. It does not automatically tell us what the system understood internally.
 
+> [!WARNING]
 > **Do not over-generalise from ELIZA**
 >
 > Modern language models are vastly more capable and use fundamentally different mechanisms.
@@ -329,8 +328,7 @@ This tendency became known as the **ELIZA effect**: people attribute more unders
 
 ELIZA is old enough that we can inspect both the technical paper and the recovered program itself.
 
-📄 **Paper · Weizenbaum (1966)**  
-[*ELIZA — A Computer Program for the Study of Natural Language Communication Between Man and Machine*](https://doi.org/10.1145/365153.365168)
+📄 [*ELIZA — A Computer Program for the Study of Natural Language Communication Between Man and Machine*](https://doi.org/10.1145/365153.365168)
 
 Joseph Weizenbaum, *Communications of the ACM*, 9(1), 36–45.
 
@@ -389,8 +387,6 @@ That leaves us with a harder question:
 > **If intelligent-looking behaviour does not by itself prove understanding, can behaviour still be useful evidence of intelligence?**
 
 That is the problem Alan Turing takes on next.
-
-</details>
 
 ---
 
