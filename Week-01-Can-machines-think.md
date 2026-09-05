@@ -15,74 +15,26 @@ We will then design and run our own **CT319 Turing Test**, using a human partici
 
 ![CT319](https://img.shields.io/badge/CT319-Artificial%20Intelligence-1a1a1a?style=flat-square) ![Week 1](https://img.shields.io/badge/Week-1-595959?style=flat-square) ![~20 min read](https://img.shields.io/badge/reading%20time-20%20min-8c8c8c?style=flat-square) ![Story + live test](https://img.shields.io/badge/format-story%20%2B%20live%20test-8c8c8c?style=flat-square)
 
-```mermaid
-flowchart LR
-    A["Meet ELIZA<br/>(1966)"] --> B["Read Turing<br/>(1950)"]
-    B --> C["The imitation game"]
-    C --> D["Design our test"]
-    D --> E["Human vs ChatGPT vs Claude"]
-    E --> F["Did they pass?"]
-    F --> G["What does passing mean?"]
-```
-
----
-
 ## Contents
 
 1. [Meet ELIZA](#meet-eliza)
-   - [A short conversation](#a-short-conversation)
-   - [What is ELIZA actually doing?](#what-is-eliza-actually-doing)
-   - [The ELIZA effect](#the-eliza-effect)
-   - [Try ELIZA](#try-eliza)
 2. [Alan Turing](#alan-turing)
-   - [Reading Turing without reading all 27 pages](#reading-turing-without-reading-all-27-pages)
-   - [Three objections Turing anticipated](#three-objections-turing-anticipated)
 3. [The imitation game](#the-imitation-game)
-   - [The original three-person game](#the-original-three-person-game)
-   - [Turing's prediction](#turings-prediction)
 4. [Designing our Turing Test](#designing-our-turing-test)
-   - [What would you ask?](#what-would-you-ask)
-   - [The awkward questions](#the-awkward-questions)
 5. [The CT319 Turing Test](#the-ct319-turing-test)
 6. [A modern reality check](#a-modern-reality-check)
-   - [How the experiment worked](#how-the-experiment-worked)
-   - [The headline result](#the-headline-result)
-   - [Why the prompt is part of the experiment](#why-the-prompt-is-part-of-the-experiment)
-   - [Fifteen minutes did not make the problem disappear](#fifteen-minutes-did-not-make-the-problem-disappear)
-   - [How humans actually judged](#how-humans-actually-judged)
-   - [Which questions actually worked](#which-questions-actually-worked)
-   - [Reading the paper selectively](#reading-the-paper-selectively)
-   - [Four ideas worth taking from the paper](#four-ideas-worth-taking-from-the-paper)
-   - [Questions to challenge the paper](#questions-to-challenge-the-paper)
 7. [Passing is not the end of the argument](#passing-is-not-the-end-of-the-argument)
 8. [Why this matters for the rest of CT319](#why-this-matters-for-the-rest-of-ct319)
 9. [Key terms](#key-terms)
 10. [If you remember only three things](#if-you-remember-only-three-things)
 11. [One question to keep](#one-question-to-keep)
 12. [Revision routes](#revision-routes)
-13. [References](#references)
-14. [Further reading](#further-reading)
-15. [Formal lecture material](#formal-lecture-material)
+13. [Labels used on this page](#labels-used-on-this-page)
+14. [References](#references)
+15. [Further reading](#further-reading)
+16. [Formal lecture material](#formal-lecture-material)
 
 **Suggested routes.** *Start* — [Meet ELIZA](#meet-eliza), [Try ELIZA](#try-eliza). *Explore* — [Alan Turing](#alan-turing), [The imitation game](#the-imitation-game). *Test* — [Designing our test](#designing-our-turing-test), [The CT319 Turing Test](#the-ct319-turing-test), [A modern reality check](#a-modern-reality-check). *Revise* — [Key terms](#key-terms), [Three things to remember](#if-you-remember-only-three-things), [Revision routes](#revision-routes).
-
----
-
-## How to read this page
-
-Inline labels mark what kind of thing a link is, and how much of your attention it is asking for. The shade is the code:
-
-| Label | Shade | Meaning |
-| --- | --- | --- |
-| ![TRY](https://img.shields.io/badge/TRY-1a1a1a?style=flat-square) ![WATCH](https://img.shields.io/badge/WATCH-1a1a1a?style=flat-square) ![DISCUSS](https://img.shields.io/badge/DISCUSS-1a1a1a?style=flat-square) ![LIVE](https://img.shields.io/badge/LIVE-1a1a1a?style=flat-square) | darkest | **Do this.** Interactive, or something we run together in class. |
-| ![READ](https://img.shields.io/badge/READ-595959?style=flat-square) ![ARTEFACT](https://img.shields.io/badge/ARTEFACT-595959?style=flat-square) | mid | **Core material.** The primary sources this week is built on. |
-| ![EXPLORE](https://img.shields.io/badge/EXPLORE-8c8c8c?style=flat-square) ![DATA](https://img.shields.io/badge/DATA-8c8c8c?style=flat-square) ![PREPRINT](https://img.shields.io/badge/PREPRINT-8c8c8c?style=flat-square) ![OPEN ACCESS](https://img.shields.io/badge/OPEN%20ACCESS-8c8c8c?style=flat-square) | lightest | **Optional.** Depth, alternate access routes, raw data. |
-
-Paragraphs beginning **In class** describe what we do together in the session. If you are revising later, you can skip them and the page still reads straight through.
-
-Full citations for everything cited here are gathered in [References](#references). The formal lecture slides and notes are on **Canvas**; this page is the companion for the story, the experiment and the revision material.
-
----
 
 ## Meet ELIZA
 
@@ -165,8 +117,6 @@ Do not deliberately try to break it immediately. Have an ordinary conversation f
 
 Keep that last question. It returns when we get to ChatGPT and Claude.
 
----
-
 ## Alan Turing
 
 | | **Alan Turing (1912–1954)** |
@@ -213,8 +163,6 @@ Turing lists claims that machines will never be able to do things such as make m
 
 The argument is that a machine can only do what we know how to order it to do. The modern version is easy to recognise: *can a generative model really create anything new, or is it merely rearranging what people put into it?*
 
----
-
 ## The imitation game
 
 ```mermaid
@@ -245,8 +193,6 @@ Turing suggested that, around fifty years later, an average interrogator might h
 
 So what would *you* ask today to expose a modern machine?
 
----
-
 ## Designing our Turing Test
 
 Before we ask ChatGPT or Claude anything, we need to decide what would count as evidence.
@@ -276,8 +222,6 @@ Before we ask ChatGPT or Claude anything, we need to decide what would count as 
 
 ![DISCUSS](https://img.shields.io/badge/DISCUSS-1a1a1a?style=flat-square) **In class** — we choose a small number of questions and use them in the [CT319 Turing Test](#the-ct319-turing-test). Keep proposed questions short. The goal is **not** to defeat the models with obscure trivia; it is to find questions where our judgement about **human behaviour** becomes interesting.
 
----
-
 ## The CT319 Turing Test
 
 Our classroom version uses **three witnesses**.
@@ -303,8 +247,6 @@ Look for the cues you instinctively trust:
 
 > [!NOTE]
 > Our classroom activity is a **Turing-style experiment**, not a formal replication of Turing's original game or a controlled scientific study. Experimental design affects the answer.
-
----
 
 ## A modern reality check
 
@@ -447,8 +389,6 @@ A good paper should give us things to argue with.
 >
 > The number means GPT-4.5-PERSONA was **chosen as the human witness in 73% of the relevant games**. That is a result about human identification under a specific experimental setup — not a percentage measure of intelligence.
 
----
-
 ## Passing is not the end of the argument
 
 Suppose ChatGPT or Claude fools most of the class. That is evidence of a remarkable capability.
@@ -467,8 +407,6 @@ But now return to ELIZA.
 
 If a challenge no longer makes a current model fail, that is useful evidence too. The purpose is to investigate the system, not to manufacture a failure.
 
----
-
 ## Why this matters for the rest of CT319
 
 Week 1 is not only a history lesson. It gives us three lenses that keep coming back throughout the module:
@@ -481,8 +419,6 @@ Week 1 is not only a history lesson. It gives us three lenses that keep coming b
 
 Search algorithms, heuristics, optimisation, machine learning and modern generative AI all look different when we keep those three lenses separate.
 
----
-
 ## Key terms
 
 | Term | Meaning |
@@ -494,23 +430,17 @@ Search algorithms, heuristics, optimisation, machine learning and modern generat
 | **Human-likeness vs. intelligence** | The distinction the study's authors draw: the test may now measure how human a system seems rather than how capable it is. |
 | **Counterfeit people** | Systems that can convincingly stand in for humans in short interactions — a social and security concern independent of the intelligence question. |
 
----
-
 ## If you remember only three things
 
 1. **Turing changed the question.** Instead of defining intelligence first, he proposed judging observable behaviour through an imitation game.
 2. **Conversation makes humans infer understanding.** ELIZA demonstrated this decades before modern LLMs.
 3. **Passing for human and explaining intelligence are different problems.** Behaviour tells us something important, but not everything about how it was produced.
 
----
-
 ## One question to keep
 
 > **If a machine behaves intelligently enough to convince us, how much should we care about what is happening underneath?**
 
 There is no supplied answer. We keep returning to the tension between **behaviour, mechanism and evaluation** throughout CT319.
-
----
 
 ## Revision routes
 
@@ -527,6 +457,16 @@ There is no supplied answer. We keep returning to the tension between **behaviou
 
 ---
 
+## Labels used on this page
+
+Inline labels mark what kind of thing a link is, and how much of your attention it is asking for. The shade is the code:
+
+- **Darkest** — ![TRY](https://img.shields.io/badge/TRY-1a1a1a?style=flat-square) ![WATCH](https://img.shields.io/badge/WATCH-1a1a1a?style=flat-square) ![DISCUSS](https://img.shields.io/badge/DISCUSS-1a1a1a?style=flat-square) ![LIVE](https://img.shields.io/badge/LIVE-1a1a1a?style=flat-square) — **do this.** Interactive, or something we run together in class.
+- **Mid** — ![READ](https://img.shields.io/badge/READ-595959?style=flat-square) ![ARTEFACT](https://img.shields.io/badge/ARTEFACT-595959?style=flat-square) — **core material.** The primary sources this week is built on.
+- **Lightest** — ![EXPLORE](https://img.shields.io/badge/EXPLORE-8c8c8c?style=flat-square) ![DATA](https://img.shields.io/badge/DATA-8c8c8c?style=flat-square) ![PREPRINT](https://img.shields.io/badge/PREPRINT-8c8c8c?style=flat-square) ![OPEN ACCESS](https://img.shields.io/badge/OPEN%20ACCESS-8c8c8c?style=flat-square) — **optional.** Depth, alternate access routes, raw data.
+
+Paragraphs beginning **In class** describe what we do together in the session. If you are revising later, you can skip them and the page still reads straight through.
+
 ## References
 
 1. **Turing, A. M.** (1950). *Computing Machinery and Intelligence*. **Mind**, LIX(236), 433–460. [doi:10.1093/mind/LIX.236.433](https://doi.org/10.1093/mind/LIX.236.433)
@@ -538,8 +478,6 @@ There is no supplied answer. We keep returning to the tension between **behaviou
 3. **Jones, C. R., & Bergen, B. K.** (2026). *Large language models pass a standard three-party Turing test*. **PNAS**, 123(21). Published 19 May 2026. [doi:10.1073/pnas.2524472123](https://doi.org/10.1073/pnas.2524472123)
    ![OPEN ACCESS](https://img.shields.io/badge/OPEN%20ACCESS-8c8c8c?style=flat-square) [PubMed Central full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC13214042/) · ![PREPRINT](https://img.shields.io/badge/PREPRINT-8c8c8c?style=flat-square) [arXiv:2503.23674](https://arxiv.org/abs/2503.23674) (earlier version, titled *Large Language Models Pass the Turing Test*) · ![DATA](https://img.shields.io/badge/DATA-8c8c8c?style=flat-square) [OSF — anonymised conversation data](https://osf.io/jk7bw) · ![TRY](https://img.shields.io/badge/TRY-1a1a1a?style=flat-square) [turingtest.live](https://turingtest.live/)
 
----
-
 ## Further reading
 
 Start with one thing that interests you. This is not another reading list to complete — the optional material is here for when you want to go deeper.
@@ -550,8 +488,6 @@ Start with one thing that interests you. This is not another reading list to com
 | **ELIZA, chatbots and their cultural history** | [Computer History Museum — Chatbots Decoded](https://computerhistory.org/stories/chatbots-decoded/) |
 | **A longer Turing Test explainer** | [Computerphile — The Turing Test](https://www.youtube.com/watch?v=Qbp3LJvcX38) |
 | **Turing's wider legacy** | [Oxford Academic — The Alan Turing Collection](https://academic.oup.com/comjnl/pages/alan-turing-collection) |
-
----
 
 ## Formal lecture material
 
