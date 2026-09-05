@@ -2,81 +2,49 @@
 
 ## Can a machine appear intelligent without understanding anything?
 
-Suppose you are talking to a machine. It:
+Modern AI systems can produce behaviour that looks remarkably intelligent. They can answer questions, follow instructions, write code, explain ideas and hold convincing conversations.
 
-- answers your questions
-- responds naturally
-- makes you laugh
-- seems to understand what you mean
+The difficult part is deciding what we are entitled to conclude from that behaviour.
 
-At what point do you start thinking:
+A system may **appear** to understand a conversation without understanding it in the way a person does. Conversely, a mechanism that looks simple from the inside can still produce behaviour that people find surprisingly convincing.
 
-> **There is something intelligent on the other side**
-
-And more importantly:
-
-> **What evidence do you actually have?**
-
-That is where we begin CT319.
-
-The broader **Introduction to AI** material is already available on Canvas, so we are not going to repeat the entire lecture here. Instead, we are going to follow one question properly:
+This gives us the central question for Week 1:
 
 > **Can a machine appear intelligent without understanding anything?**
 
-We start with **ELIZA**, a chatbot built in the 1960s that could produce surprisingly convincing conversations using a relatively small collection of rules.
+The wider **Introduction to AI** material is available on Canvas. The Wiki focuses on a narrower thread that we will examine in more depth: how apparently intelligent behaviour is produced, how we evaluate it, and what those evaluations actually tell us.
 
-Once we see what ELIZA is actually doing underneath, the problem becomes much more interesting. If convincing behaviour does not automatically mean understanding, then:
+We begin with **ELIZA**, developed by Joseph Weizenbaum in the 1960s. ELIZA is useful because its conversational behaviour can be compared directly with the relatively simple mechanism producing it.
 
-> **What should count as evidence of intelligence?**
+That leads naturally to **Alan Turing**. If behaviour can create a convincing impression of intelligence, how should we decide whether that behaviour counts as evidence? Turing's *Computing Machinery and Intelligence* replaces the vague question “Can machines think?” with something that can be observed and tested.
 
-That takes us to **Alan Turing** and the imitation game.
+We then bring the same problem into the present through the **2026 Jones and Bergen Turing-test study**, where modern language models were tested against human participants under controlled conditions.
 
-Then we jump forward to **2026**, when researchers ran modern language models through a controlled Turing test and found that some of them were remarkably difficult to distinguish from real people.
-
-Finally, we will build a small version of the experiment ourselves using:
-
-- a **human witness**
-- a **local language model**
-- **you as the interrogator**
-
-The question is simple:
-
-> **Can you tell which one is the machine?**
+Finally, we build a small Turing-style experiment of our own using a **human witness and a local language model running through Ollama**. This lets us inspect not only the result, but also the model, instructions, interface and experimental choices that produced it.
 
 > [!NOTE]
 > ### Why ELIZA comes before Turing
 >
-> Turing published *Computing Machinery and Intelligence* in 1950, while ELIZA appeared later in the 1960s.
+> Turing published *Computing Machinery and Intelligence* in 1950, before ELIZA was developed.
 >
-> We are deliberately looking at ELIZA first because I want you to **experience the problem before we examine Turing's proposed test for it**.
->
-> First, see how easy it is to create the impression of intelligence. Then ask what that impression actually proves.
+> The order here is deliberately reversed. ELIZA gives us a concrete example of the problem first: convincing behaviour does not necessarily reveal the mechanism behind it. Turing then gives us a way to think about what behavioural evidence should count for.
 
-## Three things to keep separate
+## Three lenses for Week 1
 
-Throughout Week 1, keep coming back to three questions:
+We will keep three things separate throughout the topic:
 
-- **Behaviour**  
-  What did the system actually do?
+- **Behaviour** — what the system does
+- **Mechanism** — how that behaviour is produced
+- **Evaluation** — what a particular test or observation actually establishes
 
-- **Mechanism**  
-  How was that behaviour produced?
-
-- **Evaluation**  
-  What does our test allow us to conclude?
-
-These three questions will matter throughout CT319.
+These are related, but they are not interchangeable. Observing intelligent-looking behaviour does not automatically tell us how it was produced or what the system understands.
 
 > [!IMPORTANT]
 > ### AI is not ChatGPT
 >
-> Artificial intelligence includes search, planning, optimisation, robotics, computer vision, recommendation, classification, machine learning and much more.
+> Conversational AI is only one part of artificial intelligence. Search, planning, optimisation, robotics, computer vision, recommendation, classification and machine learning are also part of the field.
 >
-> We are starting with conversational systems because they make one particular problem very easy to experience:
->
-> **Humans are remarkably willing to infer intelligence from behaviour.**
->
-> The interesting question is whether that inference is justified.
+> We use conversational systems in Week 1 because they make the relationship between **behaviour, mechanism and evaluation** unusually easy to see.
 
 ---
 
