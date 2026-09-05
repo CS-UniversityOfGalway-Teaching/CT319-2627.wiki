@@ -24,7 +24,7 @@ We will examine three things in more depth: how apparently intelligent behaviour
 * Finally, we [**build a small Turing-style experiment of our own**](#highlight-4-build-test) using a **human witness and a local language model running through Ollama**. This lets us inspect not only the result, but also the model, instructions, interface and experimental choices that produced it.
 
 > [!NOTE]
-> ### Why ELIZA comes before Turing
+> ### Why ELIZA comes before Turing ...
 >
 > Turing published *Computing Machinery and Intelligence* in 1950, before ELIZA was developed.
 >
@@ -34,9 +34,9 @@ We will examine three things in more depth: how apparently intelligent behaviour
 
 We will keep three things separate throughout the topic:
 
-**`BEHAVIOUR`** what the system does  
-**`MECHANISM`** how that behaviour is produced  
-**`EVALUATION`** what a particular test or observation actually establishes
+* **`BEHAVIOUR`** what the system does  
+* **`MECHANISM`** how that behaviour is produced  
+* **`EVALUATION`** what a particular test or observation actually establishes
 
 These are related, but they are not interchangeable. Observing intelligent-looking behaviour does not automatically tell us how it was produced or what the system understands.
 
