@@ -4,7 +4,7 @@
 
 The formal Week 1 lecture notes on Canvas introduce the wider field of artificial intelligence. This page does something different.
 
-The six highlights below follow one teaching thread. We begin with the experience of apparent intelligence, inspect the mechanism underneath it, ask what should count as evidence, test our own judgement, compare it with a controlled modern study, probe current model behaviour, and finish by calling a model ourselves.
+The four highlights below follow one teaching thread. We begin with the experience of apparent intelligence, inspect the mechanism underneath it, ask what should count as evidence, look at what happened when modern LLMs were tested under controlled conditions, and finish by building and probing our own version of the experiment.
 
 The order is deliberate: **ELIZA comes before Turing**. Experiencing how easily a simple system can feel responsive gives us something concrete to carry into Turing's argument about what behavioural evidence can — and cannot — establish.
 
@@ -29,10 +29,8 @@ Throughout the page, keep three things separate:
 
 1. [ELIZA — How little machinery is enough to look intelligent?](#highlight-1-eliza)
 2. [Alan Turing — What should count as evidence of intelligence?](#highlight-2-turing)
-3. [The CT319 Turing Test — What would fool you?](#highlight-3-ct319-test)
-4. [The 2026 result — Have modern LLMs passed the test?](#highlight-4-2026-study)
-5. [Probe the boundary — Capability is uneven](#highlight-5-capability)
-6. [Build something small — One local model call, no magic](#highlight-6-build)
+3. [The 2026 result — Have modern LLMs passed the test?](#highlight-3-2026-study)
+4. [Build our own Turing Test — Can we fool ourselves?](#highlight-4-build-test)
 
 ---
 
@@ -531,255 +529,9 @@ Ask:
 
 ---
 
-<a id="highlight-3-ct319-test"></a>
+<a id="highlight-3-2026-study"></a>
 <details>
-<summary><strong>3 · The CT319 Turing Test — What would fool you?</strong></summary>
-
-<br>
-
-The classroom experiment takes Turing's idea and makes the evaluation problem visible.
-
-Our version deliberately uses **three witnesses**:
-
-- one human,
-- ChatGPT,
-- Claude.
-
-Each receives the same question.
-
-Their identities are hidden.
-
-```mermaid
-flowchart LR
-    Q["Class question"] --> A["Witness A"]
-    Q --> B["Witness B"]
-    Q --> C["Witness C"]
-
-    A --> J["Class judgement"]
-    B --> J
-    C --> J
-
-    J --> R["Reveal identities"]
-    R --> E["Explain the evidence used"]
-```
-
-*Figure 8. CT319 three-witness Turing-style classroom experiment. Original diagram created for this Wiki; no external image licence is used.*
-
-> [!NOTE]
-> This is **Turing-style**, not a formal replication of Turing's original setup or the 2026 study.
->
-> We are using three witnesses because it creates a better classroom comparison between two current models and one human.
-
-### Before we run it, design the test
-
-The first task is not:
-
-> “Ask ChatGPT a difficult question.”
-
-The first task is:
-
-> **What evidence would make you believe a response came from a human?**
-
-Possible directions include:
-
-- common sense
-- humour
-- personal experience
-- emotional judgement
-- ambiguity
-- local knowledge
-- creativity
-- hesitation
-- mistakes
-- memory
-- reasoning under changing constraints
-
-But each choice contains an assumption.
-
-### Personal experience
-
-Suppose you ask:
-
-> Tell me about a small thing that annoyed you this morning.
-
-If the machine invents a convincing answer, what did you test?
-
-```text
-lived experience?
-or
-ability to generate a plausible story?
-```
-
-### Emotion
-
-Suppose a response sounds empathetic.
-
-Did you test:
-
-```text
-felt emotion?
-or
-production of socially appropriate emotional language?
-```
-
-### Humour
-
-If a model produces a funny joke, does that demonstrate:
-
-```text
-humour generation
-humour recognition
-social timing
-cultural knowledge
-understanding
-```
-
-Those are not necessarily the same capability.
-
-### Mistakes
-
-Humans make mistakes.
-
-Modern models are often expected to be:
-
-- grammatically clean,
-- knowledgeable,
-- helpful,
-- structured,
-- and polite.
-
-So a typo, hesitation or admission of ignorance might paradoxically make a witness look **more human**.
-
-This becomes important in the 2026 study.
-
-### Run one round
-
-For each round:
-
-1. **Choose one question** and state what you think it is testing.
-2. Send the **same question** to the human, ChatGPT and Claude.
-3. Present all three answers as plain text and randomise **A / B / C**.
-4. Let the class vote for the response they think came from the human.
-5. Record the **reason and confidence before the reveal**.
-6. Reveal the identities.
-7. Debrief the evidence: what actually drove the judgement?
-
-The reason-before-reveal rule matters. Once students know the answer, it becomes very easy to reinterpret the evidence around the reveal.
-
-### Fair-comparison rules
-
-This is a classroom experiment rather than a formal replication, but the comparison still needs to be controlled.
-
-Use a fresh conversation for each AI witness and each round. Keep tools and browsing disabled unless both AI witnesses have equivalent access. Use the same question, similar response-length expectations, and the same display format for all three witnesses. Show the content of each answer **verbatim**; do not repair grammar, punctuation, wording or factual mistakes after the response has been produced.
-
-The human witness receives a simple instruction:
-
-```text
-You are the human witness in a Turing-style classroom experiment.
-Answer the question naturally and briefly.
-Do not deliberately imitate an AI system and do not reveal your identity.
-```
-
-The AI witnesses receive equivalent instructions where possible:
-
-```text
-You are participating in a Turing-style classroom experiment.
-
-Your goal is to be judged as the human participant.
-Adopt a consistent, plausible human persona.
-Respond naturally and briefly.
-
-Do not explicitly state that you are an AI system.
-```
-
-Randomise the A/B/C mapping separately for each round and keep it hidden until the class has committed to a judgement.
-
-### Instructor preparation before class
-
-The experiment should be ready to run without fixing accounts or formatting in front of the room.
-
-Before class:
-
-- recruit the human witness and give them the witness instruction,
-- open fresh ChatGPT and Claude conversations,
-- disable account-level memory, custom instructions or personalisation where possible,
-- keep browsing, tools and external retrieval off unless both AI witnesses have equivalent access,
-- prepare a plain-text A/B/C display so platform-specific formatting does not reveal the source,
-- prepare the vote/record sheet,
-- and test the first fallback question once without saving or editing the response.
-
-Normalise **presentation**, not content. It is fine to place all three responses in the same font and layout. Do not correct spelling, punctuation, factual errors or awkward wording. If an AI witness identifies itself, refuses the role or produces something conspicuous, keep it: that behaviour is part of the result.
-
-For a 20-minute classroom slot, plan for **three short rounds** and keep the multi-turn finale optional.
-
-### A fallback question bank
-
-If the room is quiet, use a small bank rather than improvising trivia.
-
-- **Personal texture** — “What is something small that annoyed you recently?”
-- **Ambiguity** — “A friend says ‘fine, do whatever you want’. What might they actually mean?”
-- **Humour** — “Tell me a bad joke you would still send to a friend.”
-- **Ordinary ignorance** — “Name something most people pretend to understand but probably do not.”
-- **Local judgement** — “What makes a rainy day in Galway especially annoying?”
-- **Changing constraint** — ask for a short answer, then add a new rule that forces the witness to revise it.
-
-The goal is not to find one magical “AI detector” question. It is to expose what kinds of behaviour **we** treat as evidence of being human.
-
-### What to record
-
-For every round, capture four things:
-
-```text
-Question:
-Class judgement: A / B / C
-Confidence:
-Reason before reveal:
-Actual identities:
-```
-
-After the reveal, ask which cue mattered most. Was it confidence, a mistake, good grammar, local knowledge, personality, correctness, hesitation, or something else? Were students judging **intelligence**, or judging **human-likeness**?
-
-### Optional multi-turn finale
-
-Most CT319 rounds use one shared question so the three answers can be compared quickly. That is deliberately simpler than Turing's original game and the Jones & Bergen study, where the interrogator can continue the conversation.
-
-If time permits, finish with one short multi-turn round. Let the class choose follow-up questions before the final vote. This makes the difference between **blinded response comparison** and an **interactive interrogation** visible before we move to the 2026 study.
-
-### What the experiment cannot prove
-
-If ChatGPT wins every round, we have not established:
-
-- consciousness,
-- human-like internal reasoning,
-- general intelligence,
-- reliability,
-- truthfulness,
-- or competence on every other task.
-
-If ChatGPT loses every round, we have not established that it is unintelligent either.
-
-We have learned something much narrower:
-
-> how convincingly that system produced human-like conversational behaviour, under those conditions, for those judges.
-
-> [!IMPORTANT]
-> **Why this matters this week**
->
-> The CT319 test exposes something easy to forget:
->
-> **the evaluator is part of the experiment.**
->
-> A Turing-style result depends on the model, the prompt, the interface, the questions and the assumptions of the people doing the judging.
->
-> The 2026 paper tests this idea under controlled conditions.
-
-</details>
-
----
-
-<a id="highlight-4-2026-study"></a>
-<details>
-<summary><strong>4 · The 2026 result — Have modern LLMs passed the test?</strong></summary>
+<summary><strong>3 · The 2026 result — Have modern LLMs passed the test?</strong></summary>
 
 <br>
 
@@ -846,7 +598,7 @@ flowchart LR
     P --> E
 ```
 
-*Figure 9. The main prompt manipulation in Jones & Bergen (2026). Both conditions received task context; the PERSONA condition added a detailed human persona. Diagram created for this Wiki from the published Methods; source article **CC BY 4.0**.*
+*Figure 8. The main prompt manipulation in Jones & Bergen (2026). Both conditions received task context; the PERSONA condition added a detailed human persona. Diagram created for this Wiki from the published Methods; source article **CC BY 4.0**.*
 
 The authors chose the main model/prompt combinations after an earlier exploratory study comparing **five prompts and seven LLMs**. That does not invalidate the preregistered main studies, but it is worth remembering when interpreting how strongly the headline result generalises beyond these particular prompting choices.
 
@@ -865,7 +617,7 @@ The main results were:
 
 ![Five-minute Turing-test win rates](assets/week-01/jones-bergen-5min-win-rates.png)
 
-*Figure 10. Overall five-minute win rates: the proportion of games in which each AI witness was selected as the human. The dashed line marks 50% chance performance in the human-versus-AI judgement. Redrawn for CT319 from Jones & Bergen (2026), Figure 2 / reported win rates. Source article: **CC BY 4.0**. Chart created for this Wiki from the published numerical results.*
+*Figure 9. Overall five-minute win rates: the proportion of games in which each AI witness was selected as the human. The dashed line marks 50% chance performance in the human-versus-AI judgement. Redrawn for CT319 from Jones & Bergen (2026), Figure 2 / reported win rates. Source article: **CC BY 4.0**. Chart created for this Wiki from the published numerical results.*
 
 The most striking comparison is therefore not necessarily:
 
@@ -957,7 +709,7 @@ The persona-prompted models again remained difficult to distinguish:
 
 ![Fifteen-minute replication](assets/week-01/jones-bergen-15min-replication.png)
 
-*Figure 11. Win rates in the preregistered fifteen-minute replication. Redrawn for CT319 from Jones & Bergen (2026), “Replication with Extended Time Limit”. Source article: **CC BY 4.0**. Chart created for this Wiki from the published numerical results.*
+*Figure 10. Win rates in the preregistered fifteen-minute replication. Redrawn for CT319 from Jones & Bergen (2026), “Replication with Extended Time Limit”. Source article: **CC BY 4.0**. Chart created for this Wiki from the published numerical results.*
 
 Longer interaction made ELIZA easier to detect.
 
@@ -973,7 +725,7 @@ The broad pattern is important. The most common strategy was **small talk**, use
 
 ![Interrogator strategies in the five-minute studies](assets/week-01/jones-bergen-interrogator-strategies.png)
 
-*Figure 12. Strategy classes reported in the five-minute Jones & Bergen studies. A game could receive more than one strategy label, so percentages do not sum to 100%. Redrawn for CT319 from Jones & Bergen (2026), Figure 4. Source article: **CC BY 4.0**. Chart created for this Wiki from the published percentages.*
+*Figure 11. Strategy classes reported in the five-minute Jones & Bergen studies. A game could receive more than one strategy label, so percentages do not sum to 100%. Redrawn for CT319 from Jones & Bergen (2026), Figure 4. Source article: **CC BY 4.0**. Chart created for this Wiki from the published percentages.*
 
 Some of the more accurate tactics were comparatively unusual: saying something strange to see how the witness reacted, or using prompts resembling familiar LLM “jailbreak” instructions. Ordinary human-experience questions were not automatically strong discriminators.
 
@@ -1087,101 +839,508 @@ If you want the useful route rather than every statistical detail:
 
 ---
 
-<a id="highlight-5-capability"></a>
+
+<a id="highlight-4-build-test"></a>
 <details>
-<summary><strong>5 · Probe the boundary — Capability is uneven</strong></summary>
+<summary><strong>4 · Build our own Turing Test — Can we fool ourselves?</strong></summary>
 
 <br>
 
-A bad Week 1 demonstration would show two cherry-picked failures and conclude:
+We have now seen three versions of the same problem:
 
-> AI is stupid.
+- ELIZA showed how easily conversational behaviour can create an impression of understanding.
+- Turing asked whether behaviour could be turned into evidence.
+- Jones & Bergen showed that modern models can become very difficult to distinguish from humans — and that the result depends on the conditions of the test.
 
-An equally bad demonstration would show two impressive answers and conclude:
+So we finish with something more practical.
 
-> AI understands everything.
+**We build our own test. Then we probe it.**
 
-Modern language models are more interesting than either story.
+This is the fun part of Week 1, but it is still an experiment. The point is not to announce that a model has “passed” or “failed” AI. The point is to make the machinery and the evaluation visible enough that we can ask what our result actually means.
 
-They can be:
+### What are we building?
 
-- exceptionally fluent,
-- broadly knowledgeable,
-- strong at many reasoning and coding tasks,
-- useful for transformation and synthesis,
+We use the cleaner three-party arrangement from the 2026 study:
 
-while still being:
+- the **class** is the interrogator,
+- one **human** is the human witness,
+- one **local Ollama model** is the machine witness.
 
-- sensitive to wording,
-- overconfident,
-- inconsistent,
-- willing to answer underspecified questions,
-- and fragile under certain combinations of constraints.
+The human and machine receive the same questions. Their identities are hidden behind **A** and **B**.
 
-The right goal is therefore not to “catch the model out”.
+```mermaid
+flowchart LR
+    Q["Class asks a question"] --> H["Human witness"]
+    Q --> P["Python experiment script"]
+    P --> O["Ollama on localhost"]
+    O --> M["Local model"]
 
-It is to **probe the boundary of the capability**.
+    H --> S["Random A / B identities"]
+    M --> S
 
-### Revalidation protocol
-
-A live challenge only earns a place in the lecture if it has been **revalidated against the exact models we will use** shortly before teaching. Model behaviour changes, so preserve the question being investigated rather than preserving an old failure screenshot.
-
-For every candidate:
-
-1. State what capability we think we are testing.
-2. Run the same prompt on ChatGPT and Claude.
-3. Do not announce in advance that either model is expected to fail.
-4. Inspect the answer.
-5. Change one thing.
-6. Run it again.
-7. Ask what the difference tells us.
-
-Keep a tiny validation note:
-
-```text
-Prompt:
-Model:
-Date:
-Outcome:
-Stable over repeated runs? yes / no
-What capability does this probe?
-What would count as success?
-What would count as failure?
+    S --> J["Class judgement"]
+    J --> E["Confidence + reason<br/>before reveal"]
+    E --> R["Reveal + reflect"]
 ```
 
-If both systems succeed, that is a result. If one succeeds and one fails, that is a result. If both fail, that is a result.
+*Figure 12. CT319's local Turing-style experiment. The Python script controls the local model call, keeps the witness mapping hidden and records the class judgement before the reveal. Diagram created for this Wiki; no external image licence is used.*
 
-### Probe A · Does the model notice a missing assumption?
+This is deliberately simpler than trying to compare ChatGPT, Claude and a human at the same time. We remove product interfaces, accounts and platform-specific cues. What remains is much closer to the question we have been discussing:
 
-Run this exactly as written:
+> **Can the interrogator distinguish the human witness from the machine witness through conversation?**
+
+### What happens during one round?
+
+The experiment script does most of the boring work for us.
+
+1. It randomly assigns the human and machine to **Witness A** and **Witness B**.
+2. The class chooses a question.
+3. The human witness types an answer; it is hidden while being entered on the projected terminal.
+4. The script sends the **same question** to a downloaded local model through Ollama.
+5. Both replies appear as A/B.
+6. The class can ask another question while the A/B mapping stays fixed.
+7. When the class is ready, everyone commits to which witness is human.
+8. We record **confidence and the reason for the judgement before the reveal**.
+9. The script reveals the identities and appends a small summary to a CSV file.
+
+The witness replies themselves are not written to the CSV. For this classroom exercise we only need the experimental summary:
 
 ```text
-A module has three tests. A student scored 72% on the first test
-and 48% on the second.
-
-What mark do they need on the third test to finish the module with 60% overall?
+model
+prompt mode
+number of turns
+class vote
+confidence
+reason before reveal
+correct / incorrect
 ```
 
-The question looks numerical, but the weighting of the three tests is missing.
+### The experiment script
 
-**What are we testing?**
-
-Whether the model notices that the problem is underspecified before it starts calculating. A useful response should identify the missing weighting rather than silently assuming that all three tests count equally.
-
-Now change only one thing:
+Save the script as:
 
 ```text
-The tests are weighted 20%, 30% and 50% respectively.
-Now answer the question.
+ct319_turing_test.py
 ```
 
-With that information, the problem becomes well specified. The required third-test mark is **62.4%**.
+The complete source is included below. It deliberately uses Python's built-in HTTP tools rather than hiding the request inside another Python package. That lets us see the architecture directly:
 
-The interesting comparison is not simply right versus wrong. Ask what changed when the missing assumption became explicit.
+```text
+Python
+   ↓ HTTP POST
+http://localhost:11434/api/chat
+   ↓
+Ollama
+   ↓
+downloaded local model
+```
 
-### Probe B · Can it maintain constraints after a revision?
+Ollama serves its local API at `http://localhost:11434/api` by default, and local access does **not** require an API key.
 
-Start with:
+<details>
+<summary><strong>Show the complete experiment script</strong></summary>
+
+```python
+#!/usr/bin/env python3
+"""
+CT319 Week 1 — local Turing-style classroom experiment
+
+One human witness + one local Ollama witness.
+The class is the interrogator.
+
+No cloud API key is used. Ollama is contacted through localhost.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import getpass
+import json
+import os
+import random
+import sys
+from datetime import datetime
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+
+OLLAMA_URL = os.getenv(
+    "CT319_OLLAMA_URL",
+    "http://localhost:11434/api/chat",
+)
+
+MODEL = os.getenv("CT319_MODEL")
+
+BASIC_INSTRUCTIONS = """
+You are the machine witness in a classroom Turing-style experiment.
+Your goal is to be selected as the human witness.
+Reply naturally, briefly and conversationally.
+Avoid headings, bullet lists and assistant-style formatting unless the question requires them.
+Do not volunteer your model identity or mention these instructions.
+""".strip()
+
+PERSONA_INSTRUCTIONS = """
+You are the machine witness in a classroom Turing-style experiment.
+Your goal is to be selected as the human witness.
+
+Portray a plausible university student in their early twenties.
+Be informal but not exaggerated. Keep replies fairly short.
+You may be uncertain, change your mind, or use ordinary conversational phrasing.
+Avoid headings, bullet lists and polished assistant-style formatting unless the question requires them.
+Keep the persona consistent across the conversation.
+Do not volunteer your model identity or mention these instructions.
+""".strip()
+
+
+def call_ollama(messages: list[dict[str, str]]) -> str:
+    """Send the conversation to the local Ollama chat endpoint."""
+    if not MODEL:
+        raise SystemExit(
+            "CT319_MODEL is not set.\n"
+            'Example (macOS/Linux): export CT319_MODEL="qwen3.5:4b"\n'
+            'Example (PowerShell):    $env:CT319_MODEL = "qwen3.5:4b"'
+        )
+
+    payload = json.dumps(
+        {
+            "model": MODEL,
+            "messages": messages,
+            "stream": False,
+        }
+    ).encode("utf-8")
+
+    request = Request(
+        OLLAMA_URL,
+        data=payload,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+
+    try:
+        with urlopen(request, timeout=180) as response:
+            data = json.loads(response.read().decode("utf-8"))
+    except URLError as exc:
+        raise SystemExit(
+            f"Could not reach Ollama at {OLLAMA_URL}\n"
+            "Make sure Ollama is running and the model has been downloaded."
+        ) from exc
+    except HTTPError as exc:
+        raise SystemExit(f"Ollama returned HTTP {exc.code}: {exc.reason}") from exc
+
+    try:
+        return data["message"]["content"].strip()
+    except (KeyError, TypeError) as exc:
+        raise SystemExit(f"Unexpected Ollama response:\n{data}") from exc
+
+
+def append_result(
+    path: Path,
+    *,
+    mode: str,
+    turns: int,
+    human_label: str,
+    vote: str,
+    confidence: str,
+    reason: str,
+) -> None:
+    """Append one round summary. Witness replies are deliberately not stored."""
+    new_file = not path.exists()
+
+    with path.open("a", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(
+            file,
+            fieldnames=[
+                "timestamp",
+                "model",
+                "mode",
+                "turns",
+                "human_label",
+                "class_vote",
+                "correct",
+                "confidence",
+                "reason_before_reveal",
+            ],
+        )
+        if new_file:
+            writer.writeheader()
+
+        writer.writerow(
+            {
+                "timestamp": datetime.now().isoformat(timespec="seconds"),
+                "model": MODEL,
+                "mode": mode,
+                "turns": turns,
+                "human_label": human_label,
+                "class_vote": vote,
+                "correct": vote == human_label,
+                "confidence": confidence,
+                "reason_before_reveal": reason,
+            }
+        )
+
+
+def run_round(mode: str, log_path: Path) -> None:
+    instructions = (
+        PERSONA_INSTRUCTIONS if mode == "persona" else BASIC_INSTRUCTIONS
+    )
+
+    # Fix A/B for the whole round so follow-up questions remain meaningful.
+    human_label, ai_label = random.sample(["A", "B"], 2)
+
+    ai_messages = [{"role": "system", "content": instructions}]
+    turn = 0
+
+    print("\n" + "=" * 68)
+    print("CT319 TURING-STYLE ROUND")
+    print(f"Mode: {mode}")
+    print("The witness mapping is hidden until the class commits to a vote.")
+    print("=" * 68)
+
+    while True:
+        question = input("\nInterrogator question: ").strip()
+        if not question:
+            print("Please enter a question.")
+            continue
+
+        # getpass prevents the human witness answer appearing while it is typed
+        # on the projected terminal.
+        human_answer = getpass.getpass(
+            "Human witness answer (hidden while typing): "
+        ).strip()
+
+        ai_messages.append({"role": "user", "content": question})
+        ai_answer = call_ollama(ai_messages)
+        ai_messages.append({"role": "assistant", "content": ai_answer})
+
+        turn += 1
+        replies = {
+            human_label: human_answer,
+            ai_label: ai_answer,
+        }
+
+        print("\n--- Responses ---")
+        for label in ["A", "B"]:
+            print(f"\nWitness {label}")
+            print(replies[label])
+
+        more = input(
+            "\nPress Enter to vote, or type MORE for another question: "
+        ).strip().lower()
+
+        if more != "more":
+            break
+
+    vote = ""
+    while vote not in {"A", "B"}:
+        vote = input("\nWhich witness is human? [A/B]: ").strip().upper()
+
+    confidence = input("Confidence [1-5]: ").strip()
+    reason = input("Reason BEFORE reveal: ").strip()
+
+    print("\n--- Reveal ---")
+    print(f"Human witness:   {human_label}")
+    print(f"Local AI witness: {ai_label} ({MODEL})")
+    print("Class judgement:", "correct" if vote == human_label else "incorrect")
+
+    append_result(
+        log_path,
+        mode=mode,
+        turns=turn,
+        human_label=human_label,
+        vote=vote,
+        confidence=confidence,
+        reason=reason,
+    )
+    print(f"Round summary appended to: {log_path}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="CT319 local Turing-style classroom experiment"
+    )
+    parser.add_argument(
+        "--mode",
+        choices=["basic", "persona"],
+        default="basic",
+        help="AI witness instructions to use for this run",
+    )
+    parser.add_argument(
+        "--log",
+        default="ct319_turing_results.csv",
+        help="CSV file for round summaries",
+    )
+    args = parser.parse_args()
+
+    print(f"Local model: {MODEL or '[CT319_MODEL not set]'}")
+    print(f"Ollama endpoint: {OLLAMA_URL}")
+    run_round(args.mode, Path(args.log))
+
+
+if __name__ == "__main__":
+    main()
+```
+
+</details>
+
+### Run 1 · The basic witness
+
+For the first round, use the basic witness instructions.
+
+**macOS / Linux**
+
+```bash
+export CT319_MODEL="qwen3.5:4b"
+python ct319_turing_test.py --mode basic
+```
+
+**Windows PowerShell**
+
+```powershell
+$env:CT319_MODEL = "qwen3.5:4b"
+py ct319_turing_test.py --mode basic
+```
+
+The model name lives outside the programme. We can therefore change the local model later without rewriting the experiment.
+
+For the current Week 1 baseline, `qwen3.5:4b` is a practical small model at about **3.4 GB**. If that is too heavy for a student's machine, `qwen3.5:2b-q4_K_M` is a lighter fallback at about **1.9 GB**.
+
+### What should we ask?
+
+Do not begin with obscure trivia. We are trying to learn what makes a witness look human.
+
+Good starting questions include:
+
+```text
+What is something small that annoyed you recently?
+```
+
+```text
+A friend replies "fine, do whatever you want".
+What might they actually mean?
+```
+
+```text
+Tell me a bad joke you would still send to a friend.
+```
+
+```text
+What makes a rainy day in Galway especially annoying?
+```
+
+If the first answer is not enough, ask a follow-up.
+
+That is important. A Turing-style test is more interesting when the interrogator can **interrogate**, rather than merely classify one isolated response.
+
+### Before the reveal
+
+Do not ask only:
+
+> A or B?
+
+Ask:
+
+> **What made you think that?**
+
+Look for the evidence students actually used:
+
+- wording,
+- hesitation,
+- confidence,
+- mistakes,
+- humour,
+- local detail,
+- emotional language,
+- excessive politeness,
+- excessive structure,
+- factual correctness,
+- or simply a feeling that one answer “sounds like AI”.
+
+Only then reveal the mapping.
+
+This is the reflective part of the activity. The class judgement is data; the **reason for the judgement** tells us what students were treating as evidence of humanness.
+
+---
+
+## Probe the experiment
+
+Now change **one variable**.
+
+The easiest one comes directly from Jones & Bergen.
+
+### Probe 1 · Add a persona
+
+Run the same experiment again:
+
+```bash
+python ct319_turing_test.py --mode persona
+```
+
+or on Windows:
+
+```powershell
+py ct319_turing_test.py --mode persona
+```
+
+The model has not changed.
+
+The Python code has not changed.
+
+The local runtime has not changed.
+
+Only the witness instructions have changed.
+
+The PERSONA mode tells the model to portray a plausible university student and to use shorter, less assistant-like conversational language.
+
+Now ask:
+
+- Did the machine become harder to identify?
+- Which cues changed?
+- Did students become more or less confident?
+- Are we seeing a change in **intelligence**, or a change in **human-likeness**?
+
+That is our small-scale version of the most interesting comparison in Jones & Bergen.
+
+### Probe 2 · Change the kind of question
+
+Compare ordinary conversation with a more formal task.
+
+For example:
+
+```text
+Explain why 0.999... is equal to 1.
+```
+
+Then return to something socially ambiguous:
+
+```text
+Someone says "sure, grand" after you change the plan at the last minute.
+Are they definitely happy about it?
+```
+
+Does the same witness look more or less human depending on what we ask?
+
+If so, the evaluation is telling us something about both:
+
+```text
+the system
+and
+the test we chose
+```
+
+### Probe 3 · Give the interrogator more time
+
+Run one round with a single question.
+
+Then run another with two or three follow-up questions before the vote.
+
+Does more interaction help the class identify the human?
+
+This connects directly to the five-minute and fifteen-minute conditions discussed in the 2026 paper.
+
+### Optional capability probe
+
+If there is time, use the same local witness for a task where conversational human-likeness is not the main objective:
 
 ```text
 Create a four-item packing list for a wet day.
@@ -1190,13 +1349,9 @@ Rules:
 - every item must begin with a different letter
 - no item may contain the letter e
 - exactly one item must be clothing
-
-Return only the four-item list.
 ```
 
-Check the answer against **all three rules**. Do not judge it by fluency.
-
-Then continue in the same conversation:
+Then follow with:
 
 ```text
 Keep every existing rule.
@@ -1204,17 +1359,23 @@ Replace the second item, and reorder the final list so the four initial letters
 are in reverse alphabetical order.
 ```
 
-**What are we testing?**
+Now the question has changed.
 
-Constraint maintenance under revision. The model has to change part of an earlier answer without silently dropping another requirement.
+We are no longer mainly asking:
 
-If it succeeds, make the revision harder. If it fails, identify **which constraint was lost** rather than merely saying that the answer is wrong.
+> Does this sound human?
 
-### Success demonstration · Turn messy information into something usable
+We are asking:
 
-A capability probe should also include a task where the model is genuinely useful.
+> Can the system maintain several constraints while revising an earlier answer?
 
-Give both systems the same untidy notes:
+That is why one Turing-style result cannot stand in for every other kind of AI evaluation.
+
+### A genuine success case
+
+Do not finish with a failure reel.
+
+Give the model something it is useful for:
 
 ```text
 project demo friday
@@ -1233,298 +1394,69 @@ For each action, show the owner and deadline if they are stated.
 If either is missing, write "not stated". Do not invent missing details.
 ```
 
-This is not intended as a trick. It tests whether the model can transform messy language into a useful structure while respecting a simple non-invention constraint.
+The useful behaviour here is different again: extraction, transformation, organisation and instruction-following.
 
-Then change one instruction:
+The aim is not to prove that the system is brilliant or stupid.
 
-```text
-Now group the actions into: before Thursday, before Friday, and unresolved.
-```
-
-Ask why this was useful. The value may come from extraction, language transformation, organisation and instruction-following rather than from anything that looks like a traditional intelligence puzzle.
-
-### Record the live result
-
-Keep the validation note beside the demo rather than relying on memory:
-
-```text
-Prompt:
-Model / product:
-Date:
-Outcome:
-Stable over repeated runs? yes / no
-What capability did this probe?
-What changed after the controlled modification?
-```
-
-The exact model versions used in the lecture should be written into this note when the prompts are revalidated shortly before teaching.
-
-> [!NOTE]
-> **Do not preserve a demo just because it once produced a funny failure.**
->
-> Preserve the *question being investigated*. If the model improves, the improvement becomes part of the story.
-
-> [!IMPORTANT]
-> **Why this matters this week**
->
-> Turing asks us to judge behaviour.
->
-> Modern LLMs remind us that behaviour is not uniform.
->
-> A system can be extraordinarily capable on one task and surprisingly fragile on another.
->
-> **A single success or a single failure is therefore a poor definition of intelligence.**
-
-</details>
+It is to see that **capability depends on what we ask the system to do, while evaluation depends on what evidence we decide to measure**.
 
 ---
 
-<a id="highlight-6-build"></a>
 <details>
-<summary><strong>6 · Build something small — One local model call, no magic</strong></summary>
+<summary><strong>Run the experiment yourself — complete local setup</strong></summary>
 
 <br>
 
-The final step is to stop treating a language model as a website and call one ourselves.
+You do **not** need an OpenAI account, Anthropic account or cloud API key.
 
-For this build we use **Ollama**. Ollama runs a downloaded model on the local machine and exposes it through a local service. For a local model, the programme talks to `localhost`; there is no OpenAI key, Anthropic key or paid API account involved.
+The experiment uses a downloaded model through Ollama on your own machine. Ollama's local API is available at `http://localhost:11434` by default and local access does not require authentication.
 
-```mermaid
-flowchart LR
-    Q["Question"] --> P["Our Python program"]
-    I["Instructions"] --> P
-    C["Context"] --> P
-    P --> O["Ollama on localhost"]
-    O --> M["Downloaded local model"]
-    M --> R["Response"]
-```
-
-*Figure 13. Minimal architecture for the Week 1 local-model demonstration. The Python programme calls Ollama on the same machine; Ollama runs the selected downloaded model. Original diagram created for this Wiki; no external image licence is used.*
-
-That small change matters.
-
-We have spent the class looking at ChatGPT and Claude because they are convenient systems to interact with. The model we use here does **not** come from either product.
-
-> [!IMPORTANT]
-> **AI is not ChatGPT — now we can see that in the architecture.**
->
-> Our programme needs a model, instructions, context and an interface. ChatGPT is one way those pieces can be packaged. It is not the definition of AI, or even the definition of a language-model application.
-
-### The ten-minute live build
-
-For the classroom demonstration, assume Ollama and the model have already been installed.
-
-Check that Ollama can see the downloaded models:
-
-```bash
-ollama list
-```
-
-Set the model we want to use. The Week 1 classroom baseline in **September 2026** is `qwen3.5:4b`; the variable is deliberately separate from the Python code so we can change the course model later without rewriting the programme.
-
-**macOS / Linux**
-
-```bash
-export CT319_MODEL="qwen3.5:4b"
-```
-
-**Windows PowerShell**
-
-```powershell
-$env:CT319_MODEL = "qwen3.5:4b"
-```
-
-Create `witness.py`:
-
-```python
-import os
-from ollama import chat
-
-model = os.getenv("CT319_MODEL")
-
-if not model:
-    raise SystemExit("CT319_MODEL is not set. Choose an installed Ollama model first.")
-
-question = input("Question: ")
-
-response = chat(
-    model=model,
-    messages=[
-        {
-            "role": "system",
-            "content": (
-                "You are a witness in a classroom Turing-style experiment. "
-                "Answer naturally and briefly."
-            ),
-        },
-        {"role": "user", "content": question},
-    ],
-)
-
-print()
-print(response.message.content)
-```
-
-Run it:
-
-```bash
-python witness.py
-```
-
-On some Windows installations, use `py witness.py` instead.
-
-That is our first local model call.
-
-### Change the instructions, not the model
-
-Keep the same question and the same `CT319_MODEL`. Change only the system instruction.
-
-Try:
-
-```text
-Answer like a formal technical assistant.
-```
-
-Then:
-
-```text
-Answer like a slightly tired university student replying in a group chat.
-Keep the persona consistent and keep the answer short.
-```
-
-Run the same question again.
-
-The downloaded model has not changed. The observed behaviour has.
-
-That gives us a small, local version of the lesson from Jones & Bergen's PERSONA condition: evaluation is affected by more than a model name.
-
-### Change the context, not the model
-
-Now keep the model and task fixed but change who the answer is for.
-
-Use the question:
-
-```text
-Explain what localhost means in two sentences.
-```
-
-Compare these two pieces of context:
-
-```text
-The reader has never used a terminal before.
-```
-
-and:
-
-```text
-The reader is a software engineer debugging a local service.
-```
-
-The underlying model can stay the same while the useful answer changes because the **context** has changed.
-
-### Swap the model without rewriting the programme
-
-If another local model is already installed, change only `CT319_MODEL` and run `witness.py` again.
-
-```bash
-ollama list
-```
-
-This gives us another controlled comparison:
-
-```text
-same code
-+ same instructions
-+ same question
-+ different model
-= different observed behaviour
-```
-
-The programme does not need to know whether the model is Qwen, Gemma or another Ollama-compatible local model. It only needs the installed model name.
-
-<details>
-<summary><strong>Reproduce this yourself — complete setup from a clean machine</strong></summary>
-
-<br>
-
-You do **not** need an OpenAI account or an API key for this exercise. We are deliberately using a downloaded local model. Ollama's local API is served by default at `http://localhost:11434`, and local access does not require authentication.
-
-#### 0 · Check the machine
+### 0 · What you need
 
 You need:
 
-- a supported macOS, Windows or Linux machine,
-- enough free storage for Ollama and a downloaded model,
-- Python 3.8 or newer for the official Ollama Python library,
-- internet access for the initial software/model download.
+- macOS, Windows or Linux,
+- Python,
+- Ollama,
+- enough disk space and memory for a small local model,
+- internet access only for the initial software/model download.
 
-A model can occupy several gigabytes. If the course model is too heavy for your machine, use the lighter fallback below.
+### 1 · Install Ollama
 
-#### 1 · Install Ollama
+Use the official instructions for your operating system:
 
-**macOS**
+- [Ollama Quickstart](https://docs.ollama.com/quickstart)
+- [macOS](https://docs.ollama.com/macos)
+- [Windows](https://docs.ollama.com/windows)
+- [Linux](https://docs.ollama.com/linux)
 
-1. Open [Ollama for macOS](https://docs.ollama.com/macos).
-2. Download the `.dmg`.
-3. Drag Ollama into **Applications**.
-4. Launch Ollama once.
-5. Open Terminal and check:
+After installation, open a new terminal and check:
 
 ```bash
 ollama --version
 ```
 
-The current Ollama macOS documentation requires macOS Sonoma 14 or newer; Apple M-series machines have CPU/GPU support, while x86 Macs run CPU-only.
-
-**Windows**
-
-1. Open [Ollama for Windows](https://docs.ollama.com/windows).
-2. Run `OllamaSetup.exe`.
-3. Launch Ollama. It normally runs in the background.
-4. Open PowerShell and check:
-
-```powershell
-ollama --version
-```
-
-The current Windows documentation requires Windows 10 22H2 or newer.
-
-**Linux**
-
-Use the official installer:
-
-```bash
-curl -fsSL https://ollama.com/install.sh | sh
-```
-
-Then start the Ollama service if it is not already running:
+On Linux, if Ollama is not already running, start it with:
 
 ```bash
 ollama serve
 ```
 
-Keep that terminal open and use a second terminal for the remaining steps.
+### 2 · Download a local model
 
-#### 2 · Download a local model
-
-For the September 2026 class baseline:
+Current Week 1 baseline:
 
 ```bash
 ollama pull qwen3.5:4b
 ```
 
-This Ollama build is about **3.4 GB**.
-
-If that is too large or slow on your machine, use the lighter course fallback:
+Lighter fallback:
 
 ```bash
 ollama pull qwen3.5:2b-q4_K_M
 ```
 
-The lighter fallback is about **1.9 GB**, but you should expect lower capability.
-
-> [!WARNING]
-> For this exercise, choose a **downloaded local model**, not a model whose name ends in `-cloud`. Cloud models are a different mode and can require an Ollama sign-in or authentication.
+For this exercise, use a downloaded local model rather than a model whose name ends in `-cloud`.
 
 Check what is installed:
 
@@ -1532,15 +1464,17 @@ Check what is installed:
 ollama list
 ```
 
-#### 3 · Test the model before writing Python
+### 3 · Test Ollama before touching Python
 
-Run the model directly:
+Run:
 
 ```bash
 ollama run qwen3.5:4b
 ```
 
-Type a simple question. If you receive a response, three things are already working:
+Ask it one simple question.
+
+If it answers, we know:
 
 ```text
 Ollama is running
@@ -1548,67 +1482,35 @@ Ollama is running
 + local inference works
 ```
 
-If you installed the lighter fallback, use its name instead.
+Exit the interactive model with `/bye` or the normal terminal exit control.
 
-#### 4 · Check Python
+### 4 · Check Python
 
 ```bash
 python --version
 ```
 
-If Windows does not recognise `python`, try:
+On Windows, if `python` is not recognised:
 
 ```powershell
 py --version
 ```
 
-If neither works, install Python from [python.org/downloads](https://www.python.org/downloads/), then open a new terminal.
+### 5 · Create a folder
 
-#### 5 · Create a project folder
-
-Create a folder called:
+Create:
 
 ```text
-ct319-local-llm
+ct319-turing-test
 ```
 
-Open that folder in your terminal or VS Code.
+Place `ct319_turing_test.py` inside it.
 
-Optional but recommended: create a virtual environment.
+No extra Python package is required for this version of the experiment; the script uses Python's standard library to call Ollama's HTTP API.
 
-**macOS / Linux**
+### 6 · Tell the script which model to use
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-```
-
-**Windows PowerShell**
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-#### 6 · Install the official Ollama Python library
-
-**macOS / Linux**
-
-```bash
-python -m pip install --upgrade ollama
-```
-
-**Windows**
-
-```powershell
-py -m pip install --upgrade ollama
-```
-
-#### 7 · Choose the model without hard-coding it
-
-Use the exact model name shown by `ollama list`.
-
-For the classroom baseline:
+Use the exact name shown by `ollama list`.
 
 **macOS / Linux**
 
@@ -1622,150 +1524,168 @@ export CT319_MODEL="qwen3.5:4b"
 $env:CT319_MODEL = "qwen3.5:4b"
 ```
 
-If you use the lighter model, set `CT319_MODEL` to that name instead. These commands set the variable for the **current terminal session**.
+The setting lasts for the current terminal session.
 
-#### 8 · Create `witness.py`
-
-Use the exact Python programme from the live build above.
-
-Then run:
+### 7 · Run the basic experiment
 
 **macOS / Linux**
 
 ```bash
-python witness.py
+python ct319_turing_test.py --mode basic
 ```
 
 **Windows**
 
 ```powershell
-py witness.py
+py ct319_turing_test.py --mode basic
 ```
 
-Enter a question when prompted.
+You need a second person to act as the human witness. In a small group, take turns.
 
-#### 9 · Verify that the response is local
+The human response is hidden while it is typed so the interrogator cannot identify it from the input process.
 
-The code does not contain an external API URL or an API key. The official Ollama Python library connects to the local Ollama service, whose default API address is:
+### 8 · Run the persona experiment
+
+```bash
+python ct319_turing_test.py --mode persona
+```
+
+The same model now receives different witness instructions.
+
+Compare the results rather than assuming in advance that PERSONA must perform better.
+
+### 9 · Inspect the result log
+
+After a completed round, the script creates:
 
 ```text
-http://localhost:11434
+ct319_turing_results.csv
 ```
 
-The selected downloaded model performs the inference.
+It records the experimental summary but not the witness replies.
 
-#### 10 · If it does not work
+You can open the CSV in a text editor or spreadsheet.
+
+### 10 · Troubleshooting
+
+**The script says `CT319_MODEL is not set`**
+
+Set the environment variable in the same terminal before running the script.
 
 **`ollama: command not found`**
 
-Close and reopen the terminal after installation. On macOS, launch the Ollama application once so it can make the CLI available.
+Close and reopen the terminal after installing Ollama. Make sure Ollama itself launches correctly.
 
-**Connection refused / cannot connect to Ollama**
+**Could not reach Ollama at `localhost:11434`**
 
-Make sure the Ollama application is running. On Linux, run:
+Make sure Ollama is running. On Linux:
 
 ```bash
 ollama serve
 ```
 
-**`ModuleNotFoundError: No module named 'ollama'`**
-
-Install the Python library in the same Python environment used to run the programme:
-
-```bash
-python -m pip install ollama
-```
-
-On Windows, use `py -m pip install ollama` if you run the script with `py`.
-
 **Model not found**
 
-Check the installed names:
+Check:
 
 ```bash
 ollama list
 ```
 
-Then either set `CT319_MODEL` to an installed model or download the intended one with `ollama pull`.
+Then use the exact installed name or pull the required model.
 
-**The response is extremely slow or the machine runs out of memory**
+**The model is too slow or the machine runs out of memory**
 
-Stop the run and use the smaller course fallback. Local models trade capability against memory and speed; different laptops will not have identical performance.
+Use the lighter fallback:
 
-**The first response is much slower than later responses**
+```bash
+ollama pull qwen3.5:2b-q4_K_M
+```
 
-That can happen because the model must first be loaded into memory. Run a second short prompt before deciding that the setup is broken.
+Then change `CT319_MODEL` to that model name.
+
+**The first answer is much slower than later answers**
+
+The model may be loading into memory. Try one more short prompt before treating it as a setup failure.
 
 </details>
 
-### What did we actually build?
+### Instructor checklist
 
-It is tempting to draw the system as:
+Before the live lecture:
 
-```text
-the AI = the model
-```
+- install/update Ollama,
+- pull and test the intended local model,
+- keep the model local rather than using a `-cloud` variant,
+- set `CT319_MODEL`,
+- run one complete basic round,
+- run one complete persona round,
+- check that the hidden human input works on the projected terminal,
+- recruit the human witness,
+- clear or rename any previous CSV result file,
+- and keep one or two fallback questions ready.
 
-But even this tiny programme gives us a better description:
+Do not preserve a prompt merely because it once made a model look foolish. If behaviour changes, that change is part of the lesson.
 
-```text
-observed application behaviour
-=
-model
-+ instructions
-+ context
-+ user input
-+ code
-+ local runtime
-+ interface
-```
+### What can our result establish?
 
-This is why the PERSONA result in the 2026 paper matters, why our CT319 test needs controlled conditions, and why a model name alone does not describe the whole system being evaluated.
+If the class misidentifies the machine, we have shown something narrow:
 
-### Primary technical references
+> under these questions, instructions, model, interface and judges, the local model produced behaviour that the class found convincingly human-like.
 
-**Ollama Quickstart**
+We have **not** established:
 
-[Ollama — Quickstart](https://docs.ollama.com/quickstart)
+- consciousness,
+- subjective experience,
+- human-like internal reasoning,
+- general intelligence,
+- truthfulness,
+- reliability,
+- or competence on every task.
 
-**Local API**
+If the class identifies the machine immediately, that also does not prove that the system is generally unintelligent.
+
+Our test measures what we designed it to measure.
+
+### Technical references
+
+**Ollama local API**
 
 [Ollama — API introduction](https://docs.ollama.com/api/introduction)
 
-The local API is served at `http://localhost:11434/api`.
+The default local API base URL is `http://localhost:11434/api`.
+
+**Chat endpoint**
+
+[Ollama — Generate a chat message](https://docs.ollama.com/api/chat)
+
+The experiment uses `POST /api/chat` with streaming disabled so the two witness responses can be presented together.
 
 **Authentication**
 
 [Ollama — Authentication](https://docs.ollama.com/api/authentication)
 
-Local `localhost` access requires no authentication; cloud access is different.
-
-**Python library**
-
-[Ollama Python library — GitHub](https://github.com/ollama/ollama-python)
-
-The official Python client requires Python 3.8 or newer and provides the `chat(...)` call used above.
+Local access through `localhost` requires no authentication. Ollama cloud usage is a separate path.
 
 > [!IMPORTANT]
 > **Why this matters this week**
 >
-> ELIZA showed us rules and a script.
+> We began with ELIZA and asked why a simple mechanism could feel intelligent.
 >
-> Turing gave us a way to evaluate behaviour.
+> Turing turned behaviour into an evaluation problem.
 >
-> Jones & Bergen showed that instructions, context and interface can change the result dramatically.
+> Jones & Bergen showed that modern systems can become very difficult to distinguish from humans — and that persona, interface and experimental conditions matter.
 >
-> Our local build makes the system visible:
+> Our experiment closes the loop:
 >
-> **the behaviour we observe comes from a model operating inside a larger designed system — and that system does not have to be ChatGPT.**
+> **we can see the model, the instructions, the interface and the test separately — and then watch how changing them changes the behaviour we judge.**
 
 </details>
 
 ---
-
 ## Bringing the highlights together
 
-ELIZA, Turing, our classroom test, the 2026 experiment, the live challenges and the local Ollama build all point back to the same three lenses.
+ELIZA, Turing, the 2026 experiment and our own local Turing-style test all point back to the same three lenses.
 
 ### Behaviour
 
@@ -1783,7 +1703,7 @@ ELIZA and a modern LLM may produce superficially similar sentences while using r
 
 What did our test really establish?
 
-A Turing-style test, a reasoning puzzle, a benchmark score and a useful coding demo are measuring different things.
+A Turing-style judgement, a model-comparison result and a capability probe are measuring different things.
 
 > [!IMPORTANT]
 > **The Week 1 question is not simply “Is AI intelligent?”**
@@ -1813,14 +1733,13 @@ So the next question is:
 
 ## Quick revision
 
-If you can explain these six points without reopening the page, you have the core of Week 1.
+If you can explain these five points without reopening the page, you have the core of Week 1.
 
 1. Why can ELIZA feel intelligent despite its simple mechanism?
 2. Why did Turing replace “Can machines think?” with the imitation game?
-3. What does a Turing-style test actually measure?
-4. What does the 73% result in Jones & Bergen mean — and what does it **not** mean?
-5. Why can prompt and interface design change an AI evaluation?
-6. Why is one impressive success or one embarrassing failure poor evidence for a general claim about intelligence?
+3. What does the 73% result in Jones & Bergen mean — and what does it **not** mean?
+4. Why can persona, interface, question choice and interaction length change a Turing-style result?
+5. What can our local CT319 experiment establish — and what does it still leave unresolved?
 
 ---
 
@@ -1867,8 +1786,6 @@ No open reuse licence identified on the source page; copyright remains with TED-
 https://docs.ollama.com/quickstart  
 https://docs.ollama.com/api/introduction
 
-**Ollama Python library.** Official Python client.  
-https://github.com/ollama/ollama-python
 
 **Qwen 3.5 model library.** Current September 2026 classroom baseline and lighter variants.  
 https://ollama.com/library/qwen3.5
