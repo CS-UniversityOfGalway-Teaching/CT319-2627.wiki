@@ -322,46 +322,203 @@ Look for the cues you instinctively trust:
 ---
 
 ## 6 · A modern reality check
-<sub>📊 What a 2026 study actually found</sub>
+<sub>📊 Jones & Bergen, PNAS 2026 · What happens when modern LLMs take the test?</sub>
 
-In 2026, a preregistered study published in *Proceedings of the National Academy of Sciences* reported results from three-party Turing tests involving modern language models.
+Seventy-five years after Turing's paper, **Cameron R. Jones and Benjamin K. Bergen** ran a modern version of the three-party Turing Test with real human judges and contemporary language models.
 
-Participants had short text conversations with a human and an AI witness and then chose which participant they believed was human.
+Their paper, *Large language models pass a standard three-party Turing test*, was published in **PNAS in May 2026**. The studies were **randomised, controlled and preregistered**.
+
+> [!IMPORTANT]
+> ## This was not “ask ChatGPT a few questions and see what happens”
+> The researchers built a controlled experiment in which an interrogator chatted **simultaneously with one human and one AI witness**, without knowing which was which, and then had to choose the human.
+
+### How the experiment worked
+
+| Design choice | What the researchers did |
+| --- | --- |
+| **Participants** | 126 UC San Diego psychology participants + 158 Prolific participants in the main studies |
+| **Interaction** | text-only, one human witness versus one AI witness |
+| **Time** | up to **5 minutes** per game |
+| **Models** | GPT-4.5, LLaMa-3.1-405B, GPT-4o and ELIZA |
+| **Judgement** | choose which witness was human, report confidence, explain the decision |
+| **Scale** | **1,023 analysed games** across the two main studies |
+| **Replication** | a later **15-minute** study tested whether longer conversations made the machines easier to spot |
+
+```mermaid
+flowchart LR
+    I[Human interrogator] -->|5 min text chat| H[Human witness]
+    I -->|same interface| A[AI witness]
+    H --> J[Which one is human?]
+    A --> J
+    J --> C[Confidence + reason]
+```
+
+> [!NOTE]
+> This is close to the logic of the experiment we are running in CT319, but their study used a **head-to-head human-versus-AI comparison**. Our three-witness classroom version adds ChatGPT and Claude together because our goal is discussion and comparison, not formal replication.
 
 ### The headline result
 
-| System | Selected as human |
+| AI witness | Selected as human |
 | --- | ---: |
-| **GPT-4.5 + human-like persona prompt** | **73%** |
-| **GPT-4.5 without the persona prompt** | **36%** |
-| **ELIZA** | **23%** |
+| **GPT-4.5 + PERSONA** | **73%** |
+| **LLaMa-3.1 + PERSONA** | **56%** |
+| GPT-4.5 without PERSONA | 36% |
+| LLaMa-3.1 without PERSONA | 38% |
+| ELIZA | 23% |
+| GPT-4o without PERSONA | 21% |
 
 > [!IMPORTANT]
 > ## 73% → 36%
-> The most interesting comparison may not be GPT-4.5 versus ELIZA. It may be **the same model under different prompting conditions**.
+> The same GPT-4.5 model moved from **36% to 73%** when given a carefully designed human-like persona.
 >
-> Evaluation is never just *“How good is the model?”* We are evaluating a model under a particular **prompt, task, interface, time limit and human judge**.
+> That is one of the most useful results in the paper: **evaluation is not only about the model**. Prompt, interface, context, timing and the expectations of the human judge all become part of the system being evaluated.
+
+### What was in the PERSONA prompt?
+
+This was more than simply telling the model to “sound human”. The researchers instructed it to behave like a **young, relatively introverted person who knew internet culture and used informal language/slang**.
+
+The setup also supplied contextual details such as a name, location, languages, current timestamps and information that human participants might reasonably know. Artificial responses were delayed to imitate **reading, thinking and typing time**.
 
 <details>
-<summary><strong>Discuss · So did GPT-4.5 prove that it is intelligent?</strong></summary>
+<summary><strong>Gem · Why the prompt matters</strong></summary>
 
-Not automatically.
+Without a prompt, an LLM could fail for a trivial reason — for example by immediately declaring that it is an AI assistant.
 
-The result shows that, under the experimental conditions used in the study, suitably prompted language models can be highly convincing **human imitators**.
+So the interesting question is not simply whether prompting “cheats”. Every artificial participant is shaped by human design: ELIZA by its script, an LLM by its system prompt, and potentially a future model by fine-tuning.
 
-It does not by itself establish:
+The paper therefore treats the ability to **adapt behaviour when instructed** as part of the capability being tested.
 
-- consciousness
-- human-like understanding
-- reliable reasoning
-- a particular internal mechanism
-- competence on unrelated tasks
-
-**The behavioural result is important. The interpretation is the argument.**
+For CT319, keep this in mind when we run ChatGPT and Claude: **the prompt is part of the experimental design**.
 
 </details>
 
-[Read the study](https://doi.org/10.1073/pnas.2524472123)
+### Fifteen minutes did not make the problem disappear
+
+A later replication made the conversations **three times longer** and replaced the deprecated GPT-4.5 with GPT-5.
+
+| 15-minute replication | Selected as human |
+| --- | ---: |
+| **GPT-5 + PERSONA** | **59%** |
+| **LLaMa-3.1 + PERSONA** | **56%** |
+| ELIZA | 17% |
+
+Both persona-prompted LLMs remained difficult for interrogators to distinguish from humans, while ELIZA became much easier to identify.
+
+> [!TIP]
+> This matters because an obvious criticism of a five-minute test is simply: *“Give me longer and I will catch it.”* The replication suggests that **more time alone is not enough**, at least at fifteen minutes under these conditions.
+
+### The most interesting result may be how humans judged
+
+The researchers did not only record who won. They also analysed **what interrogators tried** and **why they believed someone was human**.
+
+| What interrogators did | Approx. share of games |
+| --- | ---: |
+| **Small talk / personal details** | **61%** |
+| **Social and emotional probing** | **50%** |
+| Ask directly whether the witness was human | 19% |
+| Situational-awareness questions | 13% |
+| **Knowledge and reasoning questions** | **12%** |
+
+Only a small minority concentrated on the kind of formal knowledge or reasoning abilities we often associate with an “intelligence test”. Instead, judgements leaned heavily on **language style, conversational flow, personality, emotion and social behaviour**.
+
+> [!NOTE]
+> One of the more revealing cues was **lack of knowledge**. A mistake, typo or admission of ignorance could make a witness look *more* human, because modern AI systems are expected to know too much.
+
+<details>
+<summary><strong>Gem · The best questions were not necessarily the obvious ones</strong></summary>
+
+The paper reports that interrogators were often most accurate when they did something **unusual**, challenged how the witness handled a question, or used familiar LLM-style jailbreak instructions.
+
+Questions about ordinary human experience or the weather were comparatively weak discriminators.
+
+This gives us something useful to test in our own classroom experiment: **are the questions we think are “very human” actually good at distinguishing humans from machines?**
+
+</details>
+
+### Read this paper selectively
+
+You do **not** need to read every statistical test. If you want the important parts, use this route:
+
+| Read | Why it matters |
+| --- | --- |
+| **Significance + Abstract** | the claim, models, experimental design and headline results |
+| **Introduction — The Turing test** | why a modern interactive test may tell us something different from static AI benchmarks |
+| **Game setup / Methods** | how a seemingly philosophical question becomes an actual controlled experiment |
+| **Results — Win rates** | the 73%, 56%, 36%, 23% results and what “passing” means statistically |
+| **Results — Strategies & reasons** | arguably the best section for this week: how humans actually tried to detect AI |
+| **Discussion — What does the Turing test measure?** | the authors' distinction between **intelligence** and **human-likeness** |
+| **Discussion — Counterfeit people** | why convincing human imitation matters even if you reject the test as a measure of intelligence |
+
+### Four ideas worth taking from the paper
+
+<details>
+<summary><strong>1 · Passing the test is an indistinguishability claim</strong></summary>
+
+A model does not need to demonstrate consciousness or solve every intellectual task. In this experiment, “passing” means that human interrogators **cannot reliably distinguish it from the real human witness**.
+
+That is a narrower claim than “the model is intelligent”.
+
+</details>
+
+<details>
+<summary><strong>2 · The Turing Test may now measure human-likeness more directly than intelligence</strong></summary>
+
+The authors argue that contemporary machines are already exceptionally strong at many traditional knowledge, logic and numerical tasks. Those abilities may therefore no longer be what people use to identify a human.
+
+Instead, social behaviour, imperfection, conversational rhythm and cultural cues become more diagnostic.
+
+**The target has moved because our idea of what machines are good at has moved.**
+
+</details>
+
+<details>
+<summary><strong>3 · Human judges are part of the benchmark</strong></summary>
+
+The test does not produce a model score in isolation. Performance depends on:
+
+`model` · `prompt` · `human opponent` · `interrogator` · `shared culture` · `interface` · `time limit`
+
+That makes the Turing Test messy — but also unusually interesting compared with a fixed benchmark containing a list of questions and predetermined answers.
+
+</details>
+
+<details>
+<summary><strong>4 · Passing has consequences even if you reject the intelligence claim</strong></summary>
+
+The authors use the idea of **“counterfeit people”** to discuss systems that can convincingly stand in for humans during short interactions.
+
+Even if passing a Turing Test tells us nothing decisive about consciousness, the capacity to be mistaken for a person matters for **social engineering, misinformation, automated work and online interaction**.
+
+That gives the experiment practical significance beyond the philosophy of mind.
+
+</details>
+
+### Questions to challenge the paper
+
+A good paper should give us things to argue with.
+
+- Is **five minutes** enough to tell us anything meaningful? What about fifteen?
+- Does a carefully engineered PERSONA prompt test the model, the prompt writer, or both?
+- Would **AI experts** perform differently from ordinary participants?
+- Does asking a machine to imitate a human test **intelligence**, or merely social mimicry?
+- Could a system become *too knowledgeable, too polite or too grammatically clean* to look human?
+- If the benchmark changes as humans learn what AI sounds like, can the Turing Test ever be a stable benchmark?
+
+> [!WARNING]
+> **Do not turn 73% into “GPT-4.5 is 73% intelligent”.**
+>
+> The number means that GPT-4.5-PERSONA was **chosen as the human witness in 73% of the relevant games**. That is a result about human identification under a specific experimental setup — not a percentage measure of intelligence.
+
+### Read · inspect · explore
+
+- <kbd>READ</kbd> [PNAS — final 2026 paper](https://doi.org/10.1073/pnas.2524472123)
+- <kbd>OPEN ACCESS</kbd> [PubMed Central — full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC13214042/)
+- <kbd>PREPRINT</kbd> [arXiv — HTML / PDF version](https://arxiv.org/abs/2503.23674)
+- <kbd>DATA</kbd> [OSF — anonymised conversation data](https://osf.io/jk7bw)
+- <kbd>TRY</kbd> [turingtest.live — experiment site referenced by the authors](https://turingtest.live/)
+
+> [!TIP]
+> **Best five-minute revision route:** read the abstract, inspect the result table above, then read **Strategies & reasons** and **What does the Turing test measure?** Those two sections connect directly back to our CT319 experiment.
 
 [↑ Back to top](#week-1--can-machines-think)
 
@@ -455,7 +612,7 @@ We will keep returning to the tension between **behaviour, mechanism and evaluat
 | <kbd>TRY</kbd> | 2–3 min | [Talk to ELIZA](https://www.masswerk.at/eliza/) |
 | <kbd>WATCH</kbd> | ~5 min | [The Turing test — TED-Ed](https://www.youtube.com/watch?v=3wLqsRLvV-c) |
 | <kbd>READ</kbd> | 10–15 min guided | [Turing, *Computing Machinery and Intelligence* (1950)](https://doi.org/10.1093/mind/LIX.236.433) — use the reading guide above |
-| <kbd>GEM</kbd> | ~3 min | [Jones and Bergen, three-party Turing test (PNAS, 2026)](https://doi.org/10.1073/pnas.2524472123) |
+| <kbd>READ</kbd> | 5–8 min | [Jones & Bergen, selected parts of the 2026 PNAS Turing Test paper](https://doi.org/10.1073/pnas.2524472123) |
 
 ### Explore further
 
