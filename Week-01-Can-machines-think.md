@@ -358,7 +358,11 @@ ELIZA leaves us with an awkward situation. We have behaviour that looks like und
 
 <sub><em>Figure 6. Alan Turing, photographed on 29 March 1951. Source: <a href="https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951).jpg">Wikimedia Commons — Alan Turing (1951).jpg</a>. Commons metadata associates the portrait with Elliott &amp; Fry and marks the photograph <strong>public domain</strong> in its source country.</em></sub>
 
-Turing was a mathematician and one of the founding figures of computer science. Three dates matter for this week. In **1936** his work on computability established the theoretical idea of a general-purpose computing machine. Between **1939 and 1945** he worked on wartime cryptanalysis at Bletchley Park. In **1950** he published *Computing Machinery and Intelligence* in the journal *Mind*, and it is that paper we are reading.
+Turing was a mathematician and one of the founding figures of computer science. Three dates matter for this week:
+
+- **1936** — his work on computability established the theoretical idea of a general-purpose computing machine.
+- **1939–45** — he worked on wartime cryptanalysis at Bletchley Park.
+- **1950** — he published *Computing Machinery and Intelligence* in the journal *Mind*. That is the paper we are reading.
 
 ### Why Turing replaces the question
 
@@ -376,7 +380,11 @@ That substitution is the whole contribution. It is also the thing to keep hold o
 
 Most summaries jump straight to a human and a machine, which loses the point. Turing begins with no machine at all.
 
-The original game has three people. A **man (A)** and a **woman (B)** are hidden from an **interrogator (C)**, who communicates with both by written messages and must work out which is which. The man's job is to mislead the interrogator into the wrong identification. The woman's job is to help the interrogator reach the right one.
+The original game has three people, communicating only in writing:
+
+- **A, a man** — hidden from the interrogator. His job is to mislead them into the wrong identification.
+- **B, a woman** — also hidden. Her job is to help the interrogator reach the right one.
+- **C, the interrogator** — questions both, cannot see or hear either, and must work out which is which.
 
 So the starting scenario is already a game about *imitation under a text-only interface* — one person attempting to sustain a convincing performance of being someone they are not, while a judge tries to see through it. Only then does Turing ask his real question: what happens if a machine takes the part of A?
 
@@ -405,7 +413,13 @@ Turing offered a forecast. In about fifty years, he suggested, machines would pl
 
 This sentence is misread more often than any other in the paper, so it is worth being careful.
 
-It is a **prediction about future capability**, not a definition of success. Turing does not propose 70% as a threshold, does not say that a machine fooling 30% of judges has passed, and does not describe the number as a criterion at all. The widely repeated “30% rule” is a later invention read back into the text. Notice too that the figure is tied to a specific duration — five minutes — which tells us that Turing expected the result to depend on how long the interrogation runs. That expectation turns out to be testable, and in the next section we will see it tested directly.
+It is a **prediction about future capability**, not a definition of success. Turing:
+
+- does **not** propose 70% as a threshold
+- does **not** say that a machine fooling 30% of judges has passed
+- does **not** describe the number as a criterion at all
+
+The widely repeated “30% rule” is a later invention read back into the text. Notice too that the figure is tied to a specific duration — five minutes — which tells us Turing expected the result to depend on how long the interrogation runs. That expectation turns out to be testable, and in the next section we see it tested directly.
 
 > [!WARNING]
 > **A percentage is not a pass mark unless someone defines it as one**
@@ -501,15 +515,30 @@ After exclusions, the two main studies contributed **1,023 analysed games**.
 
 ### Which systems were tested
 
-Four witnesses appeared in the main studies: **GPT-4.5**, **LLaMa-3.1-405B**, **GPT-4o**, and **ELIZA** — the same 1960s program from the start of this page, included deliberately as a baseline. If a modern model cannot clearly outperform a few hundred lines of pattern-matching, the experiment is not measuring what it claims to.
+Four witnesses appeared in the main studies:
+
+- **GPT-4.5** — the frontier model at the time of the study
+- **LLaMa-3.1-405B** — a large open-weight model
+- **GPT-4o** — a widely deployed assistant model
+- **ELIZA** — the same 1960s program from the start of this page, included deliberately as a baseline
+
+That last inclusion is a deliberate control. If a modern model cannot clearly outperform a few hundred lines of pattern-matching, the experiment is not measuring what it claims to.
 
 ### PERSONA and NO-PERSONA
 
 The most important design choice is also the easiest to describe carelessly, so it is worth stating precisely.
 
-Every AI witness received instructions. In **both** conditions the model was told about the situation it was in: that it was a witness in a Turing test, that an interrogator would question it, and that its aim was to be selected as the human. Both conditions also supplied common-ground information — the interface, the timing, the general setting.
+Every AI witness received instructions. **Both** conditions told the model:
 
-The **PERSONA** condition added something further: a detailed instruction to adopt a specific plausible human character. The model was directed to portray a young, somewhat introverted person familiar with internet culture who used informal language and slang, and was supplied with supporting detail of the kind such a person would have — a name, a location, languages, current timestamps.
+- that it was a witness in a Turing test
+- that an interrogator would question it
+- that its aim was to be selected as the human
+- common-ground information — the interface, the timing, the general setting
+
+The **PERSONA** condition then added a detailed instruction to adopt a specific plausible human character:
+
+- portray a young, somewhat introverted person familiar with internet culture, using informal language and slang
+- supporting detail of the kind such a person would have — a name, a location, languages, current timestamps
 
 So the comparison is not *instructions* against *no instructions*. It is a plausible human character against a bare description of the task. Getting this right changes what the results mean: NO-PERSONA is not a picture of a model left to flounder without context, but of a model that knows exactly what it is being asked to do and has not been told who to be.
 
@@ -528,7 +557,11 @@ So the comparison is not *instructions* against *no instructions*. It is a plaus
 | ELIZA | 23% |
 | GPT-4o, no persona | 21% |
 
-Three things are visible at once. The two persona-prompted models sit at or above chance. The same models without the persona instruction fall to the mid-thirties. And ELIZA, at 23%, is not last — GPT-4o without a persona performs slightly worse than a program from 1966.
+Three things are visible at once:
+
+- The two **persona-prompted models** sit at or above chance.
+- The **same models without the persona instruction** fall to the mid-thirties.
+- **ELIZA, at 23%, is not last.** GPT-4o without a persona performs slightly worse than a program from 1966.
 
 That last detail is the most instructive on the chart. GPT-4o is vastly more capable than ELIZA by any measure of what it can actually do. In this test it does slightly worse, because the test does not reward capability. It rewards not being spotted, and an unprompted assistant gives itself away immediately through fluency, helpfulness and formatting — the very features that make it useful.
 
@@ -631,13 +664,10 @@ There is no requirement to settle these. Being able to state them precisely is t
 
 The paper is long, but a targeted route through it takes well under an hour.
 
-**Start with** the *Significance* statement and the *Abstract*. Between them you get the claim, the models, the design and the headline numbers.
-
-**Then read** the game setup and methods, with **Figure 1**, which shows the three-party design. This is the section that turns a philosophical question into a controlled experiment, and it is the part most worth imitating.
-
-**Inspect** the win rates, then the PERSONA versus NO-PERSONA comparison, then the analysis of interrogator strategies and stated reasons. The strategies and reasons material is the richest part of the paper for our purposes.
-
-**Finish with** the discussion sections: *What does the Turing test measure?*, *More Human than Humans?*, and the limitations and implications. These connect the measurement back to the question of what it establishes.
+1. **Start with** the *Significance* statement and the *Abstract*. Between them you get the claim, the models, the design and the headline numbers.
+2. **Then read** the game setup and methods, with the paper's Figure 1, which shows the three-party design. This is where a philosophical question becomes a controlled experiment, and it is the part most worth imitating.
+3. **Inspect** the win rates, then the PERSONA versus NO-PERSONA comparison, then the analysis of interrogator strategies and stated reasons. The strategies and reasons material is the richest part of the paper for our purposes.
+4. **Finish with** the discussion sections — *What does the Turing test measure?*, *More Human than Humans?*, and the limitations and implications. These connect the measurement back to the question of what it establishes.
 
 If you read only two sections, read the strategies analysis and *What does the Turing test measure?*
 
@@ -647,7 +677,10 @@ The paper's real finding is not a number. It is that the outcome of a Turing-sty
 
 **`MODEL`** · **`INSTRUCTIONS`** · **`INTERFACE`** · **`JUDGE`** · **`QUESTIONS`**
 
-Change the instructions and the same model moves from 36% to 73%. Change the duration and ELIZA collapses while the LLMs hold. Change the judge and you change the standard being applied. Change the questions and you change what is being tested.
+- Change the **instructions** and the same model moves from 36% to 73%.
+- Change the **duration** and ELIZA collapses while the LLMs hold.
+- Change the **judge** and you change the standard being applied.
+- Change the **questions** and you change what is being tested.
 
 Every one of those is a variable, and none of them is the model's understanding.
 
@@ -657,7 +690,11 @@ Which suggests an obvious next step. Rather than take the finding on trust, we b
 
 ## [WK-01-04] Build our own Turing Test — Can we fool ourselves?
 
-Reading about an experiment and running one are different activities, and the second is more informative. In class we build a small three-party test: the class acts as interrogator, one student is the human witness, and a language model running on the lecture machine is the AI witness.
+Reading about an experiment and running one are different activities, and the second is more informative. In class we build a small three-party test with the same three roles Turing described:
+
+- **The class** acts as interrogator.
+- **One student** is the human witness.
+- **A language model running on the lecture machine** is the AI witness.
 
 The point is not to discover whether a model can fool us. The point is to be able to change one variable at a time and watch the answer move.
 
@@ -711,7 +748,8 @@ The class asks a question. Both answers appear as Witness A and Witness B. Type 
 
 Spend a moment choosing before running, because the choice of question is one of the variables.
 
-Questions about ordinary life and social judgement — what someone did at the weekend, whether a situation was awkward, what they think of a shared local irritation — tend to be the most revealing, which is what Jones and Bergen found. Questions with a single correct answer are usually the least revealing, because both witnesses can answer them and the machine often answers better.
+- **Ordinary life and social judgement** tend to be the *most* revealing — what someone did at the weekend, whether a situation was awkward, what they make of a shared local irritation. This is what Jones and Bergen found.
+- **Questions with a single correct answer** are usually the *least* revealing, because both witnesses can answer them and the machine often answers better.
 
 Keep the questions short. The aim is not to defeat the model with obscure trivia; it is to find the questions where our judgement about human behaviour becomes interesting.
 
@@ -874,7 +912,15 @@ Suppose the class picks the machine. We should be precise about what we have sho
 
 We have shown that **under this model, these instructions, these questions, this interface and these judges**, the system produced behaviour that our class read as human. That is a real result about a specific configuration, and it is the same kind of result — narrower, less controlled — that Jones and Bergen report.
 
-We have not established consciousness, subjective experience, human-like internal reasoning, general intelligence, reliability, truthfulness, or competence at anything we did not test. None of those is visible through the interface we used, which is precisely what Turing's text-only channel was designed to ensure.
+We have **not** established:
+
+- consciousness or subjective experience
+- human-like internal reasoning
+- general intelligence
+- reliability or truthfulness
+- competence at anything we did not test
+
+None of those is visible through the interface we used, which is precisely what Turing's text-only channel was designed to ensure.
 
 The reverse holds too. If the class identifies the machine immediately, we have not shown that it is unintelligent — only that this configuration failed to sustain a convincing performance for these judges. Change the instructions, as Probe 1 does, and the result may reverse without a single thing about the model having changed.
 
@@ -885,15 +931,12 @@ The reverse holds too. If the class identifies the machine immediately, we have 
 
 ### Why this matters this week
 
-The four parts of Week 1 answer four different questions, and the sequence is the argument.
+The four parts of Week 1 answer four different questions, and the sequence is the argument:
 
-**ELIZA** showed us **`MECHANISM`**: convincing behaviour can be produced by machinery far simpler than the impression suggests, and the impression is not evidence about the machinery.
-
-**Turing** gave us **`EVALUATION`**: if the mechanism is hidden, behaviour can still be evidence, provided we constrain what reaches the judge and stay honest about what the resulting answer covers.
-
-**Jones and Bergen** supplied controlled modern evidence, and with it the finding that the result belongs to the whole system — model, instructions, interface, judge and questions — rather than to the model on its own.
-
-**Our own experiment** made those variables tangible, by letting us change them one at a time and watch the outcome move.
+1. **ELIZA** showed us **`MECHANISM`** — convincing behaviour can be produced by machinery far simpler than the impression suggests, and the impression is not evidence about the machinery.
+2. **Turing** gave us **`EVALUATION`** — if the mechanism is hidden, behaviour can still be evidence, provided we constrain what reaches the judge and stay honest about what the answer covers.
+3. **Jones and Bergen** supplied controlled modern evidence, and with it the finding that the result belongs to the whole system — model, instructions, interface, judge and questions — rather than to the model alone.
+4. **Our own experiment** made those variables tangible, by letting us change them one at a time and watch the outcome move.
 
 Which returns us to the question this page opened with:
 
