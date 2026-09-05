@@ -1,7 +1,15 @@
-Welcome to the CT319-2627 wiki!
-
 # CT319 Artificial Intelligence
+
+This wiki is the companion to CT319. Each week's page carries the story, the in-class experiment, the discussion material and a revision route for that week's topic.
+
+The **formal lecture slides and notes live on Canvas**. This wiki is not a replacement for them — it is where the narrative, the activities and the sources are gathered in one readable place.
 
 ## Weeks
 
-- [[Week 1 - Can machines think?|Week-01-Can-machines-think]]
+| Week | Page | The question |
+| ---: | --- | --- |
+| 1 | [Can machines think?](Week-01-Can-machines-think) | Can a machine appear intelligent without understanding anything? |
+
+## How the week pages are organised
+
+Every week page opens with a short lead, a complete table of contents, and a legend explaining the inline labels. Paragraphs beginning **In class** describe what we do together in the session — if you are revising later, you can skip them and the page still reads straight through. Full citations are gathered in a **References** section at the foot of each page.
