@@ -56,6 +56,25 @@ It could feel surprisingly conversational.
 
 *Figure 1. Example conversation with ELIZA. Source: [Wikimedia Commons — ELIZA conversation.png](https://commons.wikimedia.org/wiki/File:ELIZA_conversation.png). The depicted text is marked **public domain** on Wikimedia Commons.*
 
+### Who built it — and what exactly was ELIZA?
+
+![Joseph Weizenbaum](https://commons.wikimedia.org/wiki/Special:FilePath/Joseph%20Weizenbaum.jpg?width=480)
+
+*Figure 2. Joseph Weizenbaum, creator of ELIZA, photographed by Ulrich Hansen in Berlin in 2005. Source: [Wikimedia Commons — Joseph Weizenbaum.jpg](https://commons.wikimedia.org/wiki/File:Joseph_Weizenbaum.jpg). Licence: **CC BY-SA 3.0** and **GFDL 1.2+**.*
+
+One distinction is worth getting right:
+
+**ELIZA was the program; DOCTOR was one script that ran inside it.**
+
+That matters because ELIZA was designed as a framework for scripted conversation rather than as one fixed psychotherapist. The DOCTOR script became famous because its conversational role was unusually well matched to what the program could do cheaply: reflect a user's words, ask for elaboration, and avoid making many factual commitments.
+
+The recovered original implementation is only about **420 lines of MAD-SLIP**, but it contains more machinery than the usual one-line description of “keyword matching” suggests. The original source code was rediscovered in Weizenbaum's MIT archive in 2021 and is now available for inspection through the ELIZA Archaeology Project.
+
+> [!TIP]
+> **Interactive deep dive**
+>
+> [Finding ELIZA](https://findingeliza.org/) reconstructs the original program, lets you talk to the 1966 script, and visually walks through how a sentence is transformed.
+
 ### Try it before analysing it
 
 **2–3 minutes**
@@ -95,9 +114,26 @@ use a generic continuation such as
 Weizenbaum's original description is more systematic than this toy version. ELIZA used:
 
 - **keywords**
+- **keyword ranking** so some words could take priority over others
 - **decomposition rules** to break input into parts
 - **reassembly rules** to construct a response
+- **substitutions** such as changing pronouns when reusing the user's words
+- a small **memory mechanism** that could occasionally bring back something said earlier
 - a **script** defining how a particular conversational role should behave
+
+A useful mental model is:
+
+```mermaid
+flowchart LR
+    U["User sentence"] --> S["Scan + substitute"]
+    S --> K["Find highest-ranked keyword"]
+    K --> D["Match decomposition rule"]
+    D --> R["Apply reassembly rule"]
+    R --> O["Print response"]
+    O --> U
+```
+
+*Figure 3. Simplified ELIZA processing loop, redrawn for CT319 from Weizenbaum (1966) and the recovered source-code walkthrough at Finding ELIZA. Original diagram created for this Wiki; no external image licence is used.*
 
 The DOCTOR script was especially effective because the therapist role naturally permits:
 
@@ -144,6 +180,10 @@ Nothing in that transformation requires the program to know:
 
 It needs only a rule that produces a plausible continuation.
 
+![GNU Emacs running an ELIZA implementation](https://commons.wikimedia.org/wiki/Special:FilePath/GNU%20Emacs%20ELIZA%20example.png?width=900)
+
+*Figure 4. A later ELIZA implementation running inside GNU Emacs 21. This is **not** the original 1966 interface; it is useful because it shows how small rule-based ELIZA-style systems survived as runnable software long after the original experiment. Source: [Wikimedia Commons — GNU Emacs ELIZA example.png](https://commons.wikimedia.org/wiki/File:GNU_Emacs_ELIZA_example.png). Screenshot by Ysangkok, 2007. Licence: **GNU GPL v2 or later**.*
+
 ### Why people found ELIZA compelling
 
 This is the interesting bit.
@@ -169,11 +209,13 @@ It became harder to notice.
 
 If you want to go beneath the history-summary version of ELIZA, use the primary material.
 
-**Original paper**
+📄 **Paper · Weizenbaum (1966)**
 
-Joseph Weizenbaum, *ELIZA — A Computer Program for the Study of Natural Language Communication Between Man and Machine*, *Communications of the ACM*, 1966.
+Joseph Weizenbaum, *ELIZA — A Computer Program for the Study of Natural Language Communication Between Man and Machine*, *Communications of the ACM*, 9(1), 36–45.
 
 [Open the ACM record](https://doi.org/10.1145/365153.365168)
+
+This is the primary technical source for the mechanism. If you only inspect a few parts, look for the descriptions of **keyword identification, decomposition, reassembly, fallback behaviour, and scripts**.
 
 **Original source listing**
 
@@ -184,6 +226,14 @@ The MIT archive preserves a complete source-code listing, with the DOCTOR script
 A scan of the original source is also available on Wikimedia Commons:
 
 [ORIGINAL ELIZA IN MAD-SLIP](https://commons.wikimedia.org/wiki/File:ORIGINAL_ELIZA_IN_MAD_SLIP.pdf)
+
+The scan is released under **CC0 / Public Domain Dedication**, so it is a particularly useful artefact if you want to inspect or reuse excerpts of the original program.
+
+### Watch · ELIZA in context
+
+[![Talking to the Machine — ELIZA](https://img.youtube.com/vi/iRs-nC8vEro/hqdefault.jpg)](https://www.youtube.com/watch?v=iRs-nC8vEro)
+
+*Video 1. “Talking to the Machine 2/4 · ELIZA, or the First Bot and Immediate Problems”, Copernicus, 2020. Source: [YouTube](https://www.youtube.com/watch?v=iRs-nC8vEro). No open reuse licence was identified on the source page; copyright remains with the video rights holders. The image above is a linked YouTube preview — click it to watch on the original platform.*
 
 ### What to remember
 
@@ -225,7 +275,7 @@ Alan Turing matters here not because he supplied a modern definition of AI, but 
 
 ![Alan Turing in 1951](https://commons.wikimedia.org/wiki/Special:FilePath/Alan%20Turing%20(1951).jpg?width=480)
 
-*Figure 2. Alan Turing, photographed on 29 March 1951 by Elliott & Fry. Source: [Wikimedia Commons — Alan Turing (1951).jpg](https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951).jpg). Wikimedia Commons marks the photograph **public domain** in its source country.*
+*Figure 5. Alan Turing, photographed on 29 March 1951 by Elliott & Fry. Source: [Wikimedia Commons — Alan Turing (1951).jpg](https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951).jpg). Wikimedia Commons marks the photograph **public domain** in its source country.*
 
 Turing was a mathematician and foundational figure in computer science.
 
@@ -261,6 +311,9 @@ Turing instead proposes something observable.
 
 He calls it the **imitation game**.
 
+> [!NOTE]
+> Turing did not title this procedure “the Turing Test”. That name became the standard later shorthand. In the 1950 paper, the key move is the **imitation game** and the substitution of an observable question for a difficult definitional one.
+
 ```mermaid
 flowchart TB
     I["Human interrogator"] -->|"text only"| H["Human witness"]
@@ -269,7 +322,11 @@ flowchart TB
     M --> V
 ```
 
-*Figure 3. Simplified three-party imitation-game arrangement, redrawn for CT319 from Turing's 1950 paper. Conceptual source: A. M. Turing, *Computing Machinery and Intelligence*. Diagram created for this Wiki; no external image licence is used.*
+*Figure 6. Simplified three-party imitation-game arrangement, redrawn for CT319 from Turing's 1950 paper. Conceptual source: A. M. Turing, *Computing Machinery and Intelligence*. Diagram created for this Wiki; no external image licence is used.*
+
+![Animated explanation of the Turing Test](https://commons.wikimedia.org/wiki/Special:FilePath/Turing-test.gif)
+
+*Figure 7. Animated visualisation of the basic Turing-test idea. Source: [Wikimedia Commons — Turing-test.gif](https://commons.wikimedia.org/wiki/File:Turing-test.gif). Created by Holly Bellman, 2013. Licence: **CC BY-SA 3.0**.*
 
 The interrogator cannot see the witnesses.
 
@@ -414,11 +471,21 @@ That is a useful bridge to the second half of CT319.
 
 ### Primary source
 
-A. M. Turing, *Computing Machinery and Intelligence*, *Mind*, 1950.
+📄 **Paper · Turing (1950)**
+
+A. M. Turing, *Computing Machinery and Intelligence*, *Mind*, Volume LIX, Issue 236, October 1950, pp. 433–460.
 
 [Oxford Academic — original article](https://doi.org/10.1093/mind/LIX.236.433)
 
-The article appeared in *Mind*, Volume LIX, Issue 236, October 1950, pp. 433–460.
+Treat the paper like technical documentation rather than a reading endurance test: use the section headings above to move directly to the arguments you want to inspect.
+
+### Watch · A short visual explanation
+
+[![TED-Ed — The Turing test](https://img.youtube.com/vi/3wLqsRLvV-c/hqdefault.jpg)](https://www.youtube.com/watch?v=3wLqsRLvV-c)
+
+*Video 2. “The Turing test: Can a computer pass for a human?”, TED-Ed, 2016. Lesson by Alex Gendler; animation directed by Patrick Smith. Source: [YouTube](https://www.youtube.com/watch?v=3wLqsRLvV-c) / [TED-Ed lesson](https://ed.ted.com/lessons/the-turing-test-can-a-computer-pass-for-a-human-alex-gendler). No open reuse licence was identified on the source page; copyright remains with TED-Ed and the credited creators. The image above is a linked YouTube preview.*
+
+Use it as a **five-minute recap**, not as a replacement for Turing's paper.
 
 ### A useful reading question
 
@@ -474,7 +541,7 @@ flowchart LR
     R --> E["Explain the evidence used"]
 ```
 
-*Figure 4. CT319 three-witness Turing-style classroom experiment. Original diagram created for this Wiki; no external image licence is used.*
+*Figure 8. CT319 three-witness Turing-style classroom experiment. Original diagram created for this Wiki; no external image licence is used.*
 
 > [!NOTE]
 > This is **Turing-style**, not a formal replication of Turing's original setup or the 2026 study.
@@ -562,6 +629,33 @@ Modern models are often expected to be:
 So a typo, hesitation or admission of ignorance might paradoxically make a witness look **more human**.
 
 This becomes important in the 2026 study.
+
+### A clean round protocol
+
+For each round:
+
+1. **Choose one question** and state what you think it is testing.
+2. Send the **same question** to the human, ChatGPT and Claude.
+3. Hide the witness identities and randomise **A / B / C**.
+4. Let the class vote.
+5. **Collect the reason for the vote before the reveal.**
+6. Reveal the identities.
+7. Debrief the evidence: what actually drove the judgement?
+
+The fifth step matters. If we reveal first, people can unconsciously rewrite the explanation for their decision around the correct answer.
+
+### A fallback question bank
+
+If the room is quiet, use a small bank rather than improvising trivia.
+
+- **Personal texture** — “What is something small that annoyed you recently?”
+- **Ambiguity** — “A friend says ‘fine, do whatever you want’. What might they actually mean?”
+- **Humour** — “Tell me a bad joke you would still send to a friend.”
+- **Ordinary ignorance** — “Name something most people pretend to understand but probably do not.”
+- **Local judgement** — “What makes a rainy day in Galway especially annoying?”
+- **Changing constraint** — ask for a short answer, then add a new rule that forces the witness to revise it.
+
+The goal is not to find one magical “AI detector” question. It is to expose what kinds of behaviour **we** treat as evidence of being human.
 
 ### The experimental rule
 
@@ -666,11 +760,14 @@ In 2026, Cameron R. Jones and Benjamin K. Bergen published:
 
 in the *Proceedings of the National Academy of Sciences* (PNAS).
 
+📄 **Paper · Jones & Bergen (2026)**  
+[Published article — PNAS](https://doi.org/10.1073/pnas.2524472123) · [Open-access full text — PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC13214042/)
+
+The article was published online on **19 May 2026** and appears in the 26 May 2026 issue. It is open access under a **Creative Commons Attribution 4.0 licence (CC BY 4.0)**.
+
 The paper is useful for Week 1 because it does not merely make a philosophical claim.
 
 It runs a controlled experiment.
-
-The article is open access under a **Creative Commons Attribution 4.0 licence (CC BY 4.0)**.
 
 ### What did they test?
 
@@ -685,7 +782,7 @@ The interrogator then selected which witness they believed was human.
 
 The main studies used conversations of up to **five minutes**.
 
-After exclusions, the researchers analysed **1,023 games**.
+The researchers recruited **126 UC San Diego psychology participants** and **158 Prolific participants** in the two main studies. Each participant completed eight rounds, alternating between interrogator and witness roles. After exclusions, the researchers analysed **1,023 games**, with a median conversation length of eight messages across about 4.2 minutes.
 
 ```mermaid
 flowchart LR
@@ -698,7 +795,7 @@ flowchart LR
     D --> C["Confidence + reason"]
 ```
 
-*Figure 5. Simplified reconstruction of the Jones & Bergen experimental setup. Source design: Jones & Bergen (2026), PNAS, CC BY 4.0. Diagram redrawn for CT319 rather than copied from the paper.*
+*Figure 9. Simplified reconstruction of the Jones & Bergen experimental setup. Source design: Jones & Bergen (2026), PNAS, CC BY 4.0. Diagram redrawn for CT319 rather than copied from the paper.*
 
 ### Which systems were tested?
 
@@ -722,10 +819,14 @@ The main results were:
 
 - **GPT-4.5 + PERSONA — 73%**
 - **LLaMa-3.1 + PERSONA — 56%**
-- GPT-4.5 without PERSONA — 36%
 - LLaMa-3.1 without PERSONA — 38%
+- GPT-4.5 without PERSONA — 36%
 - ELIZA — 23%
 - GPT-4o without PERSONA — 21%
+
+![Five-minute Turing-test win rates](assets/week-01/jones-bergen-5min-win-rates.png)
+
+*Figure 10. Overall five-minute win rates: the proportion of games in which each AI witness was selected as the human. The dashed line marks 50% chance performance in the human-versus-AI judgement. Redrawn for CT319 from Jones & Bergen (2026), Figure 2 / reported win rates. Source article: **CC BY 4.0**. Chart created for this Wiki from the published numerical results.*
 
 The most striking comparison is therefore not necessarily:
 
@@ -823,6 +924,10 @@ The persona-prompted models again remained difficult to distinguish:
 - **LLaMa-3.1 + PERSONA — 56%**
 - **ELIZA — 17%**
 
+![Fifteen-minute replication](assets/week-01/jones-bergen-15min-replication.png)
+
+*Figure 11. Win rates in the preregistered fifteen-minute replication. Redrawn for CT319 from Jones & Bergen (2026), “Replication with Extended Time Limit”. Source article: **CC BY 4.0**. Chart created for this Wiki from the published numerical results.*
+
 Longer interaction made ELIZA easier to detect.
 
 It did not make the persona-prompted LLMs trivially identifiable.
@@ -830,6 +935,12 @@ It did not make the persona-prompted LLMs trivially identifiable.
 ### What were human judges actually testing?
 
 This is arguably more interesting than the 73% headline.
+
+The study did not stop at the verdict. Interrogators also explained their decisions, allowing the researchers to classify both the **strategies people used** and the **reasons they gave**.
+
+The broad pattern is important: participants leaned heavily on ordinary conversation, personal detail, social behaviour, style and emotion. Formal knowledge and logic were not the dominant way people tried to expose the machines.
+
+In the authors' analysis, some of the more accurate tactics involved doing something **unusual** or using prompts resembling familiar LLM “jailbreak” behaviour. Ordinary human-experience questions were not automatically strong discriminators.
 
 Judges often focused on:
 
@@ -905,7 +1016,7 @@ If you want the useful route rather than every statistical detail:
 
 ### Primary sources and open material
 
-**Published paper — PNAS**
+📄 **Published paper — PNAS**
 
 [Large language models pass a standard three-party Turing test](https://doi.org/10.1073/pnas.2524472123)
 
@@ -913,7 +1024,7 @@ If you want the useful route rather than every statistical detail:
 
 [PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC13214042/)
 
-**Earlier preprint**
+📄 **Earlier preprint**
 
 [arXiv:2503.23674](https://arxiv.org/abs/2503.23674)
 
@@ -973,6 +1084,25 @@ while still being:
 The right goal is therefore not to “catch the model out”.
 
 It is to **probe the boundary of the capability**.
+
+### Demo acceptance rule
+
+A live challenge only earns a place in the lecture if it has been **revalidated against the exact models we will use** shortly before teaching.
+
+Keep a tiny validation note:
+
+```text
+Prompt:
+Model:
+Date:
+Outcome:
+Stable over repeated runs? yes / no
+What capability does this probe?
+What would count as success?
+What would count as failure?
+```
+
+Do not preserve a prompt merely because it once produced a funny screenshot.
 
 ### Demo protocol
 
@@ -1151,15 +1281,15 @@ We are not trying to build ChatGPT in class.
 
 We are building the smallest useful object:
 
-```text
-question
-   ↓
-our program
-   ↓
-model API
-   ↓
-response
+```mermaid
+flowchart LR
+    Q["Question"] --> P["Our Python program"]
+    P --> API["Model API"]
+    API --> R["Response"]
+    I["Instructions"] --> P
 ```
+
+*Figure 12. Minimal architecture for the Week 1 API demonstration. Original diagram created for this Wiki; no external image licence is used.*
 
 That is enough to expose an important architectural point.
 
@@ -1185,7 +1315,7 @@ For the live demonstration:
 Install the package:
 
 ```bash
-pip install openai
+python -m pip install --upgrade openai
 ```
 
 Set the API key in the shell environment rather than writing it into the source file:
@@ -1194,11 +1324,13 @@ Set the API key in the shell environment rather than writing it into the source 
 export OPENAI_API_KEY="..."
 ```
 
-Optionally make the model configurable too:
+Make the model configurable rather than hard-coding a model name:
 
 ```bash
-export OPENAI_MODEL="gpt-5.2"
+export OPENAI_MODEL="<model-id>"
 ```
+
+Use a model ID that is available in the API project **at the time of the class**. Model names change; the teaching point should not depend on one particular snapshot of the catalogue.
 
 > [!WARNING]
 > **Never commit an API key to GitHub.**
@@ -1221,7 +1353,7 @@ from openai import OpenAI
 
 client = OpenAI()
 
-model = os.environ.get("OPENAI_MODEL", "gpt-5.2")
+model = os.environ["OPENAI_MODEL"]
 
 question = input("Question: ")
 
@@ -1331,13 +1463,13 @@ to:
 
 ### API reference
 
-The current OpenAI API uses the **Responses API** for creating model responses.
+The current OpenAI API uses the **Responses API** for creating model responses. The example above uses `client.responses.create(...)` and the SDK convenience property `response.output_text`.
 
 Official reference:
 
-[OpenAI API — Create a model response](https://developers.openai.com/api/reference/resources/responses/methods/create)
+[OpenAI API — Create a model response](https://developers.openai.com/api/reference/cli/resources/responses/methods/create)
 
-The model ID should remain configurable because available model names change over time.
+The model ID remains configurable because available model names change over time.
 
 > [!IMPORTANT]
 > **Why this matters this week**
@@ -1419,15 +1551,27 @@ If you can explain these six points without reopening the page, you have the cor
 
 ## Sources and licensing notes
 
-**Turing, A. M. (1950).** *Computing Machinery and Intelligence*. *Mind*, LIX(236), 433–460.  
+📄 **Turing, A. M. (1950).** *Computing Machinery and Intelligence*. *Mind*, LIX(236), 433–460.  
 https://doi.org/10.1093/mind/LIX.236.433
 
-**Weizenbaum, J. (1966).** *ELIZA — A Computer Program for the Study of Natural Language Communication Between Man and Machine*. *Communications of the ACM*, 9(1), 36–45.  
+📄 **Weizenbaum, J. (1966).** *ELIZA — A Computer Program for the Study of Natural Language Communication Between Man and Machine*. *Communications of the ACM*, 9(1), 36–45.  
 https://doi.org/10.1145/365153.365168
 
-**Jones, C. R. & Bergen, B. K. (2026).** *Large language models pass a standard three-party Turing test*. *PNAS*, 123(21), e2524472123.  
+📄 **Jones, C. R. & Bergen, B. K. (2026).** *Large language models pass a standard three-party Turing test*. *PNAS*, 123(21), e2524472123.  
 https://doi.org/10.1073/pnas.2524472123  
 The article is published open access under **CC BY 4.0**.
+
+**Joseph Weizenbaum portrait.** Ulrich Hansen, 2005, via Wikimedia Commons.  
+https://commons.wikimedia.org/wiki/File:Joseph_Weizenbaum.jpg  
+Licence: **CC BY-SA 3.0** and **GFDL 1.2+**.
+
+**GNU Emacs ELIZA screenshot.** Ysangkok, 2007, via Wikimedia Commons.  
+https://commons.wikimedia.org/wiki/File:GNU_Emacs_ELIZA_example.png  
+Licence: **GNU GPL v2 or later**.
+
+**Turing-test animation.** Holly Bellman, 2013, via Wikimedia Commons.  
+https://commons.wikimedia.org/wiki/File:Turing-test.gif  
+Licence: **CC BY-SA 3.0**.
 
 **ELIZA conversation image.** Wikimedia Commons.  
 https://commons.wikimedia.org/wiki/File:ELIZA_conversation.png  
@@ -1437,8 +1581,20 @@ The depicted text is marked **public domain** on the Commons file page.
 https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951).jpg  
 The Commons file page marks the photograph **public domain** in its source country.
 
+**Finding ELIZA / ELIZA Archaeology Project.** Interactive reconstruction and recovered-source walkthrough.  
+https://findingeliza.org/  
+Project materials © 2024–2026 the project authors except where indicated; original ELIZA source scan linked above is CC0.
+
+**Video · Copernicus (2020).** *Talking to the Machine 2/4 · ELIZA, or the First Bot and Immediate Problems*.  
+https://www.youtube.com/watch?v=iRs-nC8vEro  
+No open reuse licence identified on the source page; copyright remains with the rights holders. Linked preview only.
+
+**Video · TED-Ed (2016).** *The Turing test: Can a computer pass for a human?* Lesson by Alex Gendler; animation directed by Patrick Smith.  
+https://www.youtube.com/watch?v=3wLqsRLvV-c  
+No open reuse licence identified on the source page; copyright remains with TED-Ed and credited creators. Linked preview only.
+
 **OpenAI API reference.** Responses API — create a model response.  
-https://developers.openai.com/api/reference/resources/responses/methods/create
+https://developers.openai.com/api/reference/cli/resources/responses/methods/create
 
 ---
 
