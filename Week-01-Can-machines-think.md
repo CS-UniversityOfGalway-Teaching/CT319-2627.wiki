@@ -892,19 +892,13 @@ python ct319_turing_test.py --mode persona
 
 #### If something goes wrong
 
-**`ollama: command not found`** — Ollama is not installed, or not on your `PATH`. Reinstall and open a new terminal; installers frequently do not update the `PATH` of a session that was already open.
-
-**`Could not reach Ollama at http://localhost:11434/api/chat`** — the Ollama service is not running. Start the application, or run `ollama serve`. Confirm with `ollama list`: if that fails too, the problem is Ollama and not the script.
-
-**`model not found`** — the name in `CT319_MODEL` does not match anything installed. Run `ollama list` and copy the name exactly, including the tag after the colon.
-
-**`CT319_MODEL is not set`** — the environment variable is missing, most often because you opened a new terminal after setting it. Set it again in the terminal you are actually using.
-
-**The first reply takes a long time.** The model is being loaded into memory. The first request after starting Ollama is always the slowest; subsequent ones are much faster.
-
-**Every reply is slow.** The model is too large for the machine. Use the lighter quantised model from step 4 and set `CT319_MODEL` to match.
-
-**The endpoint is on a different port or host.** Set `CT319_OLLAMA_URL` to override it. The [local API documentation](https://docs.ollama.com/api/chat) describes the endpoint the script uses.
+- **`ollama: command not found`** — Ollama is not installed, or not on your `PATH`. Reinstall and open a new terminal; installers frequently do not update the `PATH` of a session that was already open.
+- **`Could not reach Ollama at http://localhost:11434/api/chat`** — the Ollama service is not running. Start the application, or run `ollama serve`. Confirm with `ollama list`: if that fails too, the problem is Ollama and not the script.
+- **`model not found`** — the name in `CT319_MODEL` does not match anything installed. Run `ollama list` and copy the name exactly, including the tag after the colon.
+- **`CT319_MODEL is not set`** — the environment variable is missing, most often because you opened a new terminal after setting it. Set it again in the terminal you are actually using.
+- **The first reply takes a long time.** The model is being loaded into memory. The first request after starting Ollama is always the slowest; subsequent ones are much faster.
+- **Every reply is slow.** The model is too large for the machine. Use the lighter quantised model from step 4 and set `CT319_MODEL` to match.
+- **The endpoint is on a different port or host.** Set `CT319_OLLAMA_URL` to override it. The [local API documentation](https://docs.ollama.com/api/chat) describes the endpoint the script uses.
 
 ### What can our result establish?
 
