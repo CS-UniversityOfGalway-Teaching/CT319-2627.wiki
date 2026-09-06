@@ -2,562 +2,248 @@
 
 ## How do you turn a messy problem into something a machine can search?
 
-Humans are unusually good at looking at a problem and deciding, often without noticing, which parts matter.
+A river, a wolf, a goat and a cabbage sound like a story. A maze looks like a picture. Getting from Galway to Dublin sounds like an ordinary morning.
 
-A river, a wolf, a goat and a cabbage sound like a story. A maze looks like a picture. A journey from Galway to Dublin sounds like a planning problem.
-
-A computer does not begin with any of those interpretations.
-
-Before a machine can search for a solution, somebody has to decide:
-
-- what counts as a **state**
-- where the problem **starts**
-- what counts as the **goal**
-- which **actions** are possible
-- which states or actions are **legal**
-- and what information can safely be ignored
+People read all three without effort, and while reading them we quietly decide which details matter. A computer starts with none of that. Before it can look for a solution, somebody has to say what a situation *is*, what may be done to it, and what would count as success.
 
 **`WEEK 02 QUESTION`**
 
 > **How do you turn a messy problem into something a machine can search?**
 
-We will examine four things in more depth.
+Week 1 asked what we are entitled to conclude from a machine's behaviour. Week 2 is more concrete: **what does a machine have to be given before problem solving is even possible?**
 
-* We begin with [**problem representation**](#wk-02-01-representation--what-does-the-machine-actually-need-to-know). The same real-world situation can become several different computational problems depending on what we choose to preserve and what we choose to ignore.
+We work through four things.
 
-* We then take the [**Farmer Jones river-crossing puzzle**](#wk-02-02-farmer-jones--turning-a-story-into-states) and translate an ordinary English story into states, operators, constraints and a state space.
+* We start with [**representation**](#wk-02-01-representation--what-does-the-machine-actually-need-to-know). The same real situation becomes several different computational problems depending on what we keep and what we throw away.
 
-* Next we use [**a maze**](#wk-02-03-a-maze--the-same-idea-in-disguise) to show that two problems which look completely different to a person can have almost the same computational structure.
+* We then take the [**Farmer Jones river-crossing puzzle**](#wk-02-02-farmer-jones--turning-a-story-into-states) and turn an English story into states, operators, constraints and a state space. This is the main formal work of the week.
 
-* Finally, we [**build a searchable problem**](#wk-02-04-build-a-searchable-problem--but-do-not-solve-it-yet). The program will know where it is, where it wants to go and which moves are legal — but it will deliberately **not** know which possible state to explore first.
+* [**A maze**](#wk-02-03-a-maze--the-same-idea-in-disguise) then shows that two problems which look nothing alike to a person can have almost the same computational shape.
 
-> [!IMPORTANT]
-> ### Week 2 stops before the search strategy
->
-> We are **not** doing breadth-first search or depth-first search this week.
->
-> By the end of Week 2, we want a problem that *can be searched*.
->
-> Week 3 asks a different question:
->
-> **once several next states are possible, which one should the machine explore first?**
+* Finally we [**build a searchable problem**](#wk-02-04-build-a-searchable-problem--but-do-not-solve-it-yet) in code. It will know where it is, what is legal and whether it has finished — and it will deliberately stop one decision short of solving anything.
 
 ## Three ideas for Week 2
 
-We will keep three ideas visible throughout the topic:
+Three words carry the whole page, and it is worth keeping them apart:
 
-* **`REPRESENTATION`** what information we choose to keep about the problem  
-* **`TRANSITION`** how one valid state can become another  
-* **`SEARCH SPACE`** the set of possibilities created by those states and transitions
+* **`REPRESENTATION`** — what we choose to record about the problem
+* **`TRANSITION`** — how one valid situation legally becomes another
+* **`SEARCH SPACE`** — the structure those states and transitions create between them
 
-These are connected.
-
-A representation defines the states.  
-The legal transitions connect them.  
-Together they create a space in which a solution can be searched for.
-
-> [!NOTE]
-> ### From Week 1 to Week 2
->
-> Week 1 asked us to be careful about what an AI system's behaviour allows us to conclude.
->
-> Week 2 moves from **evaluation** to **problem solving**.
->
-> Instead of asking whether a machine appears intelligent, we ask something more concrete:
->
-> **what must a machine be given before intelligent problem solving is even possible?**
+The representation decides what states exist. The transitions connect them. Together they produce something in which the idea of a *solution* finally has a precise meaning.
 
 ---
 
 ## [WK-02-01] Representation — What does the machine actually need to know?
 
-Consider this problem:
+Consider an ordinary problem:
 
-> I need to get from Galway to Dublin tomorrow morning.  
-> I have €30.  
-> I do not want to drive.  
-> I have a meeting at 11:00.  
-> It might rain.  
-> My phone battery is at 40%.  
+> I need to get from Galway to Dublin tomorrow morning.
+> I have €30.
+> I do not want to drive.
+> I have a meeting at 11:00.
+> It might rain.
+> My phone battery is at 40%.
 > I have not had breakfast.
 
-A human reader immediately begins sorting this information.
+A human reader immediately begins sorting this. Some of it feels important, some of it feels like noise. But notice that the sorting cannot happen until we know what we are actually trying to do.
 
-Some details feel important.
+### Change the goal and the relevant information changes
 
-Some feel irrelevant.
+Suppose the goal is **arrive in Dublin before 11:00**. Then departure times, journey durations and the available forms of transport matter. Ticket prices probably do not. The phone battery certainly does not.
 
-But the answer depends on what problem we are actually trying to solve.
+Now make the goal **reach Dublin as cheaply as possible**. Ticket prices have become the centre of the problem, and the 11:00 deadline may drop out entirely.
 
-### Change the goal and the problem changes
+Change it once more to **arrive by 11:00 without getting soaked**. The rainfall forecast and the walking distance between connections suddenly matter, and they were irrelevant a moment ago.
 
-Suppose the goal is:
+![One situation, three goals, three representations](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-02/goal-changes-representation.svg)
 
-> **Arrive in Dublin before 11:00.**
+<sub><em>Figure 1. The same Galway to Dublin situation under three different goals. Each goal makes different information relevant, and therefore produces a different representation. Diagram created for this Wiki; no external image licence is used.</em></sub>
 
-Then the important information probably includes:
-
-- where we are starting
-- where we need to go
-- departure times
-- journey durations
-- available forms of transport
-
-The phone battery may not matter.
-
-Breakfast may not matter.
-
-Now change the goal:
-
-> **Reach Dublin for the lowest possible cost.**
-
-Suddenly ticket prices matter more.
-
-Now change it again:
-
-> **Reach Dublin before 11:00 while minimising walking in bad weather.**
-
-Weather and transfer locations may become relevant.
-
-The physical world did not change.
-
-Our **representation of the problem** did.
+Nothing about Galway, Dublin or tomorrow's weather changed between those three paragraphs. What changed was the question — and with it, the **representation**.
 
 > [!IMPORTANT]
-> **The real world is not the same thing as the representation.**
+> **The real-world problem is not the same thing as its computational representation.**
 >
-> A representation is a deliberately simplified model containing the information we think is necessary for the task we want to solve.
+> A representation is a deliberately simplified model, built to contain what a particular question needs and to leave out everything else.
 
-This is the first important idea of Week 2.
+This is the first idea of Week 2, and most of the rest of the page is a consequence of it.
 
-### Representation is a modelling decision
+### Relevance is not a property of the information
 
-A computer cannot automatically know that:
+It is tempting to think of facts as intrinsically relevant or irrelevant. They are not. `phone battery = 40%` is noise for a train timetable and essential for a problem about whether you can navigate once you arrive.
 
-```text
-"annual cabbage show"
-```
+A computer cannot make that call. It has no way of knowing that the colour of a cabbage does not affect a river crossing while the bank the cabbage is standing on does. Someone has to decide.
 
-is irrelevant to a river-crossing puzzle while:
+That means problem solving begins **before** any algorithm is chosen. The formal CT319 material puts this as three jobs, in order:
 
-```text
-"which bank is the goat on?"
-```
+1. define the problem precisely
+2. isolate and represent the knowledge needed to solve it
+3. choose an appropriate problem-solving technique
 
-is crucial.
-
-Someone has to choose what the system will represent.
-
-That means problem solving begins **before** the search algorithm.
+The order is the point. Choosing a clever technique before knowing what the states and legal actions are is working backwards.
 
 ```mermaid
 flowchart LR
-    W["Messy real-world situation"] --> Q["Choose the question"]
-    Q --> R["Keep relevant information"]
-    R --> P["Problem representation"]
-    P --> S["States + actions + constraints"]
-    S --> X["Searchable problem"]
+    W["Messy real-world<br/>situation"] --> Q["Choose the<br/>question"]
+    Q --> R["Identify relevant<br/>information"]
+    R --> P["Representation"]
+    P --> S["States + actions<br/>+ constraints"]
+    S --> X["Searchable<br/>problem"]
 ```
 
-<sub><em>Figure 1. Turning a real-world situation into a searchable computational problem. Diagram created for this Wiki; no external image licence is used.</em></sub>
-
-The formal CT319 lecture material describes three broad jobs:
-
-1. define the problem precisely
-2. isolate and represent the knowledge required to solve it
-3. choose an appropriate problem-solving technique
-
-The order matters.
-
-Choosing a clever technique before we know what the states and legal actions are is backwards.
+<sub><em>Figure 2. The pipeline from an unstructured situation to a problem a machine can search. Week 2 covers every step except the last one's payoff. Diagram created for this Wiki; no external image licence is used.</em></sub>
 
 ### What makes a representation useful?
 
-A useful representation usually does several things at once.
+A good representation is doing several jobs at once, and they pull against each other.
 
-It makes the important objects and relationships **explicit**.
+It should make the important objects and relationships **explicit** — in the Galway problem, that the journey has a start, an end and a departure time, rather than leaving those buried in prose.
 
-It suppresses detail that does not help solve the problem.
+It should **suppress irrelevant detail**, so the breakfast and the phone battery never reach the machine at all.
 
-It exposes the **constraints** that determine which possibilities are legal.
+It should **expose the constraints**, because a problem is defined as much by what is forbidden as by what is possible. A €30 budget is not a decoration on the problem; it is part of its shape.
 
-It is concise enough to manipulate.
+It should stay **concise** enough to work with. A representation that records every fact about tomorrow morning is faithful and useless.
 
-And it is complete enough that the information required for a solution has not been thrown away.
+And it must remain **complete** enough for the task. If we discard departure times and then ask whether we can arrive by 11:00, the question is no longer answerable from what we kept.
 
-Those requirements can conflict.
+The last two are in direct tension, and resolving that tension sensibly is the skill. Keep too much and the problem becomes unwieldy; keep too little and correct answers become unreachable.
 
-A representation that keeps every possible detail may be complete but unusable.
+### The vocabulary we need
 
-A representation that throws away too much may be simple but incapable of distinguishing a valid solution from an invalid one.
+Farmer Jones will do most of the real teaching, so we only need enough language here to describe what happens there.
 
-### A representation is an abstraction
+- **Abstraction** — deliberately dropping detail that the current question does not need.
+- **State** — a description of the situation at one particular moment, containing only what matters.
+- **Initial state** — where the problem begins.
+- **Goal** — what counts as success. Where many different situations would count, it is more useful to speak of a **goal test**: a check answering *does this state satisfy the objective?*
+- **Action**, or **operator** — something the problem permits us to do, which turns one state into another.
+- **Transition** — the actual change from one state to the next when an operator is applied.
 
-Suppose we represent a journey only as:
+Two more terms need more care than the rest.
 
-```text
-Galway
-   ↓
-Dublin
-```
+### Precondition and constraint are not the same thing
 
-That may be enough for the question:
+These are easy to blur together, and blurring them makes the Farmer Jones analysis muddy.
 
-> Can Dublin be reached from Galway?
+A **precondition** is about the *operator*. It says what must already be true for this particular action to be applicable at all. You cannot carry the wolf across the river if you and the wolf are standing on opposite banks — not because it is a bad idea, but because the action is meaningless.
 
-It is not enough for:
-
-> What is the cheapest route?
-
-because there are no costs.
-
-It is not enough for:
-
-> Can I arrive before 11:00?
-
-because there are no times.
-
-It is not enough for:
-
-> Which route uses the least fuel?
-
-because there is no fuel model.
-
-The same physical journey can therefore require different computational representations.
+A **constraint** is about the *problem*. It says which situations the problem permits, regardless of how you arrived at them. Leaving the goat alone with the cabbage is forbidden no matter which operator produced it.
 
 > [!NOTE]
-> **Abstraction is not the same as simplification for its own sake.**
+> **Precondition** — can this action be applied here?
 >
-> We remove detail because it is irrelevant to the question being asked.
+> **Constraint** — is the resulting situation allowed to exist?
 >
-> If the question changes, the representation may need to change too.
+> They interact constantly, but they answer different questions. An action can be perfectly applicable and still produce a forbidden situation.
 
-### From representation to state
+Keeping them separate lets us say something precise later: an operator is *usable* when its precondition holds **and** the state it produces satisfies the constraints.
 
-One common way to represent a problem is through **states**.
+### A question that usually exposes the representation
 
-A state describes the parts of the system that matter **at one particular moment**.
+Whenever you meet a new problem, ask:
 
-For example, a very small route problem might represent the current state as:
+> **What would have to be recorded in a state for the machine to work out what can happen next?**
 
-```text
-Galway
-```
-
-and later:
-
-```text
-Athlone
-```
-
-and finally:
-
-```text
-Dublin
-```
-
-A puzzle may need a richer state.
-
-A game may need a board configuration.
-
-A robot may need a position and orientation.
-
-A scheduling problem may need the assignments already made.
-
-There is no universal state format.
-
-The representation depends on the problem.
-
-### Initial state
-
-The **initial state** describes where the problem begins.
-
-```text
-initial state = Galway
-```
-
-or:
-
-```text
-initial state = (0, 0)
-```
-
-or, as we will shortly see:
-
-```text
-initial state = (S, S, S, S)
-```
-
-### Goal and goal test
-
-The **goal** describes what counts as success.
-
-Sometimes there is one exact goal state:
-
-```text
-goal = Dublin
-```
-
-Sometimes many states satisfy the objective.
-
-For example:
-
-```text
-any timetable in which
-all jobs have been scheduled
-without clashes
-```
-
-In that case it is more useful to think about a **goal test**:
-
-```text
-does this state satisfy the objective?
-```
-
-### Actions and operators
-
-An **action** describes something the problem allows us to do.
-
-For a route problem:
-
-```text
-travel from Galway to Athlone
-```
-
-For a maze:
-
-```text
-move UP
-move DOWN
-move LEFT
-move RIGHT
-```
-
-For Farmer Jones:
-
-```text
-farmer takes goat across the river
-```
-
-In the formal search language, we often call these **operators**.
-
-An operator changes one state into another.
-
-```mermaid
-flowchart LR
-    A["State A"] -->|"legal operator"| B["State B"]
-```
-
-<sub><em>Figure 2. An operator transforms one valid state into another. Diagram created for this Wiki; no external image licence is used.</em></sub>
-
-### Preconditions and constraints
-
-Not every action is legal in every state.
-
-A maze move is invalid if it crosses a wall.
-
-A chess move is invalid if the piece cannot move that way.
-
-Farmer Jones cannot take the wolf across the river if the wolf is on the opposite bank.
-
-A **precondition** says what must already be true before an action may be applied.
-
-A **constraint** describes a condition that must not be violated.
-
-This is important because a problem representation does not merely describe what is possible.
-
-It also describes what is **forbidden**.
-
-### The same world, several possible state representations
-
-Imagine a delivery robot on a grid.
-
-If we only care about navigation, a state might be:
-
-```text
-(row, column)
-```
-
-If the robot also has to deliver a parcel, we might need:
-
-```text
-(row, column, carrying_parcel)
-```
-
-If battery use matters:
-
-```text
-(row, column, carrying_parcel, battery_level)
-```
-
-Each extra variable makes the representation richer.
-
-It also creates more possible states.
-
-That trade-off will matter throughout AI:
-
-> **represent enough to solve the problem, but do not represent detail merely because it exists.**
-
-### A useful question to ask
-
-Whenever you see an AI problem, ask:
-
-> **What information would have to be present in a state for the machine to decide what can happen next?**
-
-That question usually exposes the representation.
-
----
+Whatever the answer is, that is roughly your representation. If two situations would allow different things to happen next, they cannot be the same state.
 
 ### Why this matters this week
 
-Search algorithms do not search the real world directly.
+Search does not operate on the world. It operates on a representation of the world that somebody built.
 
-They search **representations** of problems.
+If necessary information was left out, the machine cannot reason about it — the fact simply does not exist as far as the program is concerned. If unnecessary information was left in, we have created more situations to distinguish between than the problem actually requires.
 
-If important information is missing, the machine cannot reason about it.
-
-If irrelevant information is included, the search space can become unnecessarily large.
-
-Before we ask *how* to search, we therefore need to understand **what is being searched**.
-
-Farmer Jones gives us a complete example.
+So before asking *how* to search, we have to be able to say precisely **what is being searched**. Farmer Jones gives us a complete worked example, small enough to hold entirely in view.
 
 ---
 
 ## [WK-02-02] Farmer Jones — Turning a story into states
 
-Farmer Jones owns:
+Farmer Jones has a wolf, a goat, a prize cabbage and a small boat. He needs all three of his charges moved from the **south bank** of a river to the **north bank**.
 
-- a wolf
-- a goat
-- a prize cabbage
-- and a small boat
+The boat carries Farmer Jones and **at most one** other thing. And he has two problems:
 
-He needs to move everything from the **south bank** of a river to the **north bank**.
+- left alone together, the wolf eats the goat
+- left alone together, the goat eats the cabbage
 
-The boat can carry Farmer Jones and **at most one** of the other three objects.
+![The Farmer Jones river-crossing problem](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-02/farmer-jones-river.svg)
 
-There are two problems:
+<sub><em>Figure 3. The starting situation. Everything begins on the south bank, and the boat holds the farmer plus at most one other item. Diagram created for this Wiki; no external image licence is used.</em></sub>
 
-- if the wolf is left with the goat without the farmer, the wolf eats the goat
-- if the goat is left with the cabbage without the farmer, the goat eats the cabbage
-
-The question is:
-
-> **How can Farmer Jones move everything safely to the north bank?**
+> **How can Farmer Jones get everything safely to the north bank?**
 
 ### Solve it as a human first
 
-Do not formalise anything yet.
+Before formalising anything, solve it. It takes a few minutes and the experience matters for what follows.
 
-Try to solve the puzzle.
+While you work, pay attention to what you are keeping track of in your head. Almost certainly it is which bank each of the four is on, and nothing else. You are not tracking the colour of the cabbage, the age of the wolf, the name of the boat, or why the farmer owns a wolf in the first place.
 
-While solving it, notice what you are mentally keeping track of.
-
-You probably care about:
-
-- which bank the farmer is on
-- which bank the wolf is on
-- which bank the goat is on
-- which bank the cabbage is on
-
-You probably do **not** care about:
-
-- the name of the boat
-- the colour of the cabbage
-- the age of the wolf
-- why there is an annual cabbage show
-
-That is the representation problem from the previous section appearing in a much smaller world.
+That is the representation problem from the previous section, happening automatically, in a world small enough to watch yourself do it.
 
 ### Strip the story down
 
-We can represent the entire relevant situation using four positions:
+Four things, each on one of two banks. So a state can be written as four positions:
 
 ```text
 (Farmer, Wolf, Goat, Cabbage)
 ```
 
-Each position contains only one of two values:
+with:
 
 ```text
 S = south bank
 N = north bank
 ```
 
-So the opening situation becomes:
+which makes the opening situation `(S,S,S,S)` and the target `(N,N,N,N)`.
 
-```text
-(S, S, S, S)
-```
+### Where did the boat go?
 
-and the desired situation becomes:
+Look at what the story contained and what the state contains.
 
-```text
-(N, N, N, N)
-```
+The story has a farmer, a wolf, a goat, a cabbage **and a boat**. The state has four slots, and the boat is not one of them. This looks like an oversight. It is the single most instructive decision in the whole example.
 
-The English story has become a compact symbolic representation.
+The boat never travels without Farmer Jones. It cannot: he is the only one who can row it. So the moment we know which bank the farmer is on, we already know which bank the boat is on. Recording it separately would add a variable that can never disagree with one we already have — it would double the number of tuples we can write down without letting us describe a single new situation.
 
-```mermaid
-flowchart LR
-    STORY["Farmer + wolf + goat + cabbage + boat + river"] --> KEEP["Keep only object locations"]
-    KEEP --> TUPLE["(Farmer, Wolf, Goat, Cabbage)"]
-    TUPLE --> START["Start = (S,S,S,S)"]
-    TUPLE --> GOAL["Goal = (N,N,N,N)"]
-```
+> [!IMPORTANT]
+> **Complete does not mean writing down everything in the story.**
+>
+> A representation is complete when nothing needed to solve the problem has been lost. Information that is fully determined by what we already store is not lost when we drop it — it is still there, implied.
 
-<sub><em>Figure 3. The Farmer Jones story reduced to the information required by the problem. Diagram created for this Wiki from the CT319 Farmer Jones example; no external image licence is used.</em></sub>
+This is worth carrying forward. When you are deciding what belongs in a state, the test is not "is this thing in the problem?" but "could this vary independently of what I am already recording?"
 
-### What does a tuple actually mean?
+![From the river scene to a four-position tuple](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-02/farmer-jones-abstraction.svg)
 
-Consider:
+<sub><em>Figure 4. The abstraction in three stages: the physical arrangement, the four positions that can vary independently, and the tuple that records them. The boat is dropped because its position is already implied by the farmer's. Diagram created for this Wiki; no external image licence is used.</em></sub>
 
-```text
-(N, S, N, S)
-```
+### Reading a tuple
 
-Read it position by position:
+The tuple is not a code to be memorised. It is positional: slot one is the farmer, slot two the wolf, slot three the goat, slot four the cabbage.
 
-```text
-Farmer  = N
-Wolf    = S
-Goat    = N
-Cabbage = S
-```
+So `(N,S,N,S)` reads as farmer and goat on the north bank, wolf and cabbage on the south. Nothing more is being claimed than that.
 
-So:
+### How many configurations can we even write down?
 
-- farmer and goat are on the north bank
-- wolf and cabbage are on the south bank
-
-The tuple is not a code we memorise.
-
-It is simply a compact state description.
-
-### How many raw configurations are possible?
-
-There are four objects.
-
-Each can be on either the south or north bank.
-
-So before we apply any safety constraints, there are:
+Four slots, two possible values each:
 
 ```text
 2 × 2 × 2 × 2 = 16
 ```
 
-possible configurations.
+Sixteen tuples can be formed. That is a fact about the *notation*, not about the puzzle — it counts what the representation is capable of expressing, before anyone asks whether those situations are allowed.
 
-That does **not** mean all 16 are safe.
+Distinguishing three things here will save confusion later:
 
-Representation tells us what states can be described.
+- **raw configurations** — everything the representation can express. Sixteen.
+- **valid states** — those the constraints permit. We are about to find there are ten.
+- **reachable states** — the valid ones you can actually get to from the start.
 
-Constraints tell us which of those states are valid.
+These are not automatically the same. A problem can easily have valid states that are unreachable, marooned somewhere the operators cannot take you. For Farmer Jones they happen to coincide: all ten valid states are reachable from `(S,S,S,S)`. Worth knowing that this is a fact about this puzzle rather than a general rule.
 
-### Define the operators
+### Defining the operators
 
-There are four basic ways Farmer Jones can cross:
+There are four things the farmer can do:
 
 ```text
 Farmer-Takes-Self
@@ -566,322 +252,145 @@ Farmer-Takes-Goat
 Farmer-Takes-Cabbage
 ```
 
-But the name of an operator is not enough.
-
-An operator needs at least two ideas:
+A name is not a definition. Take one and write it out properly.
 
 ```text
-PRECONDITION
-+
-EFFECT
-```
-
-Take:
-
-```text
+OPERATOR
 Farmer-Takes-Goat
-```
 
-A useful informal definition is:
-
-```text
 PRECONDITION
-
-Farmer and Goat are on the same bank,
-and moving them does not create an unsafe state.
+Farmer and Goat are on the same bank.
 
 EFFECT
-
 Farmer and Goat move to the opposite bank.
-Wolf and Cabbage remain where they are.
+Wolf and Cabbage stay where they are.
+
+SAFETY CONSTRAINT
+The resulting configuration must not leave
+Wolf + Goat, or Goat + Cabbage, without the Farmer.
 ```
 
-So:
+Notice that these three do genuinely different jobs, and this is where the distinction from the previous section earns its keep.
 
-```text
-(S, S, S, S)
-```
+The **precondition** is about whether the action makes sense. In `(S,N,S,S)` the farmer is south and the wolf is north, so `Farmer-Takes-Wolf` cannot be applied — not because it leads somewhere bad, but because there is no wolf to take. This is not a poor move. It is not a move.
 
-can become:
+The **effect** says what changes, and just as importantly what does not. The wolf and cabbage staying put is part of the definition.
 
-```text
-(N, S, N, S)
-```
+The **safety constraint** is about the situation that results. It does not care which operator produced it.
 
-by applying:
-
-```text
-Farmer-Takes-Goat
-```
-
-### Why the precondition matters
-
-Consider:
-
-```text
-(S, N, S, S)
-```
-
-Farmer is south.
-
-Wolf is north.
-
-The operator:
-
-```text
-Farmer-Takes-Wolf
-```
-
-cannot be applied because the farmer and wolf are not on the same bank.
-
-This is not a bad solution.
-
-It is an **illegal action**.
-
-That distinction matters.
-
-Search should consider legal possibilities, not every transformation we can imagine.
+An operator is usable when its precondition holds *and* its effect lands somewhere the constraints allow. Two separate tests, applied at two different moments.
 
 ### Safe and unsafe states
 
-Now consider:
+Apply `Farmer-Takes-Wolf` to `(S,S,S,S)` and you get `(N,N,S,S)`. The precondition was satisfied — farmer and wolf were both south. But look at what it produced: the goat and the cabbage alone on the south bank.
+
+![Safe and unsafe Farmer Jones states](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-02/farmer-jones-safe-unsafe.svg)
+
+<sub><em>Figure 5. Three arrangements. A conflicting pair is permitted when the farmer is present, and forbidden when he is not. Diagram created for this Wiki; no external image licence is used.</em></sub>
+
+The rule stated precisely:
+
+> If the farmer is not on a bank, then on that bank the wolf may not be with the goat, and the goat may not be with the cabbage.
+
+Note that a conflicting pair is not forbidden in itself — the top panel of Figure 5 has the goat and cabbage side by side quite legally, because the farmer is standing there.
+
+### Ten states, not sixteen
+
+Applying that constraint to all sixteen tuples leaves ten:
 
 ```text
-(N, N, S, S)
+(S,S,S,S)   (N,S,N,S)
+(S,S,S,N)   (N,S,N,N)
+(S,S,N,S)   (N,N,S,N)
+(S,N,S,S)   (N,N,N,S)
+(S,N,S,N)   (N,N,N,N)
 ```
 
-The farmer and wolf are north.
+Six configurations were expressible and forbidden. The problem is no longer "search every arrangement of four objects" but "search the ten the constraints allow", and we have not yet done any searching to achieve that reduction — it fell out of the representation.
 
-The goat and cabbage are south.
+### Building the graph, rather than being handed one
 
-The goat is therefore alone with the cabbage.
+Before looking at the finished picture, work out one piece of it.
 
-Unsafe.
+Take the state `(S,S,N,S)` — farmer, wolf and cabbage south, goat already north.
 
-Now consider:
+> **Which of the four operators can actually be applied here, and which of the results are safe?**
+
+Work through them one at a time. Check the precondition first, then check the state the effect produces.
+
+<br>
+
+Working through it: `Farmer-Takes-Self` applies and gives `(N,S,N,S)`, which is safe. `Farmer-Takes-Wolf` applies, since both are south, and gives `(N,N,N,S)` — safe, because the farmer is with the wolf and goat. `Farmer-Takes-Cabbage` applies and gives `(N,S,N,N)`, safe for the same reason. And `Farmer-Takes-Goat` fails its precondition outright: the goat is north and the farmer is south.
+
+So `(S,S,N,S)` has exactly three legal transitions. Do that for every state and the graph builds itself.
+
+### The complete state space
+
+![The complete safe state space for Farmer Jones](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-02/farmer-jones-state-space.svg)
+
+<sub><em>Figure 6. All ten safe states, with an edge wherever one legal crossing turns one state into another. The graph was constructed by applying every operator to every safe state and keeping the results the constraints permit. Diagram created for this Wiki from the CT319 problem definition; no external image licence is used.</em></sub>
+
+Every node is a safe state. Every edge is one legal crossing, labelled with who travels with the farmer. This is the **state space**, and it was not drawn by inspiration — it is the exhaustive result of the definitions above.
+
+A few things are now visible that were not visible in the story. The start state has only one legal move: the goat must go first, and the graph makes that unavoidable rather than clever. The middle of the graph splits into two symmetric routes and rejoins, which is why the puzzle has two distinct shortest solutions rather than one. And `(S,S,N,S)`, the state we just worked through, is the branch point where the two routes diverge.
+
+### A solution is a path
+
+![One solution path through the Farmer Jones state space](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-02/farmer-jones-solution-path.svg)
+
+<sub><em>Figure 7. One of the two seven-crossing solutions, numbered from the start state to the goal. The other runs through the lower branch and is exactly as good. Diagram created for this Wiki; no external image licence is used.</em></sub>
+
+In words: take the goat over, come back alone, take the wolf over, bring the goat back, take the cabbage over, return alone, take the goat over. Seven crossings.
+
+The sequence is not the thing worth remembering. What matters is that **a solution has become a path through a graph** — and that is a completely different kind of object from a story about a farmer. Paths can be counted, compared and looked for systematically. Stories cannot.
+
+### The algorithm sees structure, not story
+
+Look at what the machine now needs in order to work on this problem. Not what a wolf is. Not what a cabbage tastes like, or why anyone would leave one unattended. It needs:
 
 ```text
-(N, S, S, N)
+a start state
+a goal test
+the set of valid states
+the legal transitions between them
 ```
 
-The farmer and cabbage are north.
-
-The wolf and goat are south.
-
-Unsafe again.
-
-```mermaid
-flowchart LR
-    A["(N,N,S,S)"] --> A1["Goat + Cabbage alone"]
-    B["(N,S,S,N)"] --> B1["Wolf + Goat alone"]
-```
-
-<sub><em>Figure 4. Two unsafe Farmer Jones states. The tuple order is Farmer, Wolf, Goat, Cabbage. Diagram created for this Wiki from the CT319 example; no external image licence is used.</em></sub>
-
-The safety rule can be stated more precisely:
-
-> If the farmer is absent, the wolf may not share a bank with the goat, and the goat may not share a bank with the cabbage.
-
-### Not every tuple is a state we should search
-
-All 16 tuples are syntactically possible.
-
-Only 10 satisfy the safety constraint.
-
-The safe states are:
-
-```text
-(S,S,S,S)
-(S,S,S,N)
-(S,S,N,S)
-(S,N,S,S)
-(S,N,S,N)
-
-(N,S,N,S)
-(N,S,N,N)
-(N,N,S,N)
-(N,N,N,S)
-(N,N,N,N)
-```
-
-This is already a useful reduction.
-
-The problem is not:
-
-> search every imaginable arrangement of four things.
-
-It is:
-
-> search the safe state space produced by our representation and constraints.
-
-### From states to a graph
-
-Now comes the important shift.
-
-Treat every safe state as a **node**.
-
-Draw an **edge** when one legal operator can transform one state into another.
-
-The story becomes a graph.
-
-```mermaid
-graph LR
-    SSSS["SSSS"] ---|"Goat"| NSNS["NSNS"]
-
-    NSNS ---|"Self"| SSNS["SSNS"]
-    SSNS ---|"Wolf"| NNNS["NNNS"]
-    SSNS ---|"Cabbage"| NSNN["NSNN"]
-
-    NNNS ---|"Goat"| SNSS["SNSS"]
-    NSNN ---|"Goat"| SSSN["SSSN"]
-
-    SNSS ---|"Cabbage"| NNSN["NNSN"]
-    SSSN ---|"Wolf"| NNSN
-
-    NNSN ---|"Self"| SNSN["SNSN"]
-    SNSN ---|"Goat"| NNNN["NNNN"]
-```
-
-<sub><em>Figure 5. Complete safe state space for the Farmer Jones puzzle. Nodes use the order Farmer, Wolf, Goat, Cabbage; S and N denote the two river banks. An edge represents a legal crossing. Diagram created for this Wiki from the CT319 problem definition; no external image licence is used.</em></sub>
-
-This graph is the **state space**.
-
-The start node is:
-
-```text
-SSSS
-```
-
-The goal node is:
-
-```text
-NNNN
-```
-
-A solution is now a **path through the graph**.
-
-That is the point at which a human story becomes a search problem.
-
-### One valid solution
-
-One path is:
-
-```text
-(S,S,S,S)
-    ↓ Farmer takes Goat
-(N,S,N,S)
-    ↓ Farmer returns alone
-(S,S,N,S)
-    ↓ Farmer takes Wolf
-(N,N,N,S)
-    ↓ Farmer takes Goat back
-(S,N,S,S)
-    ↓ Farmer takes Cabbage
-(N,N,S,N)
-    ↓ Farmer returns alone
-(S,N,S,N)
-    ↓ Farmer takes Goat
-(N,N,N,N)
-```
-
-The solution has seven crossings.
-
-The important thing is not memorising this sequence.
-
-It is noticing what the formal representation has given us.
-
-We can now ask computational questions such as:
-
-- which states are reachable?
-- which moves are legal?
-- is the goal reachable?
-- are there several valid paths?
-- which state should be considered next?
-
-The first four questions are now well-defined.
-
-The final question is deliberately left open until Week 3.
-
-### The story has disappeared — and that is useful
-
-At this point, the machine does not need to know what a wolf is.
-
-It does not need to know what a cabbage tastes like.
-
-It does not need a concept of rivers.
-
-The relevant problem has become:
-
-```text
-start state
-+
-goal state
-+
-valid states
-+
-legal transitions
-```
-
-That abstraction is what makes general search algorithms possible.
-
-A search algorithm can operate on the graph without caring whether the nodes describe:
-
-- farmers
-- robot positions
-- puzzle pieces
-- game boards
-- routes
-- or something else entirely
+Everything that made this a story has been consumed by the representation, and what is left is structure.
 
 > [!IMPORTANT]
 > **The algorithm sees structure, not story.**
 >
-> The story matters when we design the representation.
->
-> Once the representation is correct, the same search machinery can potentially operate on many very different domains.
+> The story matters enormously while we are designing the representation — it is the only source of the constraints. Once the representation is built, the same machinery works on farmers, robots, timetables or game positions without knowing the difference.
 
----
+That indifference is not a limitation. It is precisely what makes general problem-solving methods possible.
 
 ### Why this matters this week
 
-Farmer Jones gives us the whole Week 2 idea in one example:
+Farmer Jones contains the entire Week 2 idea at a size you can hold in your head.
 
-**`REPRESENTATION`**  
-The story becomes `(Farmer, Wolf, Goat, Cabbage)`.
+**`REPRESENTATION`** turned a paragraph of English into `(Farmer, Wolf, Goat, Cabbage)`, and justified dropping the boat.
 
-**`TRANSITION`**  
-Operators define which legal state changes can occur.
+**`TRANSITION`** turned "he rows across with the goat" into an operator with a precondition, an effect and a constraint.
 
-**`SEARCH SPACE`**  
-Safe states and legal transitions form a graph.
+**`SEARCH SPACE`** turned ten safe states and their legal connections into a graph in which "solution" means something exact.
 
-The puzzle is no longer merely something a human can reason about.
-
-It is now something a machine **could search**.
-
-The maze makes that generalisation easier to see.
+The puzzle is no longer merely something a human can reason about. It is something a machine *could* search. Whether that shape is peculiar to river puzzles is the next question.
 
 ---
 
 ## [WK-02-03] A maze — The same idea in disguise
 
-A maze looks nothing like Farmer Jones.
+A maze has no wolf, no goat, no cabbage, no boat and no river. To a person it has nothing whatsoever in common with the last section.
 
-There is:
+Computationally it is nearly the same problem, and that is the point of putting it here.
 
-- no wolf
-- no goat
-- no cabbage
-- no boat
-- no river
+### The maze
 
-Yet computationally, the structure is extremely similar.
+![The CT319 Week 2 maze](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-02/maze-grid.svg)
 
-That is why a maze is useful here.
+<sub><em>Figure 8. The Week 2 maze: seven rows, nine columns, start at (0,0) and goal at (6,8). Every open cell is labelled with its (row, column) address. Diagram created for this Wiki; no external image licence is used.</em></sub>
 
-### Start with the picture
-
-Consider this small grid:
+The same maze written as text, which is the form the code will use:
 
 ```text
     0 1 2 3 4 5 6 7 8
@@ -895,361 +404,166 @@ Consider this small grid:
 6   . . . . . . . . G
 ```
 
-Legend:
-
 ```text
-S = start
-G = goal
-# = wall
-. = open cell
+S = start      # = wall
+G = goal       . = open cell
 ```
 
-The human sees a maze.
+A person looks at this and sees a route. What should the machine see?
 
-What should the machine see?
+### The maze is not the state
 
-### Represent the current state
+This is the distinction that causes the most trouble, so it is worth being blunt about it.
 
-If the only thing that matters is the agent's position, a state can be:
+The walls never move. The grid never changes size. The goal stays where it is. None of that is part of the current situation — it is part of the **problem definition**, fixed for the whole exercise.
+
+What actually changes as the agent moves is one thing: where the agent is. So the state is:
 
 ```text
 (row, column)
 ```
 
-So:
+and nothing else. Not the maze. Not the walls. Not the route taken so far. The start is `(0,0)`, the goal is `(6,8)`, and if the agent is at `(2,3)` then `(2,3)` is the complete state.
+
+> [!NOTE]
+> **The map is not the state.**
+>
+> Anything that cannot change during the problem belongs to the problem definition. The state records only what varies.
+
+We do not store the agent's colour, or how long it has been going, or which way it is facing — unless one of those would change what it can do next. That test again decides everything.
+
+### Actions and constraints
+
+Four actions, each a change in coordinates:
 
 ```text
-start = (0, 0)
-goal  = (6, 8)
+UP    = (-1, 0)        LEFT  = (0, -1)
+DOWN  = (+1, 0)        RIGHT = (0, +1)
 ```
 
-If the agent is currently here:
+An action proposes a transition. Whether it is legal is a separate question, and the constraints answer it: the destination must stay inside the grid, and must not be a wall.
 
-```text
-(2, 3)
-```
+![Legal neighbours of the state (2,3)](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-02/maze-neighbours.svg)
 
-that tuple is the complete state.
+<sub><em>Figure 9. From (2,3), all four move vectors are tried. Three land on open cells and become legal next states; DOWN reaches the wall at (3,3) and is discarded. Diagram created for this Wiki; no external image licence is used.</em></sub>
 
-We do not need to store:
-
-- what colour the agent is
-- how long it has been in the maze
-- which direction it is looking
-
-unless one of those details changes what actions are possible or what counts as a solution.
-
-Again, the representation follows the question.
-
-### Define the actions
-
-The available actions are:
-
-```text
-UP
-DOWN
-LEFT
-RIGHT
-```
-
-Each action proposes a transition.
-
-For example:
-
-```text
-(2, 3)
-   ↓ RIGHT
-(2, 4)
-```
-
-### Define the constraints
-
-A move is legal only if:
-
-1. the destination remains inside the grid
-2. the destination is not a wall
-
-So from:
-
-```text
-(0, 0)
-```
-
-we cannot move:
-
-```text
-LEFT
-```
-
-because that leaves the grid.
-
-We cannot move:
-
-```text
-DOWN
-```
-
-because `(1,0)` is a wall.
-
-We can move:
-
-```text
-RIGHT
-```
-
-to `(0,1)`.
-
-The maze image has now become the same ingredients we used for Farmer Jones:
-
-```text
-STATE
-START
-GOAL
-ACTIONS
-CONSTRAINTS
-TRANSITIONS
-```
+From `(0,0)` the arithmetic is even starker. `UP` and `LEFT` leave the grid, `DOWN` hits the wall at `(1,0)`, and only `RIGHT` survives. The start state has exactly one legal move — just as `(S,S,S,S)` did.
 
 ### The same computational shape
 
-Farmer Jones:
+Set the two problems side by side:
 
-```text
-state
-    = locations of Farmer, Wolf, Goat, Cabbage
+| | Farmer Jones | Maze |
+| --- | --- | --- |
+| **State** | `(Farmer, Wolf, Goat, Cabbage)` | `(row, column)` |
+| **Start** | `(S,S,S,S)` | `(0,0)` |
+| **Goal** | `(N,N,N,N)` | `(6,8)` |
+| **Actions** | four river crossings | `UP` `DOWN` `LEFT` `RIGHT` |
+| **Constraints** | no unattended conflicting pair | stay on the grid, avoid walls |
+| **Transition** | a crossing whose result is safe | a move onto an open cell |
 
-start
-    = (S,S,S,S)
+The left-hand column is a folk puzzle. The right-hand column is a grid. The rows are the same rows.
 
-goal
-    = (N,N,N,N)
+That is why representation is worth this much attention: it is the step that makes two unrelated-looking problems into instances of the same thing. Every open cell is a state, every legal move between neighbouring cells is an edge, and the picture of the maze is simply a convenient way of displaying a graph we never had to draw.
 
-actions
-    = legal river crossings
+### When position is not enough
 
-constraints
-    = unsafe combinations cannot occur
-```
+Now break it deliberately. Suppose the maze contains a locked door and a key somewhere else.
 
-Maze:
+Is `(row, column)` still sufficient? Stand at `(4,3)`, immediately above the door at `(5,3)`.
 
-```text
-state
-    = current grid coordinate
+![The same cell, two different states](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-02/maze-has-key.svg)
 
-start
-    = (0,0)
+<sub><em>Figure 10. The agent occupies (4,3) in both panels. Without the key, DOWN is not a legal move; with it, DOWN is legal. Identical positions, different legal actions. Diagram created for this Wiki; no external image licence is used.</em></sub>
 
-goal
-    = (6,8)
-
-actions
-    = UP, DOWN, LEFT, RIGHT
-
-constraints
-    = no walls, no leaving the grid
-```
-
-The stories are completely different.
-
-The computational structure is not.
-
-```mermaid
-flowchart TB
-    F["Farmer Jones story"] --> FS["states + legal transitions"]
-    M["Maze picture"] --> MS["states + legal transitions"]
-    FS --> G["State-space graph"]
-    MS --> G
-```
-
-<sub><em>Figure 6. Two very different problem domains reduced to the same state-space structure. Diagram created for this Wiki; no external image licence is used.</em></sub>
-
-### Where is the graph in the maze?
-
-We do not need to draw every grid cell as a graph node to use the graph interpretation.
-
-Every open cell is a state.
-
-Every legal move between neighbouring open cells is an edge.
-
-So this:
-
-```text
-. . .
-  #
-. . .
-```
-
-can be interpreted as a small graph of reachable positions.
-
-The picture is simply a convenient way of displaying that graph.
-
-### A subtle point: the maze itself is not the state
-
-For our simple maze, the walls never move.
-
-So the map is part of the **problem definition**, not part of the current state.
-
-The current state only needs to tell us:
-
-```text
-where is the agent now?
-```
-
-But change the problem and the state may need to become richer.
-
-Suppose the maze contains a locked door and a key.
-
-Now:
-
-```text
-(row, column)
-```
-
-may not be enough.
-
-We might need:
+The position is the same in both panels. The legal moves are not. So `(row, column)` can no longer tell the machine what can happen next, and by the test we have been using all week, these must be two different states:
 
 ```text
 (row, column, has_key)
 ```
 
-because arriving at the same cell **with** the key and **without** the key can produce different future actions.
+> [!IMPORTANT]
+> **If two situations allow different things to happen next, they are not the same state.**
+>
+> Adding a variable to the tuple is the consequence, not the insight. The insight is noticing that the old representation could no longer answer the question we needed it to answer.
 
-That gives us a useful test:
+There is a cost. With position alone there is at most one state per open cell. Add `has_key` and many cells now correspond to two distinct states — the same place, before and after finding the key. Richer representations describe more, and they also produce more situations to distinguish between. That trade-off never really goes away.
 
-> If two situations allow different actions or lead to different outcomes, should they really be represented as the same state?
+### This maze is staying with us
 
-Often, the answer is no.
+The maze is not a disposable example. We will keep this exact problem and change what the machine does with it.
 
-### Representation changes the size of the search space
+- **This week** — what is a state, which moves are legal, and what states can come next?
+- **Next** — when several next states are legal, how should the machine choose between them?
+- **Later** — can extra information help guide that choice?
 
-With only position:
-
-```text
-state = (row, column)
-```
-
-there is at most one state per open cell.
-
-Add:
-
-```text
-has_key = True / False
-```
-
-and many positions can now correspond to two distinct states.
-
-Add:
-
-```text
-battery_level
-```
-
-and the number grows again.
-
-This is one reason good representation matters.
-
-More detail may make the model more accurate.
-
-It can also make the state space much larger.
-
-### This maze is going to stay with us
-
-The maze is not a one-week example.
-
-We will keep the same problem and change what the machine does with it.
-
-**Week 2**
-
-```text
-What is a state?
-What is legal?
-What states can come next?
-```
-
-**Week 3**
-
-```text
-Which state should be explored first?
-
-BFS versus DFS
-```
-
-**Week 4**
-
-```text
-What if the machine has a hint about
-which states look closer to the goal?
-```
-
-Keeping the problem fixed lets us see what changes when the **search method** changes.
-
----
+Holding the problem fixed is what will let us see clearly what changes.
 
 ### Why this matters this week
 
-Farmer Jones and the maze demonstrate why state-space methods are general.
+Farmer Jones alone might suggest that state-space thinking is a trick for puzzles. The maze shows it is not.
 
-The search algorithm does not need a special concept of:
+The machinery never needed a concept of a wolf, and it does not need a concept of a wall. It needs a problem that can supply a current state, the legal states that may follow it, and a way to recognise the goal.
 
-```text
-wolf
-cabbage
-river
-wall
-```
-
-It needs a problem that can provide:
-
-```text
-current state
-legal next states
-goal test
-```
-
-Once we have those pieces, the problem is searchable.
-
-Now we can build exactly that interface in code.
+Anything able to provide those three things is searchable. So let us build exactly that, in code, and see how far it gets us.
 
 ---
 
 ## [WK-02-04] Build a searchable problem — But do not solve it yet
 
-The aim of the Week 2 build is deliberately modest.
+The aim of the build is deliberately modest, and its limitation is the lesson.
 
-We are **not** building a path-finding algorithm.
+We are not writing something that finds a route. We are writing the thing a route-finder would need, and then stopping — one decision short — so that the missing piece becomes visible rather than theoretical.
 
-We are building a problem representation that a path-finding algorithm could use later.
-
-By the end, the program should be able to answer:
+By the end, the program can answer:
 
 ```text
 Where am I?
 Where is the goal?
 Which moves are legal from here?
 What state does each legal move produce?
-Have I reached the goal?
+Have I finished?
 ```
 
-It should **not** answer:
+And it will have no opinion whatever on:
 
 ```text
-Which possible state should I explore first?
+Which of these legal states should I look at first?
 ```
 
-That missing decision is Week 3.
+### The shape of the program
 
-### Step 1 · Represent the maze
+The code splits into two parts, and keeping them apart is a genuine design decision rather than tidiness.
 
-Use the same maze from the previous section.
+```mermaid
+flowchart TB
+    subgraph PROB["PROBLEM DEFINITION — reused in later weeks"]
+        A["ROWS, COLS, START,<br/>GOAL, WALLS, MOVES"]
+        B["is_legal(state)"]
+        C["neighbours(state)"]
+        D["is_goal(state)"]
+    end
+    subgraph CTRL["WEEK 2 CONTROLLER — temporary"]
+        E["render(state)"]
+        F["show legal options"]
+        G["human chooses one"]
+    end
+    C --> F
+    G --> C
+```
+
+<sub><em>Figure 11. The problem definition describes what is true and what is legal. The controller is a placeholder for a decision the machine cannot yet make. Diagram created for this Wiki; no external image licence is used.</em></sub>
+
+📦 [**`ct319_maze.py`**](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/scripts/week-02/ct319_maze.py) — the complete Week 2 program. Python standard library only; nothing to install.
+
+### The problem definition
+
+The maze becomes data. The picture stops being necessary.
 
 ```python
-ROWS = 7
-COLS = 9
-
+ROWS, COLS = 7, 9
 START = (0, 0)
-GOAL = (6, 8)
+GOAL  = (6, 8)
 
 WALLS = {
     (0, 2),
@@ -1261,495 +575,157 @@ WALLS = {
 }
 ```
 
-The maze is now data.
+`WALLS` is the clearest example of the earlier point: it is defined once, never modified, and never appears in a state.
 
-The picture is no longer essential.
-
-### Step 2 · Define the actions
+The actions are pure coordinate arithmetic, and say nothing about legality:
 
 ```python
 MOVES = {
     "UP":    (-1, 0),
-    "DOWN":  (1, 0),
+    "DOWN":  (+1, 0),
     "LEFT":  (0, -1),
-    "RIGHT": (0, 1),
+    "RIGHT": (0, +1),
 }
 ```
 
-Each move describes a change in coordinates.
-
-It does not yet say whether the move is legal.
-
-### Step 3 · Test whether a state is legal
+The constraints get their own function, which is the whole of what "legal state" means here:
 
 ```python
 def is_legal(state):
     row, col = state
-
-    inside_grid = (
-        0 <= row < ROWS
-        and 0 <= col < COLS
-    )
-
+    inside_grid = 0 <= row < ROWS and 0 <= col < COLS
     return inside_grid and state not in WALLS
 ```
 
-This function contains two of the maze constraints:
-
-```text
-stay inside the grid
-do not enter a wall
-```
-
-### Step 4 · Generate possible next states
+And then the important one:
 
 ```python
 def neighbours(state):
     row, col = state
     result = []
 
-    for action, (dr, dc) in MOVES.items():
-        next_state = (row + dr, col + dc)
-
-        if is_legal(next_state):
-            result.append((action, next_state))
+    for action, (d_row, d_col) in MOVES.items():
+        candidate = (row + d_row, col + d_col)
+        if is_legal(candidate):
+            result.append((action, candidate))
 
     return result
 ```
 
-This function is the important interface.
-
-Give it:
-
-```text
-a state
-```
-
-and it returns:
-
-```text
-the legal transitions from that state
-```
-
-For example:
+This is the centre of Week 2. Give it a state, and it returns every legal state that can follow, each labelled with the action that gets there. It is Figure 9 expressed as six lines of Python:
 
 ```python
-print(neighbours((2, 3)))
+>>> neighbours((2, 3))
+[('UP', (1, 3)), ('LEFT', (2, 2)), ('RIGHT', (2, 4))]
 ```
 
-might produce:
+Three options come back. The function has produced no ranking, no preference and no suggestion. It reports what is possible and stops.
 
-```text
-[
-    ('UP', (1, 3)),
-    ('LEFT', (2, 2)),
-    ('RIGHT', (2, 4))
-]
-```
-
-The function does not tell us which one is best.
-
-It only tells us what is possible.
-
-### Step 5 · Define the goal test
+Finally the goal test:
 
 ```python
 def is_goal(state):
     return state == GOAL
 ```
 
-Now the problem has:
+That completes the problem: a start, a goal test, a set of actions, the constraints that filter them, and a transition function. Every ingredient the Farmer Jones graph had.
 
-```text
-START
-GOAL
-ACTIONS
-CONSTRAINTS
-TRANSITIONS
-GOAL TEST
-```
-
-That is enough structure for a search algorithm.
-
-But we are still missing the search algorithm itself.
-
-### Step 6 · Render the current state
-
-A tiny renderer makes the representation visible.
-
-```python
-def render(state):
-    for row in range(ROWS):
-        line = []
-
-        for col in range(COLS):
-            cell = (row, col)
-
-            if cell == state:
-                line.append("@")
-            elif cell == GOAL:
-                line.append("G")
-            elif cell in WALLS:
-                line.append("#")
-            else:
-                line.append(".")
-
-        print(" ".join(line))
-```
-
-Use:
-
-```text
-@ = current state
-G = goal
-# = wall
-. = open cell
-```
-
-The machine's internal state is still only:
-
-```text
-(row, column)
-```
-
-The renderer simply turns it into something humans can inspect.
-
-### Step 7 · Let a human choose the transitions
-
-This is where we deliberately **do not** automate the search.
+### The controller, and the decision it stands in for
 
 ```python
 def play():
     state = START
 
     while not is_goal(state):
-        print()
         render(state)
-        print()
-
         options = neighbours(state)
 
         for action, next_state in options:
-            print(f"{action:5} -> {next_state}")
+            print(f"  {action:5} -> {next_state}")
 
         choice = input("\nMove: ").strip().upper()
+        legal_choices = dict(options)
 
-        valid_moves = dict(options)
-
-        if choice not in valid_moves:
-            print("That move is not legal.")
+        if choice not in legal_choices:
+            print("That move is not legal from here.")
             continue
 
-        state = valid_moves[choice]
-
-    print()
-    render(state)
-    print("\nGoal reached.")
+        state = legal_choices[choice]
 ```
 
-Then:
+Run it and the division of labour is unmistakable.
 
-```python
-play()
-```
+The **program** supplies the representation, the constraints, the legal next states and the goal test. The **human** supplies one thing: which of the offered states to move to.
 
-Now we have a complete manual problem-solving system.
+That single `input()` call is where a search strategy will eventually go. Right now a person is standing in for it, which is a perfectly honest description of where Week 2 ends.
 
-The **computer** supplies:
+### Change the problem, or change the representation?
 
-```text
-representation
-constraints
-legal next states
-goal test
-```
+These sound similar and are not, and telling them apart is a good test of whether the section has landed.
 
-The **human** supplies:
+**Changing the problem instance.** Move a wall, put the goal somewhere else, make the grid larger, block another cell. Then ask: *is `(row, column)` still enough to say what can happen next?*
 
-```text
-which legal state to choose next
-```
+Yes, every time. A bigger maze has more states, and a different goal makes `is_goal` return true somewhere else, but the *kind* of thing a state is has not changed. Only the data changed — `WALLS`, `GOAL`, `ROWS`, `COLS` — and `neighbours` did not need a single edit.
 
-That division is exactly what we want at the end of Week 2.
+**Changing the representation.** Now add the key and the locked door. Ask the same question: *is `(row, column)` still enough?*
 
-```mermaid
-flowchart LR
-    S["Current state"] --> N["Generate legal next states"]
-    N --> H["Human chooses one"]
-    H --> S2["New state"]
-    S2 --> G{"Goal?"}
-    G -->|"No"| N
-    G -->|"Yes"| DONE["Stop"]
-```
-
-<sub><em>Figure 7. Week 2 stops with the human selecting between legal successor states. In Week 3, the human choice will be replaced by explicit search strategies. Diagram created for this Wiki; no external image licence is used.</em></sub>
-
-### What have we actually built?
-
-We have built something more important than it may first appear.
-
-The program can now describe a **search problem**.
-
-It has a computational representation of:
-
-- the state
-- the initial state
-- the goal
-- the available actions
-- the constraints
-- the transition function
-- the goal test
-
-If a later algorithm asks:
-
-```text
-What can I do from this state?
-```
-
-the Week 2 code already knows how to answer.
-
-### What have we deliberately not built?
-
-There is no:
-
-```text
-BFS
-DFS
-queue
-stack
-heuristic
-```
-
-There is not even a rule saying which neighbour should be preferred.
-
-That omission is deliberate.
-
-Look at:
-
-```python
-options = neighbours(state)
-```
-
-Suppose it returns:
-
-```text
-UP    -> (1, 3)
-LEFT  -> (2, 2)
-RIGHT -> (2, 4)
-```
-
-The problem representation says:
-
-> these three choices are legal.
-
-It does **not** say:
-
-> choose RIGHT.
-
-That is a separate problem.
-
-### A useful software-design point
-
-This separation is useful beyond teaching.
-
-The maze representation should not care whether it is eventually searched using:
-
-- breadth-first search
-- depth-first search
-- a heuristic method
-- or a human pressing keys
-
-The problem definition and the search strategy can be separate pieces of software.
-
-That means the same Week 2 maze can survive into later weeks.
-
-Week 3 can replace:
-
-```python
-choice = input(...)
-```
-
-with explicit frontier-management strategies.
-
-Week 4 can reuse the same states again and add information about which states appear closer to the goal.
-
-The problem stays the same.
-
-The strategy changes.
-
-### Try changing the representation
-
-Before adding any search algorithm, make one structural modification.
-
-For example:
-
-- move a wall
-- change the goal
-- enlarge the maze
-- add another blocked cell
-
-Then ask:
-
-> Which parts of the code changed?
-
-The answer should mostly be the **problem data**, not the machinery that generates neighbours.
-
-That is evidence that the representation has been separated reasonably well from the operations performed on it.
-
-### A more interesting extension · add a key
-
-If we later add:
-
-```text
-K = key
-D = locked door
-```
-
-the state probably cannot remain:
-
-```text
-(row, column)
-```
-
-because:
-
-```text
-standing beside the door without the key
-```
-
-and:
-
-```text
-standing beside the door with the key
-```
-
-lead to different legal actions.
-
-The representation may need to become:
+No. As Figure 10 showed, the same position now permits different moves depending on something position does not record. The state itself has to change shape:
 
 ```text
 (row, column, has_key)
 ```
 
-This is an excellent test of whether we understand the state rather than merely the picture.
+and `is_legal`, `neighbours` and `is_goal` all have to be rewritten to handle a three-part state.
+
+That is the real distinction. Editing the data is routine. Editing what a state *is* changes the problem's structure, and everything built on top of it.
 
 > [!NOTE]
-> **Do not add the key during the first build unless the basic representation is already clear.**
->
-> It is an extension for probing the concept, not a reason to make the starter example complicated.
-
----
+> Try the instance changes first, and only reach for the key once the basic representation is completely clear. The key is a probe for testing understanding, not a way to make the starting example more elaborate.
 
 ### Why this matters this week
 
-The build makes one distinction concrete:
+The build makes one boundary concrete: **a problem representation is not a solving strategy.**
 
-> **a problem representation is not a search strategy.**
+Our program can enumerate every legal state that could come next, from any state, correctly, every time. It cannot decide which of them deserves attention, and nothing in it is even shaped like an opinion on the matter.
 
-Our program can tell us every legal state that can come next.
+So Week 2 closes exactly where it should:
 
-It cannot yet decide which one deserves attention first.
+**`REPRESENTATION`** — the maze exists as data, and a state is `(row, column)`
 
-So we have reached the exact boundary we wanted for Week 2:
+**`TRANSITION`** — `neighbours(state)` generates the legal next states
 
-**`REPRESENTATION`**  
-the maze exists as data
+**`SEARCH SPACE`** — repeated transitions define everywhere the agent could reach
 
-**`TRANSITION`**  
-`neighbours(state)` generates legal next states
-
-**`SEARCH SPACE`**  
-repeated transitions define all of the positions the agent could potentially reach
-
-The missing piece is no longer vague.
-
-It is visible in one line of the program:
+And the missing piece is no longer an abstraction. It is one line:
 
 ```python
 choice = input("\nMove: ")
 ```
 
-Right now, a human chooses.
-
-Next week, the machine will.
-
----
-
-## The three ideas, as a reference
-
-All four sections have been building the same structure.
-
-**`REPRESENTATION`**
-
-What information about the problem is present in a state?
-
-Farmer Jones uses:
-
-```text
-(Farmer, Wolf, Goat, Cabbage)
-```
-
-The maze uses:
-
-```text
-(row, column)
-```
-
-**`TRANSITION`**
-
-Which legal action can turn one state into another?
-
-Farmer Jones uses river-crossing operators.
-
-The maze uses:
-
-```text
-UP
-DOWN
-LEFT
-RIGHT
-```
-
-**`SEARCH SPACE`**
-
-What possibilities exist when those legal transitions are connected together?
-
-For Farmer Jones we drew the graph explicitly.
-
-For the maze, every open cell and legal move implicitly creates the same kind of graph.
-
-> [!IMPORTANT]
-> **Week 2 is not about finding the cleverest path.**
->
-> It is about constructing a problem in which the idea of a path is computationally meaningful.
-
 ---
 
 ## Before Week 3
 
-Our Week 2 program now reaches a point like this:
+Our program now reaches this point and halts:
 
 ```text
 Current state: (2, 3)
 
 Legal next states:
-
-UP    -> (1, 3)
-LEFT  -> (2, 2)
-RIGHT -> (2, 4)
+  UP    -> (1, 3)
+  LEFT  -> (2, 2)
+  RIGHT -> (2, 4)
 ```
 
-The problem representation has done its job.
+The representation has done everything asked of it. The states exist, the constraints have been applied, the legal transitions have been generated, and the goal test is ready.
 
-But the machine still has no basis for deciding which legal option to explore.
+> **We now know which states exist and which moves are legal.**
+>
+> **But if several next states are possible, which one should the machine explore first?**
 
-So the Week 3 question is:
+Nothing on this page answers that. Notice that the question is not about the maze, or about Farmer Jones — both would pose it equally. It is a question about what to do with a state space once you have one.
 
-> **If the machine has no hint about which direction is better, which state should it try first?**
-
-That is where **blind search** begins.
-
-We will run **breadth-first search and depth-first search on the same maze** and watch how two simple choices about exploration produce very different behaviour.
+That is where Week 3 begins.
 
 ---
 
@@ -1757,51 +733,44 @@ We will run **breadth-first search and depth-first search on the same maze** and
 
 If you can answer these without reopening the page, you have the core of Week 2.
 
-1. **[WK-02-01]** Why is the real-world problem not the same thing as its computational representation?
-2. What information must usually be defined before a problem can be searched?
-3. **[WK-02-02]** Why is `(S,S,S,S)` a useful representation of the Farmer Jones start state?
-4. What is the difference between an **operator**, its **precondition**, and its **effect**?
-5. Why are some of the 16 possible Farmer Jones tuples excluded from the searchable state space?
-6. What does an edge mean in the Farmer Jones state-space graph?
-7. **[WK-02-03]** Why can Farmer Jones and a maze be treated as the same kind of computational problem?
-8. Why might adding a key to a maze force us to change the state from `(row, column)` to `(row, column, has_key)`?
-9. **[WK-02-04]** What does `neighbours(state)` provide — and what decision does it deliberately not make?
-10. What exactly is missing at the end of Week 2 that Week 3 will supply?
+1. **[WK-02-01]** Why is a real-world problem not the same thing as its computational representation?
+2. Why can changing the goal change which information is relevant, when the physical situation has not changed at all?
+3. **[WK-02-02]** Why does the Farmer Jones state contain no boat, and what does that tell us about the word *complete*?
+4. What is the difference between an operator's **precondition**, its **effect**, and a **constraint** on the problem?
+5. Why are only 10 of the 16 possible Farmer Jones configurations safe — and why is 16 a fact about the notation rather than about the puzzle?
+6. What does a single edge represent in the Farmer Jones state-space graph?
+7. **[WK-02-03]** Why can a river-crossing puzzle and a maze be treated as the same kind of computational problem? Why are the maze's walls not part of the state?
+8. **[WK-02-04]** What does `neighbours(state)` provide, and which decision does it deliberately not make?
 
 ---
 
-## Sources and development notes
+## Sources and licensing notes
 
 ### CT319 source material
 
-The Week 2 representation terminology and Farmer Jones example are aligned with the existing CT319 *Introduction to AI* lecture material on Canvas, particularly its sections on:
+The representation terminology and the Farmer Jones example follow the existing CT319 *Introduction to AI* lecture material on Canvas, in particular its treatment of:
 
 - intelligent problem solving
-- problem representation and reasoning
-- properties of a useful representation
-- states and operators
-- Farmer Jones / river crossing
-- safe and unsafe states
-- state-space search
+- problem representation, and relevant versus irrelevant information
+- concise and complete representations
+- states, start states and goal states
+- operators
+- Farmer Jones, and safe versus unsafe states
+- state-space representation
 
-The Wiki develops only the parts we want to highlight in the live class rather than reproducing the whole formal lecture.
+This page develops the parts we spend time on in class rather than reproducing the formal lecture. The slides remain the authoritative statement of the module content.
 
-### Diagrams
+### Figures
 
-Figures 1–7 are diagrams **created for this Wiki**. They use no external image licence.
+- Figures 1–11 were **created for this Wiki**. They use no external image licence.
+- The Farmer Jones state space in Figures 6 and 7 was derived by applying the operator definitions and safety constraints to all 16 configurations, rather than copied from the Canvas slides. It was checked programmatically: 16 raw configurations, 10 safe, all 10 reachable from `(S,S,S,S)`, 10 legal transitions, and a shortest solution of 7 crossings.
+- The maze figures are generated from the same `WALLS` set used by the Week 2 program, so the diagrams and the code cannot drift apart.
 
-The Farmer Jones state-space diagram is reconstructed from the problem definition and legal state transitions rather than copied from the Canvas slides.
+No external images, videos or interactives are used on this page. Available river-crossing videos and puzzle applets were reviewed and rejected: they either simply reveal the seven-move solution, which removes the part students should do themselves, or they move directly into search strategies that belong to later weeks.
 
-### Week 2 build
+### Software
 
-The maze and Python example are **CT319 teaching artefacts created for this Wiki**.
-
-The maze is deliberately intended to survive into:
-
-- **Week 3** — BFS versus DFS
-- **Week 4** — heuristic guidance
-
-The code stops before any search strategy is implemented.
+- 📦 [**`ct319_maze.py`**](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/scripts/week-02/ct319_maze.py) — written for this module; Python standard library only. The problem definition and the Week 2 controller are separated inside the file so the problem can be reused unchanged in later weeks.
 
 ---
 
