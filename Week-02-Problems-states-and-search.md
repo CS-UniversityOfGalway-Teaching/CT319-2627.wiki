@@ -98,15 +98,11 @@ flowchart LR
 
 A good representation is doing several jobs at once, and they pull against each other.
 
-It should make the important objects and relationships **explicit** — in the Galway problem, that the journey has a start, an end and a departure time, rather than leaving those buried in prose.
-
-It should **suppress irrelevant detail**, so the breakfast and the phone battery never reach the machine at all.
-
-It should **expose the constraints**, because a problem is defined as much by what is forbidden as by what is possible. A €30 budget is not a decoration on the problem; it is part of its shape.
-
-It should stay **concise** enough to work with. A representation that records every fact about tomorrow morning is faithful and useless.
-
-And it must remain **complete** enough for the task. If we discard departure times and then ask whether we can arrive by 11:00, the question is no longer answerable from what we kept.
+- **Make the important objects and relationships explicit** — in the Galway problem, that the journey has a start, an end and a departure time, rather than leaving those buried in prose.
+- **Suppress irrelevant detail**, so the breakfast and the phone battery never reach the machine at all.
+- **Expose the constraints**, because a problem is defined as much by what is forbidden as by what is possible. A €30 budget is not a decoration on the problem; it is part of its shape.
+- **Stay concise** enough to work with. A representation that records every fact about tomorrow morning is faithful and useless.
+- **Stay complete** enough for the task. If we discard departure times and then ask whether we can arrive by 11:00, the question is no longer answerable from what we kept.
 
 The last two are in direct tension, and resolving that tension sensibly is the skill. Keep too much and the problem becomes unwieldy; keep too little and correct answers become unreachable.
 
@@ -320,7 +316,12 @@ Work through them one at a time. Check the precondition first, then check the st
 
 <br>
 
-Working through it: `Farmer-Takes-Self` applies and gives `(N,S,N,S)`, which is safe. `Farmer-Takes-Wolf` applies, since both are south, and gives `(N,N,N,S)` — safe, because the farmer is with the wolf and goat. `Farmer-Takes-Cabbage` applies and gives `(N,S,N,N)`, safe for the same reason. And `Farmer-Takes-Goat` fails its precondition outright: the goat is north and the farmer is south.
+Working through them one at a time:
+
+- **`Farmer-Takes-Self`** — precondition always holds. Gives `(N,S,N,S)`, which is safe.
+- **`Farmer-Takes-Wolf`** — precondition holds, both are south. Gives `(N,N,N,S)`, safe, because the farmer is with the wolf and goat.
+- **`Farmer-Takes-Cabbage`** — precondition holds. Gives `(N,S,N,N)`, safe for the same reason.
+- **`Farmer-Takes-Goat`** — fails its precondition outright. The goat is north and the farmer is south, so there is no goat to take.
 
 So `(S,S,N,S)` has exactly three legal transitions. Do that for every state and the graph builds itself.
 
@@ -332,7 +333,11 @@ So `(S,S,N,S)` has exactly three legal transitions. Do that for every state and 
 
 Every node is a safe state. Every edge is one legal crossing, labelled with who travels with the farmer. This is the **state space**, and it was not drawn by inspiration — it is the exhaustive result of the definitions above.
 
-A few things are now visible that were not visible in the story. The start state has only one legal move: the goat must go first, and the graph makes that unavoidable rather than clever. The middle of the graph splits into two symmetric routes and rejoins, which is why the puzzle has two distinct shortest solutions rather than one. And `(S,S,N,S)`, the state we just worked through, is the branch point where the two routes diverge.
+Three things are now visible that were not visible in the story:
+
+- **The start state has only one legal move.** The goat must go first — and the graph makes that unavoidable rather than clever.
+- **The middle splits into two symmetric routes and rejoins**, which is why the puzzle has two distinct shortest solutions rather than one.
+- **`(S,S,N,S)` is the branch point** where those two routes diverge. That is the state we just worked through by hand.
 
 ### A solution is a path
 
@@ -503,7 +508,11 @@ Holding the problem fixed is what will let us see clearly what changes.
 
 Farmer Jones alone might suggest that state-space thinking is a trick for puzzles. The maze shows it is not.
 
-The machinery never needed a concept of a wolf, and it does not need a concept of a wall. It needs a problem that can supply a current state, the legal states that may follow it, and a way to recognise the goal.
+The machinery never needed a concept of a wolf, and it does not need a concept of a wall. It needs a problem that can supply just three things:
+
+- a current state
+- the legal states that may follow it
+- a way to recognise the goal
 
 Anything able to provide those three things is searchable. So let us build exactly that, in code, and see how far it gets us.
 
@@ -766,7 +775,10 @@ This page develops the parts we spend time on in class rather than reproducing t
 - The Farmer Jones state space in Figures 6 and 7 was derived by applying the operator definitions and safety constraints to all 16 configurations, rather than copied from the Canvas slides. It was checked programmatically: 16 raw configurations, 10 safe, all 10 reachable from `(S,S,S,S)`, 10 legal transitions, and a shortest solution of 7 crossings.
 - The maze figures are generated from the same `WALLS` set used by the Week 2 program, so the diagrams and the code cannot drift apart.
 
-No external images, videos or interactives are used on this page. Available river-crossing videos and puzzle applets were reviewed and rejected: they either simply reveal the seven-move solution, which removes the part students should do themselves, or they move directly into search strategies that belong to later weeks.
+No external images, videos or interactives are used on this page. Available river-crossing videos and puzzle applets were reviewed and rejected on two grounds:
+
+- they simply reveal the seven-move solution, which removes the part students should work through themselves, or
+- they move directly into search strategies that belong to later weeks.
 
 ### Software
 
