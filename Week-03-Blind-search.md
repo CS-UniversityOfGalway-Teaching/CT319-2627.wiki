@@ -53,13 +53,10 @@ Three ideas carry the page:
 * **`STRATEGY`** — the rule that decides which frontier entry is expanded next
 * **`TRADE-OFF`** — what that rule buys us, and what it costs
 
-The maze does not change this week.
-
-The start does not change.
-
-The goal does not change.
-
-`neighbours(state)` does not change.
+- The maze does not change this week.
+- The start does not change.
+- The goal does not change.
+- `neighbours(state)` does not change.
 
 Only the rule for handling unexplored possibilities changes.
 
@@ -215,17 +212,15 @@ if next_state not in reached:
 
 The distinction is that the **frontier** contains reached states still waiting to be expanded, while **reached** contains every state discovered so far.
 
-Everything on the frontier is reached.
-
-Not every reached state is still on the frontier, because some have already been expanded.
+- Everything on the frontier is reached.
+- Not every reached state is still on the frontier, because some have already been expanded.
 
 ### Tree search and graph search
 
 This gives us two ways of thinking about search.
 
-**Tree search** follows paths as if every newly generated path were a new branch, even when two branches lead to the same underlying state.
-
-**Graph search** notices that the state has already been reached and avoids needlessly expanding it again.
+- **Tree search** follows paths as if every newly generated path were a new branch, even when two branches lead to the same underlying state.
+- **Graph search** notices that the state has already been reached and avoids needlessly expanding it again.
 
 Our maze is a graph.
 
@@ -484,13 +479,8 @@ This is its characteristic trade-off: systematic shallow exploration and a stron
 
 The formal CT319 lecture distinguishes two costs.
 
-**Search cost** asks how much work was required to find a solution.
-
-We can measure this with quantities such as **states expanded** and **maximum frontier size**.
-
-**Solution cost** asks how expensive the returned solution is.
-
-In our equal-cost maze, a simple measure is the **number of moves in the final path**.
+- **Search cost** asks how much work was required to find a solution. We can measure this with quantities such as **states expanded** and **maximum frontier size**.
+- **Solution cost** asks how expensive the returned solution is. In our equal-cost maze, a simple measure is the **number of moves in the final path**.
 
 These are not the same quantity.
 
@@ -847,21 +837,21 @@ Watch the process.
 
 For each run, record:
 
-**States expanded**
+- **States expanded**
 
-How many states did the algorithm actually take from the frontier and examine?
+  How many states did the algorithm actually take from the frontier and examine?
 
-**Maximum frontier size**
+- **Maximum frontier size**
 
-At its largest point, how many unexplored possibilities were waiting in memory?
+  At its largest point, how many unexplored possibilities were waiting in memory?
 
-**Path length**
+- **Path length**
 
-How many moves are in the returned solution?
+  How many moves are in the returned solution?
 
-**Goal found**
+- **Goal found**
 
-Did the strategy eventually reach the goal under the conditions of the experiment?
+  Did the strategy eventually reach the goal under the conditions of the experiment?
 
 These quantities expose different aspects of the algorithm. States expanded and maximum frontier describe **search cost**; path length or path cost describes **solution cost**.
 
@@ -871,25 +861,21 @@ The formal lecture distinguishes those two costs, and the visual comparison give
 
 The formal CT319 material compares search strategies using four concerns:
 
-**Time complexity**
+- **Time complexity**
 
-How much search work may be required?
+  How much search work may be required? For our classroom visualisation, `states expanded` is more useful than timing a tiny Python program in milliseconds.
 
-For our classroom visualisation, `states expanded` is more useful than timing a tiny Python program in milliseconds.
+- **Space complexity**
 
-**Space complexity**
+  How much must the search remember? `maximum frontier size` makes this visible.
 
-How much must the search remember?
+- **Completeness**
 
-`maximum frontier size` makes this visible.
+  If a solution exists under the stated conditions, will the strategy eventually find one?
 
-**Completeness**
+- **Optimality**
 
-If a solution exists under the stated conditions, will the strategy eventually find one?
-
-**Optimality**
-
-Does the returned solution minimise the solution cost we care about?
+  Does the returned solution minimise the solution cost we care about?
 
 The important words are:
 
@@ -917,7 +903,9 @@ A more useful question is:
 
 > **What property of this problem makes this trade-off matter?**
 
-If a shallow solution is important and memory is available, BFS may be attractive. If memory is tight and any solution is acceptable, DFS may be attractive. If the first DFS branch happens to be good, DFS may look spectacular.
+- If a shallow solution is important and memory is available, BFS may be attractive.
+- If memory is tight and any solution is acceptable, DFS may be attractive.
+- If the first DFS branch happens to be good, DFS may look spectacular.
 
 But “happens to be good” is not knowledge available to a blind strategy.
 
@@ -1058,14 +1046,9 @@ In Week 2, a human chooses. In Week 3, a frontier policy chooses.
 
 BFS and DFS are simple enough that every consequence can be traced back to that policy.
 
-**`FRONTIER`**  
-stores discovered possibilities still waiting
-
-**`STRATEGY`**  
-BFS removes the oldest; DFS removes the newest
-
-**`TRADE-OFF`**  
-the choice changes expansion order, memory use and the kind of solution guarantee available
+- **`FRONTIER`** — stores discovered possibilities still waiting
+- **`STRATEGY`** — BFS removes the oldest; DFS removes the newest
+- **`TRADE-OFF`** — the choice changes expansion order, memory use and the kind of solution guarantee available
 
 But both strategies share one striking limitation. Neither asks which state actually looks closer to the goal.
 
