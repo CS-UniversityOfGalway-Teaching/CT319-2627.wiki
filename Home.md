@@ -10,6 +10,7 @@ The **formal lecture slides and notes live on Canvas**. This wiki is not a repla
 | ---: | --- | --- |
 | 1 | [Can machines think?](Week-01-Can-machines-think) | Can a machine appear intelligent without understanding anything? |
 | 2 | [Problems, states and search](Week-02-Problems-states-and-search) | How do you turn a messy problem into something a machine can search? |
+| 3 | [Blind search](Week-03-Blind-search) | If the machine has no clue which direction is better, what should it try first? |
 
 ## How the week pages are organised
 
