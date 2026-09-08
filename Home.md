@@ -12,6 +12,7 @@ The **formal lecture slides and notes live on Canvas**. This wiki is not a repla
 | 2 | [Problems, states and search](Week-02-Problems-states-and-search) | How do you turn a messy problem into something a machine can search? |
 | 3 | [Blind search](Week-03-Blind-search) | If the machine has no clue which direction is better, what should it try first? |
 | 4 | [Heuristics](Week-04-Heuristics) | Can a useful guess save us from searching everything? |
+| 5 | [Local search](Week-05-Local-search-and-getting-stuck) | What if the best route to a better solution begins by getting worse? |
 
 Week 1 is published as a **[sectional teaching page](https://cs-universityofgalway-teaching.github.io/CT319-2627/weeks/week-01/)**: it opens as an outline and expands one section at a time, so the same page works live in class and afterwards for revision. Weeks 2–4 are wiki pages.
 
