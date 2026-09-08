@@ -8,10 +8,12 @@ The **formal lecture slides and notes live on Canvas**. This wiki is not a repla
 
 | Week | Page | The question |
 | ---: | --- | --- |
-| 1 | [Can machines think?](Week-01-Can-machines-think) | Can a machine appear intelligent without understanding anything? |
+| 1 | [Can machines think?](https://cs-universityofgalway-teaching.github.io/CT319-2627/weeks/week-01/) | Can a machine appear intelligent without understanding anything? |
 | 2 | [Problems, states and search](Week-02-Problems-states-and-search) | How do you turn a messy problem into something a machine can search? |
 | 3 | [Blind search](Week-03-Blind-search) | If the machine has no clue which direction is better, what should it try first? |
 | 4 | [Heuristics](Week-04-Heuristics) | Can a useful guess save us from searching everything? |
+
+Week 1 is published as a **[sectional teaching page](https://cs-universityofgalway-teaching.github.io/CT319-2627/weeks/week-01/)**: it opens as an outline and expands one section at a time, so the same page works live in class and afterwards for revision. Weeks 2–4 are wiki pages.
 
 ## How the week pages are organised
 
