@@ -2,25 +2,9 @@
 
 ## Can a useful guess save us from searching everything?
 
-Week 3 gave the machine two systematic ways to organise ignorance.
+Week 3 gave the machine two systematic ways to organise ignorance: BFS preferred the oldest frontier state; DFS preferred the newest. Neither could say which waiting state **looked more promising**.
 
-Breadth-first search could prefer the oldest, shallowest frontier state.
-
-Depth-first search could prefer the newest, deepest frontier state.
-
-But neither strategy could look at two waiting states and say:
-
-> **That one looks more promising.**
-
-Nothing in blind search tells the machine which state appears closer to the goal.
-
-Week 4 adds exactly that missing ingredient.
-
-Not the answer.
-
-Not a guarantee.
-
-A **hint**.
+Week 4 adds that missing hint. It provides guidance, not a guarantee.
 
 **`WEEK 04 QUESTION`**
 
@@ -41,18 +25,17 @@ We work through four things.
 Three ideas carry the page:
 
 * **`HEURISTIC`** — problem-specific information used to estimate how promising a state appears
-* **`EVALUATION`** — turning that information into a score that lets us compare possibilities
-* **`IMPERFECT`** — useful guidance can reduce search without being guaranteed to tell the truth
+* **`EVALUATION`** — the score used to compare candidates; here we use `h(state)`, with lower values preferred
+* **`LOCAL`** — hill climbing compares the current candidate with its neighbours
 
 The important change from Week 3 is small:
 
 ```text
 Week 3
-Which state is oldest?
-Which state is newest?
+Which waiting state should be explored next?
 
 Week 4
-Which state looks better?
+Which available state looks more promising?
 ```
 
 That word — **looks** — matters.
@@ -71,7 +54,7 @@ Neither asks whether `A`, `B` or `C` appears to be closer to the goal.
 
 That is what made them **uninformed**, or **blind**, search strategies.
 
-### Blind search is systematic, not directionless
+### What does blind search already know?
 
 Blind does not mean random.
 
@@ -90,7 +73,7 @@ What they do not have is **problem-specific information that ranks non-goal stat
 
 That is the gap Week 4 fills.
 
-### Add information before the answer is known
+### What changes if the frontier has scores?
 
 Suppose we attach a number, `h(state)`, to every state and interpret smaller values as:
 
@@ -108,44 +91,25 @@ The number did not come from BFS or DFS.
 
 It came from knowledge about the particular problem.
 
-That is why this is called **informed search**.
+A strategy becomes **informed** when that information influences its choice. Merely calculating the numbers is not enough.
 
 The formal CT319 notes describe the same move as adding specific information in advance and using an evaluation function to guide the search.
 
-```mermaid
-flowchart LR
-    P["Problem representation"] --> S["Possible states"]
-    S --> H["Heuristic information"]
-    H --> E["Evaluation"]
-    E --> C["Prefer some states<br/>over others"]
-```
+![The same frontier: Week 3 chooses by waiting order; Week 4 can compare h values](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-04/frontier-hint.svg)
 
-<sub><em>Figure 1. Informed search adds problem-specific information that helps distinguish between otherwise legal possibilities. Diagram created for this Wiki; no external image licence is used.</em></sub>
+<sub><em>Figure 1. The same waiting states now have heuristic values. BFS still selects the oldest and DFS the newest; the new information says B looks most promising. This comparison adds guidance, not a new frontier algorithm. Diagram created for this Wiki; no external image licence is used.</em></sub>
 
 ### What is a heuristic?
 
-For this module, a useful working definition is:
+For our maze, **`h(state)` is a cheap estimate of remaining distance or cost to the goal**. Computing it should take much less work than solving the remaining route. It need not equal the real cost, and it guides search only if the decision rule uses it.
 
-> **A heuristic is a cheaply computed estimate or rule of thumb that helps us decide which state appears more promising.**
-
-There are three important parts to that sentence.
-
-**Cheaply computed.**  
-If finding the heuristic value costs as much as solving the whole problem, it has not helped us.
-
-**Estimate.**  
-The heuristic is not required to know the real remaining cost.
-
-**Helps us decide.**  
-The point is not merely to attach numbers to states. The score must influence what the algorithm does next.
-
-### Heuristic estimate versus actual answer
+### Are the estimate, true cost and goal test the same?
 
 Keep three ideas separate:
 
 - **goal test** — the exact question, “have we finished?”
 - **true remaining cost** — what it will actually take to reach the goal
-- **heuristic estimate `h(state)`** — our cheap estimate of how promising the state looks
+- **heuristic estimate `h(state)`** — how much work we cheaply estimate is left
 
 The goal test can be exact while the heuristic is imperfect.
 
@@ -164,60 +128,16 @@ A heuristic such as distance-to-goal is trying to answer a different question:
 
 That answer may be wrong.
 
-### A human analogy — useful, but only an analogy
+### Where does this maze get its hint?
 
-The original lecture describes heuristics as rules of thumb used to make quick judgements rather than exhaustively considering every possibility.
+The maze already records the current cell and the goal cell. Their row and column differences give us a distance estimate without searching any route. We will calculate it next.
 
-That is useful intuition.
+That estimate depends on the problem. BFS's queue and DFS's stack work without geometric information; a maze-distance heuristic uses it explicitly.
 
-If a restaurant menu has fifty options, you might choose a dish you have enjoyed before rather than compare every ingredient, price and review.
-
-The shortcut saves effort.
-
-It does not guarantee the best dinner.
-
-The same tension matters computationally: **less search versus a stronger guarantee**.
-
-A heuristic can make a difficult problem manageable precisely because it is willing to use imperfect guidance.
+The formal CT319 notes make the broader point through the Galway hospital route example: additional information can delimit the search area. Canvas carries that example; here we make the information a number and watch whether the machine uses it.
 
 > [!IMPORTANT]
-> **A heuristic is not hidden knowledge of the correct solution.**
->
-> It is information that may help the machine spend its search effort more selectively.
-
-### Where does the heuristic come from?
-
-The answer depends on the problem.
-
-In a route problem, it might be geometric distance.
-
-In a game, it might be a score based on board position.
-
-In a scheduling problem, it might estimate lateness or remaining work.
-
-In an optimisation problem, it may be the value of the current candidate solution.
-
-There is no universal heuristic that works for every problem.
-
-That is another difference from BFS and DFS.
-
-The frontier rules in Week 3 were general.
-
-A useful heuristic normally depends on the domain.
-
-### The formal-notes example
-
-The original Lecture 3 uses the Galway hospital route example to make the same broad point.
-
-With uninformed search, many nodes are considered.
-
-Then additional information is used to **delimit the search area**, reducing what has to be explored.
-
-The exact mechanism differs from the maze heuristic we use here, but the teaching idea is the same:
-
-> **problem-specific information can reduce unnecessary search**
-
-On this page, that information is an explicit score, so its effect on the machine's decisions is visible.
+> **A heuristic is not hidden knowledge of the correct solution.** It may help direct search effort, but the goal test still decides whether the maze is solved.
 
 ### Why this matters this week
 
@@ -261,13 +181,13 @@ Nothing in the problem definition changes:
 - `GOAL = (6, 8)`
 - the same walls
 - the same legal moves
-- the same `neighbours(state)` function
+- the same `neighbours(state)` and `is_goal(state)` functions
 
-The only new thing is a way to score a state.
+The only addition to the problem information is `heuristic(state)`; the hill-climbing controller follows in Highlight 3.
 
-### A simple idea — count how far away the goal looks
+### Why count horizontal and vertical moves?
 
-Our agent can move only `UP`, `DOWN`, `LEFT` or `RIGHT`.
+Our agent can move only `UP`, `DOWN`, `LEFT` or `RIGHT`, with **one unit of cost per move**.
 
 Suppose we temporarily ignore the walls and ask:
 
@@ -275,7 +195,13 @@ Suppose we temporarily ignore the walls and ask:
 
 For a state `(row, column)` and goal `(goal_row, goal_column)`, `h(state) = |row - goal_row| + |column - goal_column|`.
 
-This is **Manhattan distance**.
+This is **Manhattan distance**. Each move can change only one coordinate by one. Without walls, we must cover the row difference and the column difference, and doing exactly those moves reaches the goal. Their sum is therefore the exact cost in the wall-free grid.
+
+![A crop of the CT319 maze: two rows plus one column gives h of 3; a wall blocks one direct route](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-04/manhattan-grid.svg)
+
+<sub><em>Figure 2. Rows 4–6 and columns 6–8 of the unchanged maze. From (4,7), two vertical moves plus one horizontal move give h = 3. The dashed geometric route crosses the wall at (5,8): the formula counts coordinate differences without checking that route's legality. Diagram created for this Wiki; no external image licence is used.</em></sub>
+
+With walls, the real route may require a detour. Manhattan distance remains **cheap** to calculate and **informative** about separation, but **imperfect** about the work actually left.
 
 In Python:
 
@@ -302,43 +228,17 @@ Smaller means:
 
 > **closer according to this estimate**
 
-### What the heuristic knows
+### What does the heuristic ignore?
 
-Manhattan distance knows:
+Manhattan distance uses only the current and goal coordinates. It ignores walls, dead ends and corridors, so it cannot tell whether a direct route is legal.
 
-- the current row
-- the current column
-- the goal row
-- the goal column
+The wall still matters to `neighbours(state)`: it blocks movement. It contributes nothing to `heuristic(state)`. These functions read different parts of the same problem definition.
 
-It knows nothing about:
-
-- walls
-- dead ends
-- corridors
-- whether a visually close route is actually reachable
-
-That is not an accident.
-
-It is what makes the example useful.
-
-The heuristic is cheap precisely because it ignores part of the problem.
-
-```mermaid
-flowchart LR
-    S["State<br/>(row, column)"] --> H["Manhattan<br/>distance"]
-    G["Goal<br/>(6,8)"] --> H
-    H --> V["h(state)"]
-    W["Walls"] -. "ignored by h" .-> H
-```
-
-<sub><em>Figure 2. The Manhattan heuristic uses the current position and goal position while deliberately ignoring walls. This makes it cheap and informative, but imperfect. Diagram created for this Wiki; no external image licence is used.</em></sub>
-
-[![The CT319 maze with Manhattan h values overlaid on every open cell](assets/week-04/heuristic-overlay.png)](assets/week-04/heuristic-overlay.png)
+[![The CT319 maze with Manhattan h values overlaid on every open cell](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-04/heuristic-overlay.png)](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-04/heuristic-overlay.png)
 
 <sub><em>Figure 3. The Search Lab overlays Manhattan `h` on the unchanged CT319 maze. The start is `h = 14`, the goal is `h = 0`, and walls receive no value. Screenshot created for this Wiki from the CT319 Search Lab; no external image licence is used.</em></sub>
 
-### A heuristic creates an ordering
+### Which neighbour looks better at `(2,3)`?
 
 Return to the Week 2 example state `(2,3)` and evaluate its legal neighbours:
 
@@ -358,7 +258,7 @@ Week 4 can say:
 
 That is the new information.
 
-### Run the old algorithms again
+### Does displaying h change BFS or DFS?
 
 There is a useful experiment here.
 
@@ -381,59 +281,24 @@ The information exists, but the strategy ignores it.
 >
 > The information must actually influence the decision rule.
 
-This is an important distinction.
+### How do we run the controlled experiment?
 
-A program can calculate a heuristic and still behave exactly like blind search if it never uses the value.
+Open the [CT319 Search Lab](https://cs-universityofgalway-teaching.github.io/CT319-2627/search-lab/) and keep the default maze and successor order selected.
 
-### The Search Lab progression
+1. Turn **Show Manhattan h** on. Inspect `(2,3)` and predict which neighbour the score favours.
+2. Select **BFS**, reset and run. Compare with its Week 3 traversal.
+3. Select **DFS**, reset and run. Again, the overlay changes no decisions.
+4. Switch to **Hill climb** and step through the legal-neighbour evaluations. Now the displayed score determines the move.
 
-Open the [CT319 Search Lab](https://cs-universityofgalway-teaching.github.io/CT319-2627/search-lab/) and keep the default maze selected.
+The representation and transitions remain fixed. Week 2 supplied legal options, Week 3 organised waiting states, and Week 4 adds information a decision rule can use. We finish this experiment in Highlight 4 by changing only successor order.
 
-- **Week 2:** inspect a state and its legal neighbours; a human chooses.
-- **Week 3:** expose the frontier; BFS or DFS chooses systematically.
-- **Week 4:** show the heuristic overlay; hill climbing uses `h(state)` to compare legal neighbours.
+### Does a lower h guarantee a better route?
 
-Turn **Show Manhattan h** on and switch between BFS and DFS. Their runs remain exactly the same because neither strategy consults the displayed values.
-
-Holding the maze fixed gives us a controlled experiment.
-
-The representation did not become smarter.
-
-The transitions did not become smarter.
-
-We added one new source of information.
-
-### Why Manhattan distance is not the answer
-
-At first glance, Manhattan distance may look suspiciously powerful.
-
-The start has `h = 14`.
-
-The goal has `h = 0`.
-
-A move that reduces `h` seems to be taking us in the right direction.
-
-But remember what the calculation threw away: the walls.
-
-A state can be physically close to the goal and still sit behind a barrier.
-
-That means a lower heuristic value is not the same thing as a guaranteed better route.
-
-The trap at `(4,8)` exposes that weakness.
+The start has `h = 14` and the goal has `h = 0`. Reducing the number seems like progress, but the calculation ignores walls. A cell can be close to the goal and still require a detour. The trap at `(4,8)` will expose that difference.
 
 ### Why this matters this week
 
-The maze now contains information Week 3 did not have.
-
-Each state can be evaluated.
-
-The machine can say, “this neighbour looks better than that one.”
-
-But a score alone is still not a search method.
-
-We need a rule that acts on the score.
-
-The simplest one is almost impossible not to invent:
+The machine can now say “this neighbour looks better”, but a score alone is not a search method. We need a rule that acts on it:
 
 > **if one neighbour looks better, move there**
 
@@ -443,18 +308,20 @@ That is hill climbing.
 
 ## [WK-04-03] Hill climbing — What if we always take the better neighbour?
 
-Hill climbing uses a very local idea.
+Hill climbing is a **local-search rule**: repeatedly compare the current candidate with its neighbours and move to an improvement.
 
 > [!IMPORTANT]
-> **Hill climbing on this page is strict.** It inspects every legal neighbour, selects a neighbour with a strictly lower `h`, uses successor order to break an equal-best tie, and stops if no improving neighbour exists.
+> **For CT319 this week, we use a deliberately strict best-improvement version of hill climbing.** Other variants need not use these acceptance and tie rules.
 
-At the current state:
+At each step:
 
-1. generate the neighbours
-2. evaluate them
-3. select the lowest strictly improving value, keeping the first generated state when values tie
-4. repeat
-5. stop when no neighbour improves the current state
+1. inspect all legal neighbours
+2. evaluate them — for our maze, lower `h` is better
+3. choose the neighbour with the best strictly improving value
+4. use successor order to break an equal-best tie
+5. stop if no neighbour is strictly better; otherwise move and repeat until the goal
+
+This version accepts no equal or worse value, makes no fresh start, and keeps no alternative routes for later.
 
 The original CT319 notes describe the same process using three ingredients:
 
@@ -464,7 +331,7 @@ The original CT319 notes describe the same process using three ingredients:
 
 Those three pieces should now look familiar.
 
-### We already built most of it
+### How little code does the rule need?
 
 From Week 2 we already have `neighbours(state)`. From this week we now have `heuristic(state)`.
 
@@ -491,7 +358,7 @@ Then:
 ```python
 current = START
 
-while current != GOAL:
+while not is_goal(current):
     next_state = best_improving_neighbour(current)
 
     if next_state is None:
@@ -500,52 +367,20 @@ while current != GOAL:
     current = next_state
 ```
 
-The important word is **improving**.
+Python’s `min` returns the first minimum it encounters, so the order supplied by `neighbours(state)` breaks an equal-best tie. The `<` comparison filters out equal and worse values before selection.
 
-Hill climbing is not simply choosing any neighbour.
-
-It is refusing to move unless the evaluation says the move is better.
+The important word is **improving**: the evaluation must say the move is better.
 
 ### Why “hill climbing” when our number gets smaller?
 
-The name comes from an optimisation analogy.
+Hill climbing means repeated local improvement. In the classic analogy, higher is better. In our maze, lower `h` is better, so improvement means descending the heuristic value. The evaluation function determines which direction counts as better.
 
-Imagine a landscape where higher positions represent better solutions.
+### Which information decides the next move?
 
-```mermaid
-flowchart LR
-    A["current solution"] --> B["better neighbour"]
-    B --> C["better neighbour"]
-    C --> D["higher-quality solution"]
-```
+Hill climbing keeps no broad frontier or alternative routes for later. Its decision uses the current neighbourhood:
 
-<sub><em>Figure 4. Hill climbing repeatedly replaces the current candidate with a better neighbour. Diagram created for this Wiki; no external image licence is used.</em></sub>
 
-In our maze, we defined smaller `h(state)` as better because smaller means closer to the goal.
-
-So mathematically we are moving **down** the heuristic value.
-
-Conceptually the rule is still the same:
-
-> move towards a better evaluation
-
-Whether “better” means larger or smaller depends on what the evaluation function represents.
-
-### Local information only
-
-Hill climbing does not maintain the broad frontier from BFS.
-
-It does not preserve every alternative route for later.
-
-It looks at the neighbourhood of the current state and makes a local decision.
-
-That is why it can be very cheap.
-
-It is also why it can get into trouble.
-
-At each step it asks:
-
-> **Which nearby option looks best now?**
+> **Which neighbour looks best now?**
 
 It does not ask:
 
@@ -553,7 +388,7 @@ It does not ask:
 
 Those are different questions.
 
-### A small trace on the maze
+### What does the rule do at `(2,3)`?
 
 From `(2,3)`, where `h = 9`:
 
@@ -565,81 +400,30 @@ From `(2,3)`, where `h = 9`:
 
 From `(2,4)`, where `h = 8`, `LEFT` returns to `h = 9` while `RIGHT` reaches `(2,5)` with `h = 7`. Hill climbing selects `RIGHT` again.
 
-This can feel much more intelligent than BFS or DFS because the algorithm appears to move with purpose.
+The apparent purpose comes entirely from the score. The machine has not discovered the maze's corridor structure.
 
-But all of that apparent purpose comes from one crude formula: `abs(row - goal_row) + abs(col - goal_col)`.
+### Must a neighbour be an adjacent cell?
 
-The machine has not discovered the structure of the maze.
+The formal lecture's knapsack example makes one useful generalisation. A candidate `00101` records which of five items are selected; flipping one bit produces a neighbour, such as `01101`. Its evaluation might measure total value while respecting capacity. Canvas carries the fuller treatment.
 
-It is following a score.
+The same three ingredients now describe two different problems:
 
-### Hill climbing beyond maps
-
-The formal lecture uses the knapsack problem to show that “neighbour” does not need to mean a physically adjacent location.
-
-Suppose a five-item candidate solution is `0 0 1 0 1`, where a `1` means take the item and a `0` means leave it.
-
-One possible neighbourhood is:
-
-> all solutions formed by changing one bit
-
-So neighbours might include `0 1 1 0 1` or `0 0 1 0 0`.
-
-The evaluation function now has nothing to do with distance.
-
-It might consider total value, subject to `weight <= capacity`.
+| Ingredient | Maze | Knapsack |
+|---|---|---|
+| **REPRESENTATION** | location `(row, column)` | bit string such as `00101` |
+| **NEIGHBOURHOOD** | legal adjacent cells | one-bit changes |
+| **EVALUATION** | `h(state)`; lower is better | candidate quality; higher may be better |
 
 > [!NOTE]
-> **Heuristic versus evaluation function.** In the maze, `h(state)` is an estimate of remaining distance and lower is better. In knapsack, the evaluation function scores the quality of a complete candidate—typically value while respecting capacity—and higher is better. Both guide a local comparison, but they do not mean the same thing.
+> **Heuristic estimate and evaluation function are not universal synonyms.** An evaluation function supplies the score used to compare candidates. Here we choose the remaining-cost estimate `h(state)` as that score. Knapsack instead scores the candidate's quality; it need not estimate remaining distance at all.
 
-Then hill climbing again asks:
+The representation says what can change, the neighbourhood says what one change means, and the evaluation says whether it helps. Changing any of these can change hill-climbing behaviour.
 
-> which neighbouring candidate is better than the current one?
+### What does this local rule buy us?
 
-The surface story changed. The computational pattern did not:
+Hill climbing can use very little search memory, avoid exploring much of the state space, and move quickly towards apparently good states. It keeps a current candidate and compares nearby alternatives instead of maintaining a broad frontier.
 
-1. start with the current candidate
-2. generate its neighbourhood
-3. evaluate the neighbours
-4. move to an improvement
-
-### The representation still matters
-
-This connects all the way back to Week 2.
-
-For knapsack, a representation such as `0 0 1 0 1` determines what candidate solutions look like.
-
-The neighbourhood definition determines what counts as one nearby change.
-
-The evaluation determines what “better” means.
-
-Change any one of those and the hill-climbing behaviour changes.
-
-> [!IMPORTANT]
-> **A heuristic method is not only an algorithm.**
->
-> Its behaviour depends on the representation, the neighbourhood and the evaluation function we give it.
-
-That is why heuristic methods can perform very differently on apparently similar problems.
-
-### What hill climbing buys us
-
-The attraction is obvious.
-
-It can:
-
-- use very little search memory
-- avoid exploring large parts of the state space
-- move quickly towards an apparently good region
-- be simple to implement
-
-The formal notes make the same point: hill climbing is easy to apply and often produces a satisfactory solution.
-
-But they also emphasise the catch.
-
-It may stop at a solution that is only **locally** good.
-
-Our maze contains exactly that failure.
+The trade-off is that **local improvement does not imply global success**. Our maze lets us test that immediately.
 
 ### Why this matters this week
 
@@ -668,17 +452,13 @@ Two legal moves improve the score equally:
 - `DOWN → (5,7)`, with `h = 2`
 - `RIGHT → (4,8)`, with `h = 2`
 
-Both look good.
+Both are legal, improving and allowed by the strict rule. **Both satisfy the rule. Only one leads this run to the goal.**
 
-Both reduce the heuristic.
+[![Strict hill climbing at state 4,7, showing DOWN and RIGHT tied at h equals 2](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-04/hill-decision-4-7.png)](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-04/hill-decision-4-7.png)
 
-Only one is safe for hill climbing.
+<sub><em>Figure 4. At `(4,7)`, the Search Lab shows `DOWN` and `RIGHT` as equal-best improving neighbours. The default successor order lists `DOWN` first. Screenshot created for this Wiki from the CT319 Search Lab; no external image licence is used.</em></sub>
 
-[![Strict hill climbing at state 4,7, showing DOWN and RIGHT tied at h equals 2](assets/week-04/hill-decision-4-7.png)](assets/week-04/hill-decision-4-7.png)
-
-<sub><em>Figure 5. At `(4,7)`, the Search Lab shows `DOWN` and `RIGHT` as equal-best improving neighbours. The default successor order lists `DOWN` first. Screenshot created for this Wiki from the CT319 Search Lab; no external image licence is used.</em></sub>
-
-### One tie, two outcomes
+### What happens when DOWN or RIGHT wins the tie?
 
 Choose `DOWN` first and the run succeeds: `(4,7) → (5,7) → (6,7) → (6,8)`, with `h` falling `3 → 2 → 1 → 0`.
 
@@ -698,25 +478,28 @@ So it stops with **`NO IMPROVING NEIGHBOUR`**.
 
 | `DOWN` first — successful run | `RIGHT` first — trapped run |
 |---|---|
-| [![Hill climbing reaches the goal when DOWN wins the tie](assets/week-04/hill-success.png)](assets/week-04/hill-success.png) | [![Hill climbing stops at 4,8 when RIGHT wins the tie](assets/week-04/hill-trapped.png)](assets/week-04/hill-trapped.png) |
+| [![Hill climbing reaches the goal when DOWN wins the tie](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-04/hill-success.png)](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-04/hill-success.png) | [![Hill climbing stops at 4,8 when RIGHT wins the tie](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-04/hill-trapped.png)](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-04/hill-trapped.png) |
 
-<sub><em>Figure 6. Two Search Lab runs differ only in successor order at the equal-best tie. `DOWN` first reaches the goal; `RIGHT` first stops at `(4,8)` with legal neighbours still available. Screenshots created for this Wiki from the exact CT319 maze; no external image licence is used.</em></sub>
+<sub><em>Figure 5. Two Search Lab runs differ only in successor order at the equal-best tie. `DOWN` first reaches the goal; `RIGHT` first stops at `(4,8)` with legal neighbours still available. Screenshots created for this Wiki from the exact CT319 maze; no external image licence is used.</em></sub>
 
-### The machine is two rows from the goal
+### How much work is actually left at `(4,8)`?
 
-This is what makes the example useful.
+At `(4,8)`, the goal test is false and the heuristic says **2 moves**. But the wall at `(5,8)` blocks the direct descent. The actual shortest remaining route is:
 
-At `(4,8)`, the goal remains `(6,8)`.
+```text
+(4,8) → (4,7) → (5,7) → (6,7) → (6,8)
+  h=2      h=3      h=2      h=1      h=0
+```
 
-The goal looks almost trivial.
+That costs **4 moves**. The first move increases `h`, so strict hill climbing rejects it even though it belongs to a shortest route from this state.
 
-A valid path still exists.
+This is Highlight 1's distinction made concrete:
 
-The machine still has legal moves.
+- **Goal test:** false — we have not finished.
+- **Heuristic estimate:** `h(4,8) = 2`.
+- **True remaining cost:** `4`.
 
-The problem is not “no route exists.” The problem is “no move is acceptable under the current decision rule.”
-
-That is a very different failure.
+Both `UP` and `LEFT` remain legal, with `h = 3`. The problem definition permits them; the evaluation and acceptance rule reject them.
 
 > [!IMPORTANT]
 > **Hill climbing has not run out of legal moves.**
@@ -727,105 +510,43 @@ To reach the goal from this position, the algorithm would first have to make a m
 
 Strict hill climbing refuses to do that.
 
-### The heuristic was useful and still failed
+### Was the hint useless because the run failed?
 
-It would be easy to conclude:
+No. Manhattan distance cheaply guided the run towards the goal for most of the route. At the trap, it ignores a wall the route must respect. **Useful guidance can still mislead**; the failure comes from combining that estimate with a rule that accepts only immediate improvement.
 
-> Manhattan distance is a bad heuristic.
+### What changed between the two runs?
 
-That is too simple.
+At `(4,7)`, the evaluation cannot distinguish `DOWN` from `RIGHT`. Successor order resolves the tie, changing success into failure while the maze, start, goal, heuristic and strict hill-climbing rule remain identical.
 
-For most of the route it gives excellent guidance.
+This connects directly to Week 3, where successor order altered DFS. **Algorithm names do not uniquely determine every observed traversal when ties remain unresolved.**
 
-It points towards the goal.
+### Does the successful 14-move run prove hill climbing is optimal?
 
-It is cheap.
+With the default successor order, hill climbing reaches the goal in **14 moves**, also a shortest path for this maze. Does that observed result establish a guarantee?
 
-It dramatically reduces indecision.
+No. This particular run, on this maze, with this tie-breaking order, happened to return a shortest path. The alternate order fails completely despite a reachable goal. This counterexample disproves a guarantee of finding a solution. The successful run supplies no general shortest-path guarantee either.
 
-The failure happens because one local region violates the simplifying assumption built into the heuristic.
+This is the Week 3 comparison discipline again: **an observed result is not an algorithmic guarantee**. A successful demonstration tells us what happened under its conditions; it does not establish what must happen on other runs.
 
-The heuristic sees geometry.
+### What is local about this minimum?
 
-The maze contains walls.
+At `(4,8)`, `h = 2` and every legal neighbour has a larger value. It is therefore a **local minimum of `h` under the chosen neighbourhood**.
 
-Both statements can be true:
+This is the same structural failure the formal CT319 notes describe as hill climbing becoming trapped in a **local optimum**. The term describes the evaluation relative to nearby candidates. It does not mean `(4,8)` solves the maze or is a globally optimal solution.
 
-> **the heuristic is useful**
+The goal with `h = 0` is reachable, but the route above begins `2 → 3`. Our strict rule cannot take that first step.
 
-and:
+### Can we reproduce the whole comparison?
 
-> **the heuristic can mislead us**
+Continue the Search Lab experiment from Highlight 2:
 
-That tension is the point of heuristic search.
+1. With **Hill climb** and `UP → DOWN → LEFT → RIGHT`, step to `(4,7)` and inspect the equal-best tie.
+2. Finish the run. `DOWN` wins and the goal is reached in 14 moves.
+3. Change **neighbours() order** to `UP → RIGHT → DOWN → LEFT`, reset and re-run.
+4. At `(4,8)`, inspect both rejected legal neighbours and the **NO IMPROVING NEIGHBOUR** message.
+5. Compare the displayed `h = 2` with the four-move route back through `(4,7)`. Identify the first move the strict rule will not accept.
 
-### Tie-breaking suddenly matters
-
-At `(4,7)`, both `DOWN` and `RIGHT` have `h = 2`.
-
-The evaluation function cannot distinguish them.
-
-So some other rule has to break the tie.
-
-If successor order considers `DOWN` first, strict hill climbing succeeds.
-
-If it considers `RIGHT` first, it gets trapped.
-
-The maze, start, goal, heuristic and hill-climbing rule stay the same. Only the tie-breaking order changes.
-
-You can reproduce both outcomes in the [Search Lab](https://cs-universityofgalway-teaching.github.io/CT319-2627/search-lab/):
-
-- choose **Hill climb** with the default `UP → DOWN → LEFT → RIGHT` order and run to reach the goal through `(5,7)` and `(6,7)`
-- change the order to `UP → RIGHT → DOWN → LEFT` and run again to stop at `(4,8)` with **`NO IMPROVING NEIGHBOUR`**
-
-This connects directly to Week 3, where successor order could dramatically alter DFS.
-
-Algorithm names do not uniquely determine every observed run.
-
-Implementation details matter whenever the strategy leaves a tie unresolved.
-
-### Local optimum
-
-The formal CT319 notes use the term **local optimum** for this kind of problem.
-
-A local optimum is a state that looks best compared with its immediate neighbourhood, even though a better solution exists elsewhere.
-
-Our maze example is slightly unusual because the evaluation is distance-to-goal rather than a traditional optimisation landscape, but the behaviour is the same: the current state looks better than every legal neighbour, so the algorithm stops.
-
-In this maze, `(4,8)` is a **local minimum of `h`** and, more broadly, a **local optimum**. The goal with `h = 0` is still reachable, but reaching it from `(4,8)` first requires accepting a worse value of `h = 3`.
-
-A landscape makes the distinction visible:
-
-```mermaid
-flowchart LR
-    S["start"] --> L["local optimum"]
-    L -. "worse move required" .-> V["lower-quality region"]
-    V --> G["global optimum"]
-```
-
-<sub><em>Figure 7. A local optimum can trap a method that accepts only immediate improvements. Reaching a better region may require temporarily moving in a worse direction. Diagram created for this Wiki; no external image licence is used.</em></sub>
-
-### This is where Week 4 should stop
-
-There are obvious questions now.
-
-What if we:
-
-- allow a worse move?
-- try a different neighbourhood?
-- restart somewhere else?
-- occasionally take a risk?
-- remember more than one candidate?
-
-Those are good questions.
-
-They are deliberately not answered here.
-
-The next CT319 topic is local search, and the formal material takes exactly this weakness of hill climbing as its starting point.
-
-The failure is therefore not something to repair before the lecture ends.
-
-It is the lecture ending.
+Keep the maze, heuristic and starting state fixed throughout. Successor order is the experimental change; success or failure is the observed consequence.
 
 ### Why this matters this week
 
@@ -835,20 +556,9 @@ The answer is:
 
 > **yes — but guidance changes the trade-off rather than removing it**
 
-**`HEURISTIC`**  
-gives the machine problem-specific information about which states appear promising
+The heuristic supplies an estimate; the evaluation lets the rule compare candidates; hill climbing acts on that comparison locally. It can save search effort, but its refusal to accept a temporary worsening can leave a reachable goal unfound.
 
-**`EVALUATION`**  
-turns that information into a score the algorithm can act on
-
-**`IMPERFECT`**  
-reminds us that a useful estimate can still point us into a trap
-
-Blind search spent effort because it knew too little.
-
-Heuristic search can save effort because it assumes more.
-
-Those assumptions can be wrong.
+The same maze has shown both the benefit and the cost. We end with that failure still visible.
 
 ---
 
@@ -870,19 +580,11 @@ No improving move.
 Hill climbing stops.
 ```
 
-The goal is close.
-
-A route exists.
-
-The algorithm has legal moves available.
-
-But every legal move initially looks worse.
-
-So the next question is unavoidable:
+A route exists, but every legal move initially looks worse:
 
 > **What if reaching a better solution sometimes requires making a worse move first?**
 
-That is where Week 5 begins.
+Week 5 broadens local search beyond strict hill climbing, asking how local-search methods can escape when strict improvement is not enough.
 
 ---
 
@@ -891,13 +593,13 @@ That is where Week 5 begins.
 If you can answer these without reopening the page, you have the core of Week 4.
 
 1. **[WK-04-01]** What makes a search strategy informed rather than blind?
-2. Why is a heuristic estimate not the same thing as the true remaining cost?
-3. **[WK-04-02]** What information does Manhattan distance use, and what important part of the maze does it ignore?
-4. Why does displaying `h(state)` not change BFS or DFS unless the algorithm actually uses it?
-5. **[WK-04-03]** What three ingredients does hill climbing need: representation, neighbourhood and evaluation?
-6. Why can hill climbing use much less search effort than exhaustive exploration?
-7. **[WK-04-04]** Why can the move `(4,7) -> (4,8)` trap strict hill climbing even though the heuristic value improves?
-8. What does the failure at `(4,8)` tell us about local improvement versus finding the best overall solution?
+2. What is the difference between `h(state)` and the true remaining cost?
+3. **[WK-04-02]** Why does Manhattan distance make sense for four-direction, unit-cost movement?
+4. What important information does Manhattan distance ignore?
+5. Why does displaying `h(state)` not change BFS or DFS?
+6. **[WK-04-03]** What exact rule does our strict hill climber use, including equal-best ties and stopping?
+7. **[WK-04-04]** Why can `(4,8)` trap hill climbing even though legal moves and a route to the goal remain?
+8. Why does one successful 14-move run not prove hill climbing is optimal?
 
 ---
 
@@ -907,35 +609,9 @@ If you can answer these without reopening the page, you have the core of Week 4.
 
 The Week 4 terminology and formal progression follow the existing CT319 *Informed (Heuristic) Search* lecture material on Canvas.
 
-**Highlighted on this Wiki:**
+This page develops heuristic estimates, evaluation and strict hill climbing on the recurring maze, using **representation, neighbourhood and evaluation** to connect with the formal terminology. The trap makes local improvement and its limits observable.
 
-- the move from uninformed to informed search
-- heuristic rules of thumb and evaluation
-- Manhattan distance on the recurring CT319 maze
-- strict hill climbing using representation, neighbourhood and evaluation
-- a short knapsack bridge showing that evaluation need not mean distance
-- the strengths and weaknesses of local improvement
-- local versus global quality
-
-**Additional examples in the formal Canvas material:**
-
-- the Galway hospital example, where extra information delimits the search area
-- the travelling-salesman example
-- the fuller knapsack treatment and formal lecture detail
-
-The Wiki uses the recurring maze to make the central change from Week 3 visible:
-
-```text
-blind search
-        ↓
-add problem-specific information
-        ↓
-evaluate states
-        ↓
-act on the evaluation
-```
-
-The Wiki does not reproduce the complete lecture; the additional examples and formal treatment remain on Canvas.
+The Galway hospital route example, travelling-salesman example and fuller knapsack treatment remain on Canvas. The Wiki supports the live experiment rather than reproducing the complete lecture.
 
 ### Continuity from Weeks 2 and 3
 
@@ -960,9 +636,9 @@ The hill-climbing trap at `(4,7)` / `(4,8)` is derived from the same maze rather
 
 ### Figures
 
-Figures 1–7 were **created for this Wiki**. They use no external image licence.
+Figures 1–5 were **created for this Wiki**. They use no external image licence.
 
-Figures 3, 5 and 6 are Search Lab screenshots rendered from the exact CT319 maze and the Manhattan-distance calculation described on this page.
+Figures 3, 4 and 5 are Search Lab screenshots rendered from the exact CT319 maze and the Manhattan-distance calculation described on this page.
 
 No external images, videos or papers are required for this page.
 
@@ -975,7 +651,7 @@ The [CT319 Search Lab](https://cs-universityofgalway-teaching.github.io/CT319-26
 - visible legal-neighbour evaluation and successor-order tie-breaking
 - successful and trapped runs on the unchanged default maze
 
-The problem definition remains separate from BFS, DFS and hill climbing. No mechanism for accepting sideways or worse moves is included.
+The problem definition remains separate from BFS, DFS and strict hill climbing.
 
 ---
 

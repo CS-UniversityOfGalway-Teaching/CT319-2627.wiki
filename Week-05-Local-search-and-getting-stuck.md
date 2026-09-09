@@ -1,361 +1,131 @@
 # [WEEK 05] Local search and getting stuck
 
-## What if the best route to a better solution begins by getting worse?
+## How can a local search escape when immediate improvement is not enough?
 
 Week 4 ended with a machine that had not run out of legal moves.
-
-It had run out of moves it was willing to accept.
 
 At `(4,8)` in the CT319 maze:
 
 ```text
 Current state: (4,8)
-Heuristic: 2
+h = 2
 
 Legal neighbours:
-UP    -> h = 3
-LEFT  -> h = 3
+UP   -> h = 3
+LEFT -> h = 3
 ```
 
-Strict hill climbing says:
+Strict hill climbing stops.
 
-```text
-STOP
-```
+> **It has not run out of legal moves. It has run out of moves its current rule is willing to accept.**
 
-Not because the goal is unreachable.
-
-Not because the state has no neighbours.
-
-Because every legal move looks worse than the current one.
-
-That creates the central problem for Week 5:
-
-> **What if reaching a better solution requires us to leave the local best behind?**
-
-The formal CT319 material calls the methods in this family **local search**, or sometimes **trajectory methods**. They keep working from a current solution, examine nearby alternatives, and decide where to move next.
-
-This week we use four ideas to understand how local search can escape the limitations of strict hill climbing.
-
-* [**Getting stuck**](#wk-05-01-getting-stuck--local-best-is-not-global-best) — why “no better neighbour” does not mean “no better solution”.
-* [**Try somewhere else**](#wk-05-02-try-somewhere-else--does-the-starting-point-decide-where-we-finish) — why different starting points can lead to different answers.
-* [**Change what nearby means**](#wk-05-03-change-what-nearby-means--variable-neighbourhood-search) — how a larger neighbourhood can expose improvements that a smaller one cannot see.
-* [**Sometimes go the wrong way**](#wk-05-04-sometimes-go-the-wrong-way--simulated-annealing) — why accepting a worse move can be useful rather than irrational.
+Hill climbing is already a **local-search** method: it keeps one current candidate, inspects nearby alternatives and decides where to move. Week 4 used the simplest and strictest version of that rule. Week 5 asks what else a local search can do when strict improvement runs out.
 
 **`WEEK 05 QUESTION`**
 
-> **What if the best route to a better solution begins by getting worse?**
+> **How can a local search escape when immediate improvement is not enough?**
+
+We work through four things.
+
+* We begin with [**getting stuck**](#wk-05-01-getting-stuck--local-best-is-not-global-best), and separate “no better neighbour exists” from “no better solution exists”. That separation exposes the three things a local search can change.
+* [**Try somewhere else**](#wk-05-02-try-somewhere-else--does-the-starting-point-decide-where-we-finish) keeps the rule identical and moves the starting candidate instead.
+* [**Change what nearby means**](#wk-05-03-change-what-nearby-means--variable-neighbourhood-search) keeps the starting point and enlarges the set of candidates the search is allowed to inspect.
+* [**Sometimes go the wrong way**](#wk-05-04-sometimes-go-the-wrong-way--simulated-annealing) keeps both, and changes which moves the search is willing to accept.
 
 ## Three ideas for Week 5
 
-Three ideas carry the page:
+Three design choices carry the page:
 
-* **`LOCAL`** — local search judges candidates using the neighbourhood around the current solution
-* **`NEIGHBOURHOOD`** — what counts as “nearby” is something we define, and that choice changes the search
-* **`ESCAPE`** — escaping a local optimum usually means changing where we start, what we inspect, or what moves we are willing to accept
+* **`START`** — where the search begins
+* **`NEIGHBOURHOOD`** — which alternatives the search is willing to inspect
+* **`ACCEPTANCE`** — which of those candidates the search is willing to move to
 
-The week begins exactly where Week 4 stopped.
+The formal CT319 material groups the methods that vary these choices as **local search**, or sometimes **trajectory methods**. The problem never changes this week. Only these three choices do.
 
 ---
 
 ## [WK-05-01] Getting stuck — Local best is not global best
 
-Strict hill climbing has a simple rule:
+Strict hill climbing has one rule:
 
-> move only to a better neighbour
+> move only to a strictly better neighbour
 
-That rule is fast and easy to understand.
+When no such neighbour exists, it stops. That tells us something exact about the **neighbourhood around the current candidate**. It tells us nothing about the rest of the search space.
 
-It also creates a very specific failure mode.
-
-Suppose the current solution is better than every solution immediately around it.
-
-Strict hill climbing stops.
-
-But that tells us only something about the **local neighbourhood**.
-
-It tells us nothing about the entire search space.
-
-### Local best versus global best
-
-A **local optimum** is a solution that is better than the candidates immediately around it.
-
-A **global optimum** is the best solution in the complete search space.
-
-Those are not the same claim.
-
-```mermaid
-flowchart LR
-    S["Start"] --> L["Local optimum"]
-    L -. "better solutions exist elsewhere" .-> G["Global optimum"]
-```
-
-<sub><em>Figure 1. A local optimum can be the best solution in one neighbourhood while a better solution exists elsewhere in the search space. Diagram created for this Wiki; no external image licence is used.</em></sub>
-
-The key sentence for this week is:
+A **local optimum** is a candidate better than everything immediately around it. A **global optimum** is the best candidate in the whole search space. These are different claims, and the first does not imply the second:
 
 > **“No better neighbour exists” is not the same statement as “no better solution exists.”**
 
-### Return to the Week 4 maze
+### The maze makes the gap concrete
 
-At `(4,8)`:
+At `(4,8)`, `h = 2`, and both legal neighbours have `h = 3`. Under our rule — smaller `h` is better — `(4,8)` is a **local minimum of the heuristic function** for this neighbourhood.
 
-```text
-current h = 2
-```
-
-The two legal neighbours both have:
+Yet the goal is reachable. Week 4 traced the route:
 
 ```text
-h = 3
+(4,8) → (4,7) → (5,7) → (6,7) → (6,8)
+  h=2     h=3     h=2     h=1     h=0
 ```
 
-So under our rule:
-
-```text
-smaller h = better
-```
-
-the current state is a **local minimum of the heuristic function**.
-
-Strict hill climbing refuses to leave it.
-
-Yet a route to the goal still exists.
-
-The goal has:
-
-```text
-h = 0
-```
-
-but getting there requires temporarily moving from:
-
-```text
-h = 2
-```
-
-to:
-
-```text
-h = 3
-```
-
-The failure is therefore not that the search space contains no better state.
-
-The failure is that the algorithm cannot reach the better region while obeying its current rule.
+The search space contains a better state. The algorithm simply cannot reach it while obeying its own acceptance rule, because the first move on that route makes the heuristic worse.
 
 > [!IMPORTANT]
 > **Local search gets stuck because its decisions are local.**
 >
-> It can only act on the candidates it is willing to inspect and accept.
+> It can act only on the candidates it is willing to inspect and the moves it is willing to accept.
 
-### A landscape makes the problem visible
+### So what can actually change?
 
-It is useful to imagine candidate solutions as points on a landscape.
+The maze, the walls, the goal, the legal moves and Manhattan distance are all fixed. Being stuck is not evidence that the problem is unsolvable, so it is worth asking precisely:
 
-```text
-quality
-  ^
-  |
-  |                           GLOBAL
-  |                             /\
-  |            LOCAL           /  \
-  |             /\            /    \
-  |        ____/  \__________/      \____
-  |
-  +--------------------------------------> candidate solution
-```
+> **What can the algorithm change without changing the underlying optimisation problem?**
 
-A strict hill climber moves uphill while an uphill move exists.
-
-Once it reaches the first peak, it stops.
-
-From that position every immediate move looks worse.
-
-The algorithm cannot “see” that a larger peak exists further away because reaching it requires first moving down.
-
-### But what counts as local?
-
-This question matters more than it first appears.
-
-In the maze, a neighbour is one legal move away.
-
-For knapsack, the formal CT319 notes use a binary representation such as:
+There are exactly three answers, and the rest of this page is each one in turn:
 
 ```text
-A B C D E
-0 0 1 0 1
+1. START somewhere else
+2. inspect a different NEIGHBOURHOOD
+3. change the ACCEPTANCE rule
 ```
 
-where each bit tells us whether an item is selected.
+![Strict hill climbing stops at (4,8); three panels name what can change: START, NEIGHBOURHOOD, ACCEPTANCE](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-05/trap-three-choices.svg)
 
-A simple neighbourhood can be defined as:
+<sub><em>Figure 1. At `(4,8)` both legal moves score `h = 3` and the strict rule rejects both, so the search stops with legal moves still available. The three panels name the design choices Week 5 can vary. Diagram created for this Wiki; no external image licence is used.</em></sub>
 
-> **all candidates produced by changing one bit**
-
-From:
-
-```text
-0 0 1 0 1
-```
-
-one neighbour might be:
-
-```text
-0 1 1 0 1
-```
-
-Another might be:
-
-```text
-0 0 1 0 0
-```
-
-The neighbourhood is not something nature gives us.
-
-We chose it.
-
-That means the sentence:
-
-> this candidate is locally optimal
-
-really means:
-
-> this candidate is locally optimal **under this neighbourhood definition**
-
-Change the neighbourhood and the conclusion may change.
-
-### Local optimum depends on the lens
-
-Suppose no one-bit change improves a knapsack solution.
-
-Strict hill climbing stops.
-
-But perhaps changing two bits at the same time reveals a better solution.
-
-Then the candidate was locally optimal only with respect to the one-bit neighbourhood.
-
-This gives us a more precise view of hill-climbing failure:
-
-```text
-current solution
-+
-neighbourhood definition
-+
-evaluation function
-+
-acceptance rule
-```
-
-together determine what the algorithm can see and where it can move.
-
-A failure is therefore not always repaired by changing the evaluation function.
-
-Sometimes the search needs a different neighbourhood.
-
-Sometimes it needs a different starting point.
-
-Sometimes it needs a different rule for accepting moves.
-
-Those are the three repair ideas used in the formal Lecture 4 material.
+Notice what is *not* on that list. We are not changing the maze, and we are not changing Manhattan distance. A different heuristic is a different experiment; these three are changes to the **search**, not to the problem.
 
 ### Why this matters this week
 
-Week 4 showed us a heuristic-guided method getting trapped.
+Week 4 showed a heuristic-guided method getting trapped. Week 5 explains why, and the answer is not “hill climbing is bad”:
 
-Week 5 asks why.
+> **a local method can only act on the possibilities and acceptance rules we give it**
 
-The answer is not simply:
-
-> hill climbing is bad
-
-The deeper answer is:
-
-> **a local method can only make decisions using the local possibilities and acceptance rules we give it**
-
-That gives us three possible escape routes.
-
-The first is the simplest.
-
-What if we start somewhere else?
+The cheapest of the three changes comes first. What if we simply start somewhere else?
 
 ---
 
 ## [WK-05-02] Try somewhere else — Does the starting point decide where we finish?
 
-The formal CT319 notes give one immediate response to hill climbing's local-optimum problem:
+The formal CT319 notes give this as the first idea for improving hill climbing:
 
-> **run hill climbing several times from different initial solutions**
+> **run hill climbing several times, from different initial solutions**
 
-Why might that help?
+Nothing about the climbing rule changes. The starting candidate decides which region of the search space the algorithm meets first, and a strict climber can only improve from where it already is.
 
-Because the starting point determines which part of the search landscape the algorithm encounters first.
+![A landscape with two peaks: Start A climbs to a local optimum, Start B climbs to the global optimum](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-05/different-starts.svg)
 
-### Same algorithm, different start
+<sub><em>Figure 2. The same deterministic rule, neighbourhood and evaluation function, run twice. Start A reaches a local optimum; Start B reaches a better one. Only the initial candidate differs. Diagram created for this Wiki; no external image licence is used.</em></sub>
 
-Imagine two hills.
-
-```text
-quality
-  ^
-  |
-  |       LOCAL                           GLOBAL
-  |        /\                               /\
-  |       /  \                             /  \
-  |  X___/    \___________________________/    \__
-  |
-  +------------------------------------------------> candidate solution
-```
-
-Starting near the first hill makes strict hill climbing climb towards the local optimum.
-
-Now move the starting point.
+Repeating the search from randomly chosen initial candidates and keeping the best result is commonly called **random-restart hill climbing**. The name matters less than the change it makes:
 
 ```text
-quality
-  ^
-  |
-  |       LOCAL                           GLOBAL
-  |        /\                               /\
-  |       /  \                 X__________/  \
-  |  ____/    \_______________/               \__
-  |
-  +------------------------------------------------> candidate solution
+change START
+not the hill-climbing rule
 ```
 
-The algorithm has not changed.
+### One run is evidence about one region
 
-The evaluation has not changed.
-
-The neighbourhood has not changed.
-
-Only the starting solution changed.
-
-The endpoint can therefore change too.
-
-```mermaid
-flowchart TB
-    A["Same local-search rule"] --> B["Start A"]
-    A --> C["Start B"]
-    B --> D["Local optimum 1"]
-    C --> E["Local optimum 2"]
-```
-
-<sub><em>Figure 2. The same deterministic local-search rule can reach different local optima when it begins from different initial solutions. Diagram created for this Wiki; no external image licence is used.</em></sub>
-
-### One run gives local evidence
-
-A single hill-climbing run tells us:
-
-> this is where the algorithm ends from this starting point
-
-That is much weaker than:
-
-> this is the best solution in the entire search space
-
-Multiple starts give us evidence from more than one region.
-
-Conceptually:
+A single hill-climbing run tells us where the algorithm ends *from that starting point*. That is much weaker than a claim about the whole search space. Several starts give evidence from several regions:
 
 ```text
 start 1 -> local optimum A
@@ -364,233 +134,97 @@ start 3 -> local optimum A
 start 4 -> better optimum C
 ```
 
-Then we can keep the best result seen across the runs.
+We keep the best result seen. But we still cannot say it is globally optimal — only that four starts found nothing better.
 
-### Why not try every starting point?
+### Why not restart from everywhere?
 
-Because that destroys the reason we used local search in the first place.
+Because that is exhaustive search again, and avoiding exhaustive search was the point. The trade-off is direct:
 
-If the search space contains millions or billions of possible starting solutions, exhaustively restarting from all of them is simply another expensive search.
-
-So again there is a trade-off:
-
-> **more starts increase coverage, but also increase computation**
-
-Local search does not remove search cost.
-
-It lets us decide where to spend it.
+```text
+more restarts
+→ more regions sampled
+→ more computation
+```
 
 ### Random does not mean careless
 
-In optimisation problems, initial candidates are often generated randomly.
-
-That does not mean the algorithm itself becomes “random nonsense”.
-
-The randomness is used to sample different regions of the search space.
-
-Each individual hill-climbing run can still follow a completely deterministic improvement rule.
-
-The randomness changes:
+Initial candidates are often generated randomly, and that is worth reading carefully. Each individual run can still follow a completely deterministic improvement rule. The randomness changes:
 
 ```text
 where we begin
 ```
 
-not necessarily:
+not:
 
 ```text
 how we climb
 ```
 
-This is a useful general pattern in AI and optimisation.
-
-Randomness can be a mechanism for **exploration**.
-
-### A small classroom experiment
-
-Imagine a landscape with several peaks.
-
-Choose five starting points.
-
-Run strict hill climbing from each.
-
-Record:
-
-```text
-start
-final solution
-final score
-number of moves
-```
-
-Then ask:
-
-> Did the same algorithm always return the same answer?
-
-If not, the starting point is part of the experiment.
-
-The result of a local-search method should never be discussed without considering how the initial solution was chosen.
+This is a general pattern worth carrying forward: **randomness can be a mechanism for exploration**. Highlight 4 uses randomness for a different job, in a different place.
 
 ### Why this matters this week
 
-Changing the starting point is one way to avoid trusting a single local optimum too much.
+Restarting avoids trusting a single local optimum too much. But every run still uses the same neighbourhood, so every run is still blind to the same alternatives. If the better candidate lies just outside what our neighbourhood can see, restarting only re-samples the same blindness.
 
-But each run still uses the same neighbourhood.
-
-If the better solution lies just beyond what our neighbourhood can see, restarting may still waste time.
-
-The next idea changes something more fundamental:
-
-> **what counts as nearby?**
+That points at the second change: **what counts as nearby?**
 
 ---
 
 ## [WK-05-03] Change what “nearby” means — Variable neighbourhood search
 
-The formal CT319 Local Search lecture returns to knapsack for this idea.
+The formal CT319 lecture returns to knapsack here, and so do we — not to reteach knapsack, but because its representation makes “nearby” something we can literally count.
 
-Previously, a small neighbourhood was defined by changing one item at a time.
-
-With five items:
+A candidate is a bit string over five items:
 
 ```text
 A B C D E
+
+0 = item not selected
+1 = item selected
 ```
 
-starting from:
+Week 4 used a one-bit change as the neighbourhood operator. From `00000`, that gives exactly five candidates — take A, take B, take C, take D, take E.
+
+Now allow two bits to change at once. For five items there are
 
 ```text
-0 0 0 0 0
+C(5,2) = 4 + 3 + 2 + 1 = 10
 ```
 
-the one-bit neighbourhood contains five candidates:
+two-item combinations, so the larger neighbourhood exposes ten candidates from the same current solution.
 
-```text
-1 0 0 0 0
-0 1 0 0 0
-0 0 1 0 0
-0 0 0 1 0
-0 0 0 0 1
-```
+![Concentric rings around the candidate 00000: an inner ring of five one-bit neighbours and an outer ring of ten two-bit neighbours](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-05/knapsack-neighbourhoods.svg)
 
-Five possible one-item changes.
+<sub><em>Figure 3. The same current solution under two neighbourhood definitions. The inner ring holds the five candidates one bit away; the outer ring holds the ten candidates two bits away. Nothing about the problem changed — only the operator that decides which candidates count as neighbours. Diagram created for this Wiki; no external image licence is used.</em></sub>
 
-### Make a bigger move
+The comparison the formal notes draw is exactly this trade-off:
 
-Now change two bits at a time.
+| | Small neighbourhood | Larger neighbourhood |
+|---|---|---|
+| **Operator** | change 1 item | change 2 items |
+| **Candidates** | 5 | 10 |
+| **Cost per iteration** | cheap | higher |
+| **Chance of an escape** | lower | higher |
 
-Examples include:
+### The escape may be two changes away
 
-```text
-1 1 0 0 0
-1 0 1 0 0
-1 0 0 1 0
-1 0 0 0 1
-0 1 1 0 0
-0 1 0 1 0
-...
-```
+Suppose every one-bit neighbour of the current solution is worse. Strict hill climbing using that neighbourhood stops.
 
-For five items there are:
+Now suppose one two-bit neighbour has a better feasible evaluation. That candidate was always in the search space. The algorithm simply did not classify it as a neighbour.
 
-```text
-10
-```
+So the sentence:
 
-different two-item combinations.
+> this candidate is locally optimal
 
-So the larger neighbourhood exposes more candidate solutions.
+always means:
 
-The formal notes use exactly this comparison:
+> this candidate is locally optimal **under this neighbourhood definition**
 
-```text
-small neighbourhood
-change 1 item
--> 5 candidates
-
-large neighbourhood
-change 2 items
--> 10 candidates
-```
-
-The larger neighbourhood costs more to inspect.
-
-But it may reveal an improvement that no single-bit move can reach.
-
-### The better solution may not be one move away
-
-Suppose the current solution is:
-
-```text
-0 1 1 1 1
-```
-
-and every one-bit change is worse.
-
-Strict hill climbing using the one-bit neighbourhood says:
-
-```text
-STOP
-```
-
-But suppose this two-bit change is better:
-
-```text
-0 1 1 1 1
-      ↓   ↓
-1 1 0 1 1
-```
-
-The better candidate was always in the search space.
-
-The algorithm simply did not classify it as a neighbour.
-
-That gives us the central idea:
-
-> **Sometimes the escape is not to accept a worse nearby solution. It is to change what “nearby” means.**
-
-### Small versus large neighbourhoods
-
-A small neighbourhood has an obvious advantage:
-
-- fewer candidates to evaluate
-- cheaper iteration
-- simpler search
-
-But it also has an obvious weakness:
-
-- fewer ways to escape a local optimum
-
-A large neighbourhood reverses the trade-off:
-
-- more candidates
-- more expensive iteration
-- more chances to expose a useful move
-
-```mermaid
-flowchart LR
-    C["Current solution"] --> S["Small neighbourhood<br/>few candidates"]
-    C --> L["Large neighbourhood<br/>more candidates"]
-    S -->|"cheap"| A["May miss improvements"]
-    L -->|"expensive"| B["May reveal new improvements"]
-```
-
-<sub><em>Figure 3. Enlarging the neighbourhood increases the number of candidate solutions examined. This costs more computation but can reveal improvements invisible to a smaller neighbourhood. Diagram created for this Wiki; no external image licence is used.</em></sub>
+Change the definition and the conclusion can change with it. Sometimes the escape is not to accept a worse candidate — it is to redefine what counts as nearby.
 
 ### Variable Neighbourhood Search
 
-The formal notes introduce **Variable Neighbourhood Search (VNS)** as an adaptation of hill climbing.
-
-The core idea is simple:
-
-1. search the small neighbourhood
-2. if a better solution exists, move there
-3. continue using the small neighbourhood
-4. if the small neighbourhood gives no improvement, inspect a larger neighbourhood
-5. if the larger neighbourhood finds an improvement, move there
-6. return to the small neighbourhood
-
-In pseudocode:
+The formal notes call the resulting method **Variable Neighbourhood Search (VNS)**, described as hill climbing with two neighbourhoods defined instead of one:
 
 ```python
 current = initial_solution
@@ -600,85 +234,53 @@ while True:
 
     if better is not None:
         current = better
-        continue
+        continue                    # stay in the small neighbourhood
 
     better = best_improvement(current, neighbourhood="large")
 
     if better is not None:
         current = better
-        continue
+        continue                    # move, then go back to the small one
 
     break
 ```
 
-This is deliberately simplified to match the CT319 idea.
+![The VNS loop: stay in the small neighbourhood while it improves, escape through the larger one, then return](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-05/vns-behaviour.svg)
 
-The important change is not the Python.
-
-It is the search behaviour:
-
-```text
-small move first
-        ↓
-no improvement?
-        ↓
-try a larger move
-```
+<sub><em>Figure 4. VNS inspects the small neighbourhood first and only reaches for the larger one when the small one offers no improvement. After a successful larger move it returns to the small neighbourhood. Diagram created for this Wiki; no external image licence is used.</em></sub>
 
 ### Why return to the small neighbourhood?
 
-Suppose the large neighbourhood lets us escape into a new region.
+This is the part worth arguing about in class, because “bigger is better” is the tempting wrong answer.
 
-Once we arrive there, small changes may again be useful and cheap.
+- Small neighbourhoods are **cheaper** to inspect, and most iterations are ordinary improving iterations.
+- After escaping into a new region, cheap improvements are often available again.
+- The larger neighbourhood is an **escape mechanism**, not a permanent setting.
 
-So VNS does not simply say:
-
-> always use the biggest neighbourhood possible
-
-It says:
-
-> **change neighbourhood when the current one stops being useful**
-
-That is a more economical strategy.
+VNS does not say *always use the largest neighbourhood*. It says **change neighbourhood when the current one stops being useful**, and change back when it becomes useful again.
 
 ### A neighbourhood is a design decision
 
-This also returns us to Week 2.
+This connects straight back to Week 2:
 
-Representation determines what a candidate solution looks like.
+```text
+REPRESENTATION   defines what a candidate looks like
+NEIGHBOURHOOD    defines what nearby alternatives look like
+EVALUATION       defines what better means
+```
 
-Neighbourhood determines what a nearby candidate looks like.
-
-Evaluation determines which candidates are better.
-
-These decisions are connected.
-
-For a different representation, the one-bit/two-bit idea may make no sense at all.
-
-In a route problem, a neighbourhood could mean changing part of a route.
-
-In scheduling, it might mean swapping two jobs.
-
-In a game, it might mean all legal moves from the current board.
+The one-bit/two-bit idea makes sense for a bit string and no sense at all for something else. In a route problem a neighbourhood might mean reversing part of a route; in scheduling, swapping two jobs; in the maze, moving to a legal adjacent cell.
 
 > [!NOTE]
-> **“Neighbourhood” is a computational definition, not a universal physical idea.**
+> **“Neighbourhood” is a computational definition, not a physical fact.**
 >
-> The algorithm can only inspect the moves our representation and neighbourhood operator make available.
+> The algorithm can inspect only what the representation and the neighbourhood operator make available.
 
 ### Why this matters this week
 
-VNS escapes some local optima by changing what the algorithm is allowed to inspect.
+VNS escapes by changing what the algorithm is allowed to *inspect*. But there is one more possibility, and the maze has been demonstrating it since Week 4.
 
-But there is another possibility.
-
-What if the right escape is already in the small neighbourhood — and it simply looks worse right now?
-
-That takes us back to `(4,8)` in the maze.
-
-There are legal exits.
-
-Strict hill climbing just refuses them.
+At `(4,8)` the useful move is already in the small neighbourhood. It is legal, it is one step away, and the rule refuses it — because it looks worse.
 
 What happens if we sometimes say yes?
 
@@ -686,375 +288,146 @@ What happens if we sometimes say yes?
 
 ## [WK-05-04] Sometimes go the wrong way — Simulated annealing
 
-At `(4,8)` in the maze:
+> **What if escaping requires getting worse first?**
 
-```text
-current h = 2
-```
+At `(4,8)` the current heuristic is `2` and both legal exits score `3`. Strict hill climbing says `worse → reject`, and that single rule is the whole trap.
 
-and both legal exits have:
-
-```text
-h = 3
-```
-
-Strict hill climbing says:
-
-```text
-worse -> reject
-```
-
-That is exactly why it remains trapped.
-
-Simulated annealing changes the rule.
+Simulated annealing changes only the acceptance rule:
 
 ```text
 better move
--> accept
+→ accept
 
 worse move
--> maybe accept
+→ maybe accept
 ```
 
-The crucial word is:
+The important word is **maybe**. Accepting *every* worse move would discard the heuristic and let the search wander; accepting none is exactly the behaviour that got stuck. Simulated annealing sits between the two, and controls where.
 
-> **maybe**
+### Temperature controls the willingness
 
-### Why accept a worse move?
-
-Because local improvement and global improvement are not the same thing.
-
-A temporary decrease in quality may be the only route out of a local optimum.
-
-In our maze:
+The formal notes motivate that control with the slow cooling of metal. The useful part for us is the behaviour it describes:
 
 ```text
-(4,8) h=2
-   ↓ worse
-(4,7) h=3
-```
-
-looks like a step backwards.
-
-But from `(4,7)` the agent can choose the other branch:
-
-```text
-(5,7) h=2
-(6,7) h=1
-(6,8) h=0
-```
-
-So the worse move can reopen access to the goal.
-
-```mermaid
-flowchart LR
-    L["Local trap<br/>h = 2"] -->|"accept worse move"| W["h = 3"]
-    W --> B["better region"]
-    B --> G["goal<br/>h = 0"]
-```
-
-<sub><em>Figure 4. A temporary worsening can allow local search to leave a trap and enter a region containing better solutions. Diagram created for this Wiki; no external image licence is used.</em></sub>
-
-### But accepting every worse move would be pointless
-
-Suppose the algorithm accepts every candidate regardless of quality.
-
-Then the heuristic stops guiding the search.
-
-The method can wander.
-
-So simulated annealing uses **controlled willingness** to accept worse moves.
-
-Early in the search it is more adventurous.
-
-Later it becomes increasingly conservative.
-
-This behaviour is controlled by a value called **temperature**.
-
-### Temperature as search behaviour
-
-At high temperature:
-
-> the search is more willing to accept a worse solution
-
-At low temperature:
-
-> the search is less willing to accept a worse solution
-
-As the temperature falls:
-
-```text
-high T
-more exploration
-more willingness to move downhill
+HIGH TEMPERATURE
+more exploratory · a worse move is often accepted
 
         ↓
 
-medium T
-some risk remains
+MEDIUM TEMPERATURE
+some willingness to worsen remains
 
         ↓
 
-low T
-mostly accepts improvements
-behaves more greedily
+LOW TEMPERATURE
+conservative · mostly prefers improvement
 ```
 
-The formal CT319 notes motivate this using the physical process of slowly cooling metal.
+Early in the search a substantial decrease in value can be tolerated. Later, less. Near the end, almost none — and the method behaves much like strict hill climbing again.
 
-At the beginning, substantial decreases in quality can be tolerated.
+> [!NOTE]
+> **What controls “maybe”?**
+>
+> A common simulated-annealing rule is
+>
+> `P(accept a worse move) = exp(-Δ / T)`
+>
+> where `Δ` is how much worse the candidate is and `T` is the current temperature. Larger worsening is less likely to be accepted; higher temperature makes worsening more likely to be accepted. You do not need to derive this expression to read the behaviour off the run.
 
-Over time, the acceptable decrease becomes smaller.
-
-Near the end, almost no decrease is accepted.
-
-### The probability rule
-
-A common form of the rule is:
+Two relationships are enough:
 
 ```text
-P(accept worse move) = exp(-Δ / T)
+small penalty → easier to accept        large penalty → harder to accept
+high T        → easier to accept        low T         → harder to accept
 ```
 
-where:
+### Watch it happen at `(4,8)`
 
-- `Δ` is how much worse the candidate is
-- `T` is the current temperature
+The Search Lab has an **Anneal** mode that runs this rule on the unchanged maze. Because the acceptance draw is seeded, the same seed replays the same run every time, so the demonstration is reproducible rather than lucky.
 
-For a minimisation problem such as our maze heuristic:
+With the default seed `743` and the Week 2 successor order, the run descends to `(4,8)` in fourteen steps — arriving at the exact Week 4 trap — and then meets the same two worse-looking moves. It refuses one and takes the other.
+
+| Step 15 — rejected | Step 16 — accepted |
+|---|---|
+| [![At (4,8) the lab proposes UP to (3,8), delta plus one, and rejects it](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-05/anneal-reject-4-8.png)](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-05/anneal-reject-4-8.png) | [![At (4,8) the lab proposes LEFT to (4,7), delta plus one, and accepts it](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-05/anneal-accept-4-8.png)](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-05/anneal-accept-4-8.png) |
+| `UP → (3,8)`, `Δ = +1`, `T = 2.10`, `P = 0.622`, draw `0.831` → **reject** | `LEFT → (4,7)`, `Δ = +1`, `T = 1.98`, `P = 0.603`, draw `0.198` → **accept** |
+
+<sub><em>Figure 5. Two consecutive steps at the same state, under almost the same temperature and almost the same probability. The rule is not “accept worse moves”; it is “accept a worse move with a controlled probability”. Screenshots created for this Wiki from the CT319 Search Lab; no external image licence is used.</em></sub>
+
+The accepted move is `LEFT → (4,7)` — precisely the move Week 4's strict rule rejected. From there the run continues `(5,7) → (6,7) → (6,8)` and finishes.
+
+[![The completed annealing run: goal reached in 16 moves with one worse move accepted](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-05/anneal-complete.png)](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-05/anneal-complete.png)
+
+<sub><em>Figure 6. The same seeded run reaches `(6,8)` in 16 moves, having accepted exactly one worse move and rejected seven others along the way. On the same maze, the strict rule that enters `(4,8)` stops there permanently. Screenshot created for this Wiki from the CT319 Search Lab; no external image licence is used.</em></sub>
+
+> [!IMPORTANT]
+> **In this maze every legal move changes `h` by exactly one.**
+>
+> Four-direction movement changes one coordinate by one, so `Δ` is always `+1` or `−1`. That makes the maze a clean demonstration of the **temperature** half of the rule: with the penalty fixed, only `T` decides how willing the search is. A problem with varying penalties would exercise the other half.
+
+### Can it still fail?
+
+Yes, and it is worth saying so plainly.
 
 ```text
-Δ = h(candidate) - h(current)
+cool too quickly → becomes greedy early → may still get stuck
+cool more slowly → explores longer      → costs more computation
 ```
 
-A worse move gives:
+The sequence of temperatures is the **cooling schedule**, and no single schedule is best for every problem. A run can also spend its budget in poor regions, or cool without ever reaching the goal — the Search Lab reports exactly that when it happens.
 
-```text
-Δ > 0
-```
+The claim is not that simulated annealing solves local search. It is that:
 
-You do not need to memorise the exponential expression to understand the behaviour.
-
-The important relationships are:
-
-```text
-small penalty
--> easier to accept
-
-large penalty
--> harder to accept
-
-high temperature
--> easier to accept
-
-low temperature
--> harder to accept
-```
-
-### One probability, four situations
-
-Suppose two worse moves are available.
-
-Move A is only slightly worse.
-
-Move B is much worse.
-
-At high temperature, both may occasionally be accepted.
-
-At low temperature, B becomes very unlikely and A may still occasionally pass.
-
-This creates a search that gradually changes character:
-
-```text
-early
-explore widely
-
-late
-settle down
-```
-
-That is where the word **annealing** becomes computationally useful.
-
-### Randomness is doing a specific job
-
-Simulated annealing uses randomness.
-
-But again, random does not mean uncontrolled.
-
-The random draw decides whether a worse move is accepted under a probability determined by:
-
-```text
-how bad the move is
-+
-current temperature
-```
-
-So the method mixes:
-
-```text
-evaluation
-+
-controlled randomness
-```
-
-The randomness exists to make escape possible.
-
-### Can simulated annealing still fail?
-
-Yes.
-
-It can cool too quickly.
-
-It can spend too long in poor regions.
-
-It can accept an unhelpful sequence of moves.
-
-It can finish without reaching the global optimum.
-
-The important claim is not:
-
-> simulated annealing always solves local-search problems
-
-The important claim is:
-
-> **allowing occasional worse moves gives the search a mechanism strict hill climbing does not have**
-
-That mechanism can help it escape local optima.
-
-### The cooling schedule matters
-
-The sequence of temperature values is called the **cooling schedule**.
-
-Conceptually:
-
-```text
-T0 > T1 > T2 > ... > 0
-```
-
-Cool very quickly:
-
-> the search becomes greedy early and may still get trapped
-
-Cool slowly:
-
-> the search explores longer, but costs more computation
-
-Again we find a familiar CT319 pattern:
-
-> better search behaviour usually comes with a cost
-
-There is no single cooling schedule that is automatically best for every problem.
-
-### Local search as a family
-
-The formal lecture closes by grouping these methods under **local search**, sometimes also called **trajectory methods**.
-
-They share a broad pattern:
-
-```text
-start with one current solution
-        ↓
-inspect nearby alternatives
-        ↓
-decide whether to move
-        ↓
-repeat
-```
-
-The variations change how that movement works.
-
-**Strict hill climbing**
-
-```text
-better neighbour?
-yes -> move
-no  -> stop
-```
-
-**Multiple starts**
-
-```text
-repeat the search from different initial solutions
-```
-
-**Variable Neighbourhood Search**
-
-```text
-small neighbourhood fails?
-try a larger neighbourhood
-```
-
-**Simulated annealing**
-
-```text
-worse move?
-maybe accept it
-```
-
-They are different answers to the same basic problem:
-
-> **How much freedom should a local search have when immediate improvement is not enough?**
+> **allowing occasional worse moves gives the search an escape mechanism that strict hill climbing does not have**
 
 ### Why this matters this week
 
-Week 5 began with a local-search algorithm trapped by its own strictness.
+Week 4 ended with a reachable goal the algorithm could not reach. The obstacle was never the maze. It was one line of the acceptance rule, and changing that line is enough to reopen the route.
 
-We now have three ways to change that behaviour:
+---
 
-**`LOCAL`**  
-reminds us that local search sees only the region around the current candidate
+## Three ways to escape
 
-**`NEIGHBOURHOOD`**  
-reminds us that “nearby” is a design choice and can be changed
+All three methods this week attack the same failure, and each changes exactly one design choice.
 
-**`ESCAPE`**  
-reminds us that leaving a local optimum may require a different start, a different neighbourhood, or a temporarily worse move
+![From a stuck hill climber, three routes: START to random restart, NEIGHBOURHOOD to VNS, ACCEPTANCE to simulated annealing](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-05/three-escapes.svg)
 
-The algorithms differ.
+<sub><em>Figure 7. Each method changes one of the three design choices and leaves the other two alone. Diagram created for this Wiki; no external image licence is used.</em></sub>
 
-The problem they are trying to solve is the same.
+**`START`** — begin from a different initial candidate, and keep the best result across runs. The rule that climbs is untouched. This is *random-restart hill climbing*.
+
+**`NEIGHBOURHOOD`** — enlarge the set of candidates the search may inspect when the current set offers nothing, then return to the cheaper one. This is *Variable Neighbourhood Search*.
+
+**`ACCEPTANCE`** — allow a temporarily worse move, with a probability that falls as the temperature falls. This is *simulated annealing*.
+
+The comparison worth holding on to is not a ranking. It is that one broad problem, one representation and one evaluation function can produce three genuinely different searches, because three different design choices were varied.
 
 ---
 
 ## Before Week 6
 
-Everything we have done so far keeps one **current solution** at the centre of the search.
-
-Hill climbing:
+Every method on this page keeps **one current candidate** at the centre of the search.
 
 ```text
-one current solution
+hill climbing         one current solution
+random restart        one current solution at a time, repeated
+VNS                   one current solution, two neighbourhoods
+simulated annealing   one current solution, a softer acceptance rule
 ```
 
-Variable Neighbourhood Search:
+That is what makes them trajectory methods: a single path through the search space, one candidate handed to the next.
 
-```text
-one current solution
-different neighbourhood sizes
-```
-
-Simulated annealing:
-
-```text
-one current solution
-more flexible acceptance
-```
-
-Even multiple-start hill climbing normally runs one trajectory at a time.
-
-So there is another obvious question:
+So there is an obvious question left:
 
 > **What if we searched with many candidate solutions at the same time?**
-
-That changes the structure of the search completely.
 
 Instead of one trajectory:
 
 ```text
-solution -> solution -> solution -> solution
+solution → solution → solution → solution
 ```
 
-we can maintain a **population**.
+we could maintain a **population**.
 
 That is where Week 6 begins.
 
@@ -1064,14 +437,14 @@ That is where Week 6 begins.
 
 If you can answer these without reopening the page, you have the core of Week 5.
 
-1. **[WK-05-01]** Why does “no better neighbour exists” not prove that the current solution is globally optimal?
-2. How can changing the neighbourhood definition change whether a candidate appears locally optimal?
-3. **[WK-05-02]** Why can the same hill-climbing rule return different results from different starting solutions?
-4. What is the computational cost of using more restarts?
-5. **[WK-05-03]** Why can a larger neighbourhood escape a local optimum that a smaller neighbourhood cannot?
-6. What trade-off does Variable Neighbourhood Search make when it inspects larger neighbourhoods?
-7. **[WK-05-04]** Why can accepting a worse move help a local-search method?
-8. In simulated annealing, how do the size of the penalty and the temperature affect the chance of accepting a worse move?
+1. **[WK-05-01]** Why does “no better neighbour exists” not prove that the current candidate is globally optimal?
+2. What three design choices can we change when strict hill climbing gets stuck, and which of them changes the problem itself?
+3. **[WK-05-02]** Why can the same deterministic rule return different results from different starting candidates?
+4. What is the trade-off of using more restarts?
+5. **[WK-05-03]** Why can enlarging the neighbourhood expose an improvement that a smaller one cannot reach?
+6. Why does VNS return to the small neighbourhood after a successful move in the larger one?
+7. **[WK-05-04]** Why can accepting a worse move help a local-search method, and why must that acceptance be controlled?
+8. What roles do the size of the penalty and the temperature play in whether a worse move is accepted?
 
 ---
 
@@ -1079,74 +452,56 @@ If you can answer these without reopening the page, you have the core of Week 5.
 
 ### CT319 source material
 
-The Week 5 progression follows the existing CT319 *Lecture 4: Local Search* material on Canvas.
+The Week 5 progression follows the existing CT319 *Lecture 4: Local Search* material on Canvas, in particular its treatment of:
 
-The formal lecture:
+- hill climbing's tendency to become stuck in local optima
+- Idea 1 — running hill climbing from different initial solutions
+- Idea 2a — performing a bigger jump, developed into Variable Neighbourhood Search
+- the one-item and two-item knapsack neighbourhoods, and the 5-versus-10 candidate comparison
+- small versus large neighbourhoods: few solutions and easy to compute, against many solutions and harder to compute
+- the VNS algorithm, including its return to the small neighbourhood after a successful larger move
+- Idea 2b — accepting a decrease in value for a short time, developed into Simulated Annealing, with the slow-cooling analogy
+- the grouping of these methods as **local search**, or **trajectory methods**
 
-- reviews hill climbing and its tendency to become stuck in local optima
-- proposes running hill climbing from multiple initial solutions
-- introduces larger neighbourhoods as an escape mechanism
-- compares one-item and two-item knapsack neighbourhoods
-- introduces Variable Neighbourhood Search
-- introduces accepting worse solutions through Simulated Annealing
-- explains the cooling idea using the metal-annealing analogy
-- groups these approaches as local-search or trajectory methods
+Two things are more explicit here than in the slides. The three escape mechanisms are named as changes to **START**, **NEIGHBOURHOOD** and **ACCEPTANCE**, so the methods can be compared rather than listed. The acceptance probability `exp(-Δ/T)` is stated once as optional depth: the slides describe the cooling behaviour without requiring the expression, and the teaching spine here is the behaviour.
 
-The Wiki develops those ideas through the same conceptual thread used in Weeks 2–4 rather than reproducing every slide.
+### Continuity from Week 4
 
-### Wiki highlights
+The maze problem definition is inherited unchanged: a 7 × 9 grid, `START = (0,0)`, `GOAL = (6,8)`, the same walls and moves, and the same `neighbours(state)`, `is_goal(state)` and Manhattan `heuristic(state)`.
 
-The live Wiki concentrates on:
-
-- local versus global quality
-- the effect of the starting solution
-- neighbourhood size as a design decision
-- Variable Neighbourhood Search
-- accepting worse moves
-- temperature and controlled exploration in Simulated Annealing
-- the transition from single-solution trajectory methods to population-based search
-
-The formal Canvas slides remain the broader lecture reference.
+The Week 4 trap at `(4,8)` is both the opening anchor and the main simulated-annealing example, rather than a fresh artificial landscape, and the escape route `(4,8) → (4,7) → (5,7) → (6,7) → (6,8)` is the one Week 4 identified.
 
 ### Examples
 
-The knapsack neighbourhood examples follow the representation used in the formal CT319 material:
+The knapsack neighbourhood follows the binary representation used in the formal CT319 material — five items `A B C D E`, `0` for not selected and `1` for selected — and the neighbourhood sizes of 5 and 10 come directly from those slides.
 
-```text
-A B C D E
-0/1 selection
-```
-
-The Wiki uses these examples to show why a larger neighbourhood creates more candidate solutions.
-
-The maze example reuses the same CT319 problem from Weeks 2–4:
-
-```text
-START = (0,0)
-GOAL  = (6,8)
-```
-
-The Week 4 hill-climbing trap at `(4,8)` is reused to explain why temporarily accepting a worse move can be useful.
+The two-bit escape is stated **schematically** rather than as a specific bit-string transition. The slides give item weights and values, but the capacity that decides feasibility stays in the lecture, so this page makes no numerical claim about a particular improving candidate.
 
 ### Figures
 
-Figures 1–4 were **created for this Wiki** and use no external image licence.
+Figures 1–7 were **created for this Wiki**. They use no external image licence.
 
-No external images, videos or papers are required for this starting version.
+- Figures 1, 2, 3, 4 and 7 are original diagrams.
+- Figures 5 and 6 are CT319 Search Lab screenshots of the unchanged default maze, the Week 2 successor order and annealing seed `743`. The values shown — `Δ`, temperature, `P` and the random draw — are the values the lab computes for those steps.
 
-### Classroom artefact
+No external images, videos, papers or interactives are used: the recurring maze, the formal knapsack representation and the Search Lab already cover the week.
 
-The Week 5 live demonstration should continue the same CT319 Search Lab used in previous weeks.
+### Software
 
-The key classroom behaviours are:
+- 🧪 [**CT319 Search Lab**](https://cs-universityofgalway-teaching.github.io/CT319-2627/search-lab/) — the same artefact used in Weeks 3 and 4, extended for Week 5 with an **Anneal** mode:
+  - one legal neighbour proposed per step, with the current state, current `h`, candidate state, candidate `h`, `Δ`, temperature, `P(accept)`, the random draw and the accept/reject result all displayed
+  - a seeded generator and a fixed cooling schedule, so a given seed replays the same run for a classroom demonstration; the seed is editable on the page
+  - a `COOLED WITHOUT REACHING THE GOAL` outcome when a run exhausts its step budget
 
-- demonstrate the Week 4 hill-climbing trap
-- change starting points on a simple landscape
-- compare small and large neighbourhoods
-- allow a controlled worse move
-- show how decreasing temperature changes simulated-annealing behaviour
+  The lab remains a maze visualiser. Knapsack neighbourhoods and VNS are taught with Figures 3 and 4 rather than forced into the maze interface.
 
-The artefact should remain a teaching visualisation rather than a production optimiser.
+### Classroom experiment
+
+1. Select **Anneal** and keep the default maze, the order `UP → DOWN → LEFT → RIGHT` and seed `743`.
+2. Step fourteen times. The current state is `(4,8)`, `h = 2` — the Week 4 stopping point.
+3. Step once for the rejected proposal, once more for the accepted one, then run to the goal.
+4. Switch to **Hill climb** with the order `UP → RIGHT → DOWN → LEFT`: same maze, same heuristic, different acceptance rule, different outcome.
+5. Change the seed and re-run, to show the mechanism is general and the particular run is not.
 
 ---
 
