@@ -1,21 +1,26 @@
 # [WEEK 09] Classification
 
-> **How can a machine decide which category a new example belongs to?**
+## How can a machine decide which category a new example belongs to?
 
 Week 8 introduced learning from data and experience. Week 9 narrows that idea to **labelled examples**: how do known answers become category predictions for new cases?
 
----
+This Wiki concentrates on five highlights.
 
-## Three ideas to keep in view
+* [**From examples to categories**](#wk-09-01-from-examples-to-categories--what-are-we-asking-the-machine-to-learn) — what a supervised task asks for when the training examples already carry answers.
+* [**Ask the neighbours**](#wk-09-02-ask-the-neighbours--how-does-knn-make-a-decision) — how KNN predicts by consulting the labelled examples nearest to a new case.
+* [**Learn the rules instead**](#wk-09-03-learn-the-rules-instead--what-does-a-decision-tree-do-differently) — how a decision tree learns a sequence of decisions instead of keeping the examples.
+* [**Good on what data?**](#wk-09-04-good-on-what-data--did-the-classifier-actually-learn) — why scoring well on the training examples does not establish that anything was learned.
+* [**Representation first**](#wk-09-05-representation-first--what-does-the-classifier-actually-see) — what the algorithm actually receives once a customer, an email or a photograph becomes features.
 
-**EXAMPLES**  
-The learner sees cases we already know something about.
+**`WEEK 09 QUESTION`**
 
-**DECISIONS**  
-A classifier must assign a new case to one of a set of categories.
+> **How can a machine decide which category a new example belongs to?**
 
-**GENERALISATION**  
-Doing well on examples it has already seen is not enough. The real question is what happens next.
+## Three ideas for Week 9
+
+* **`EXAMPLES`** — the learner sees cases we already know something about
+* **`DECISIONS`** — a classifier must assign a new case to one of a set of categories
+* **`GENERALISATION`** — doing well on examples it has already seen is not enough; the real question is what happens next
 
 ---
 

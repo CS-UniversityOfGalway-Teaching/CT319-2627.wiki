@@ -1,6 +1,6 @@
 # [WEEK 11] Trustworthy AI
 
-> **When should we trust an AI system?**
+## When should we trust an AI system?
 
 Over the last three weeks, we asked whether a machine can learn from data, classify new examples, discover structure and make recommendations.
 
@@ -14,18 +14,23 @@ Suppose people actually use it.
 
 > **Is that enough?**
 
----
+This Wiki concentrates on five highlights.
 
-## Three ideas to keep in view
+* [**Accurate, but trustworthy?**](#wk-11-01-accurate-but-trustworthy--is-good-performance-enough) — why a headline accuracy figure does not settle whether a system should be relied on.
+* [**The data were biased before the model arrived**](#wk-11-02-the-data-were-biased-before-the-model-arrived--where-can-unfairness-enter) — where unfairness enters the sequence of choices that builds a system.
+* [**Just because we can collect it**](#wk-11-03-just-because-we-can-collect-it--how-much-data-should-an-ai-system-use) — how much data a system should use, rather than how much it could.
+* [**Why did the model say no?**](#wk-11-04-why-did-the-model-say-no--what-does-transparency-actually-require) — what transparency actually requires of an explanation.
+* [**From principles to responsibility**](#wk-11-05-from-principles-to-responsibility--who-is-accountable) — who remains accountable, worked through a fictional university system.
 
-**FAIRNESS**  
-A system can perform well overall while treating groups very differently.
+**`WEEK 11 QUESTION`**
 
-**PRIVACY**  
-More data are not automatically better data.
+> **When should we trust an AI system?**
 
-**ACCOUNTABILITY**  
-Someone must remain responsible for how an AI system is designed, deployed and used.
+## Three ideas for Week 11
+
+* **`FAIRNESS`** — a system can perform well overall while treating groups very differently
+* **`PRIVACY`** — more data are not automatically better data
+* **`ACCOUNTABILITY`** — someone must remain responsible for how an AI system is designed, deployed and used
 
 ---
 

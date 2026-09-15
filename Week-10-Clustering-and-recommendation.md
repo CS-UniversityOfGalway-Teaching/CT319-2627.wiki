@@ -1,23 +1,28 @@
 # [WEEK 10] Clustering and recommendation
 
-> **Can a machine discover useful structure when nobody tells it the correct groups?**
+## Can a machine discover useful structure when nobody tells it the correct groups?
 
 Week 9 used labelled examples to predict a category. Week 10 removes those labels: the points remain, but their class names disappear.
 
 What structure can the machine still justify?
 
----
+This Wiki concentrates on five highlights.
 
-## Three ideas to keep in view
+* [**Remove the labels**](#wk-10-01-remove-the-labels--what-can-the-machine-still-see) — what remains visible to the machine once the class names are taken away.
+* [**Move the centres**](#wk-10-02-move-the-centres--how-does-k-means-discover-groups) — how K-means turns a chosen `k` into groups by repeatedly reassigning points and moving centroids.
+* [**What if the groups are not blobs?**](#wk-10-03-what-if-the-groups-are-not-blobs--does-every-algorithm-see-the-same-structure) — what happens when the data do not form compact regions around centres.
+* [**People who liked this also liked...**](#wk-10-04-people-who-liked-this-also-liked--where-do-recommendations-come-from) — how patterns of similarity and preference turn into recommendations.
+* [**Useful pattern or misleading pattern**](#wk-10-05-useful-pattern-or-misleading-pattern--what-can-go-wrong) — why a clustering is an output to interpret, and what cold start costs a recommender.
 
-**STRUCTURE**  
-Useful patterns can exist even when no labels are supplied.
+**`WEEK 10 QUESTION`**
 
-**SIMILARITY**  
-How we define “similar” changes the groups we discover.
+> **Can a machine discover useful structure when nobody tells it the correct groups?**
 
-**PREFERENCE**  
-Patterns across people and items can be used to make recommendations.
+## Three ideas for Week 10
+
+* **`STRUCTURE`** — useful patterns can exist even when no labels are supplied
+* **`SIMILARITY`** — how we define “similar” changes the groups we discover
+* **`PREFERENCE`** — patterns across people and items can be used to make recommendations
 
 ---
 
