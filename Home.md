@@ -15,8 +15,12 @@ The **formal lecture slides and notes live on Canvas**. This wiki is not a repla
 | 5 | [Local search](Week-05-Local-search-and-getting-stuck) | How can a local search escape when immediate improvement is not enough? |
 | 6 | [Evolution and collective intelligence](Week-06-Evolution-and-collective-intelligence) | What changes when the search stops betting on one solution? |
 | 7 | [Search checkpoint](Week-07-Search-checkpoint) | Can you recognise the idea when the algorithm name is removed? |
+| 8 | [Learning from data](Week-08-Learning-from-data) | What does it mean for a machine to learn? |
+| 9 | [Classification](Week-09-Classification) | How can a machine decide which category a new example belongs to? |
+| 10 | [Clustering and recommendation](Week-10-Clustering-and-recommendation) | Can a machine discover useful structure when nobody tells it the correct groups? |
+| 11 | [Trustworthy AI](Week-11-Trustworthy-AI) | When should we trust an AI system? |
 
-Week 1 is published as a **[sectional teaching page](https://cs-universityofgalway-teaching.github.io/CT319-2627/weeks/week-01/)**: it opens as an outline and expands one section at a time, so the same page works live in class and afterwards for revision. Weeks 2–7 are wiki pages.
+Week 1 is published as a **[sectional teaching page](https://cs-universityofgalway-teaching.github.io/CT319-2627/weeks/week-01/)**: it opens as an outline and expands one section at a time, so the same page works live in class and afterwards for revision. Weeks 2–11 are wiki pages.
 
 ## How the week pages are organised
 
