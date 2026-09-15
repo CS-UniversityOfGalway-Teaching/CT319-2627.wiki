@@ -395,17 +395,47 @@ The algorithms changed, but the same discipline remained: inspect the representa
 
 ---
 
-## Sources and further reading
+## Sources and licensing notes
 
-- CT319 original *Clustering & Recommender Systems* teaching material.
-- scikit-learn User Guide — [clustering](https://scikit-learn.org/stable/modules/clustering.html).
-- scikit-learn documentation — [`KMeans`](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html).
-- scikit-learn documentation — [`DBSCAN`](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.DBSCAN.html).
-- scikit-learn documentation — [`make_blobs`](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_blobs.html) and [`make_moons`](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html).
+### CT319 source material
+
+Week 10 follows selected material from the formal CT319 *Clustering & Recommender Systems* material on Canvas.
+
+The formal slides remain the broader lecture reference. This page does not reproduce every slide; it develops a smaller number of highlights in more depth.
+
+### Wiki highlights
+
+The live Wiki concentrates on:
+
+- what remains available to an algorithm once the class labels are removed
+- K-means as a repeated cycle of assignment and centroid movement, driven by a chosen `k`
+- the visible consequences of choosing `k` badly, shown on one fixed dataset
+- density-based clustering as a different set of assumptions, with noise as a legitimate output
+- hierarchical clustering as a nested alternative that does not require `k` in advance
+- recommendation from patterns of similarity and preference, without first clustering
+- a clustering as an output to interpret, and cold start as a structural limit
+
+### Continuity from Week 9
+
+Week 9 predicted a category from labelled examples. Week 10 removes the labels and asks what structure can still be justified.
+
+Both weeks use scikit-learn's two-moons generator, but with **different settings** — Week 9 uses `n_samples=140, noise=0.23, random_state=2`, Week 10 uses `n_samples=220, noise=0.08, random_state=7`. The shape is familiar from Week 9 while each page keeps its own fixed data.
 
 ### Classroom artefacts
 
-The [runnable clustering demonstration](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/scripts/week-10/clustering_demo.py) uses NumPy, Matplotlib and scikit-learn. It contains the fixed blob and moon datasets, all three K-means settings, the moon K-means/DBSCAN comparison and an SVG export mode.
+The [runnable clustering demonstration](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/scripts/week-10/clustering_demo.py) uses Python, NumPy, Matplotlib and scikit-learn. Nothing is downloaded at run time.
+
+Two fixed datasets serve every stage:
+
+```python
+make_blobs(n_samples=180,
+           centers=((-3.0, -1.0), (0.0, 2.8), (3.0, -0.8)),
+           cluster_std=(0.75, 0.80, 0.85),
+           random_state=42)
+make_moons(n_samples=220, noise=0.08, random_state=7)
+```
+
+It contains all three K-means settings (`k = 2, 3, 5`), the moon K-means/DBSCAN comparison at `eps=0.18, min_samples=5`, and an SVG export mode.
 
 From the repository root:
 
@@ -416,9 +446,24 @@ python scripts/week-10/clustering_demo.py
 
 Use **Space**, the **right-arrow key**, or the on-screen button to advance through the complete prediction-and-reveal sequence.
 
+Because the datasets and the estimators are seeded, the counts quoted on this page are **reproducible rather than illustrative**: the DBSCAN comparison recovers two clusters and marks four of the 220 points as noise. Last reproduced with scikit-learn 1.9.1 on **15 September 2026**.
+
+### Software references
+
+- scikit-learn User Guide — [clustering](https://scikit-learn.org/stable/modules/clustering.html)
+- scikit-learn documentation — [`KMeans`](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html)
+- scikit-learn documentation — [`DBSCAN`](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.DBSCAN.html)
+- scikit-learn documentation — [`make_blobs`](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_blobs.html) and [`make_moons`](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html)
+
+scikit-learn and NumPy are distributed under the BSD 3-Clause licence, and Matplotlib under the Python Software Foundation licence. They are used here as tools; no library code is reproduced in these pages.
+
 ### Figures
 
-Figure 1 was created for this Wiki and uses no external image licence. The live plots are generated directly from the datasets and fitted models in the runnable script; the stated cluster and noise counts come from its actual output.
+Figure 1, the dendrogram, was **created for this Wiki** and uses no external image licence. It is the only stored image on this page; every other diagram is a text diagram, table or code block created for this Wiki.
+
+The live plots used in class are generated at run time by the demonstration script from the datasets and fitted models above.
+
+No external image or video licence applies.
 
 ---
 

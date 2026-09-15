@@ -749,16 +749,75 @@ That is the boundary for Week 10: **clustering**.
 
 ---
 
-## Sources and further reading
+## Sources and licensing notes
 
-- CT319 original Classification teaching material.
-- scikit-learn documentation — [`make_moons`](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html).
-- scikit-learn documentation — [`KNeighborsClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html).
-- scikit-learn documentation — [`DecisionTreeClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html).
-- scikit-learn documentation — [`train_test_split`](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html).
-- scikit-learn User Guide — [nearest neighbours](https://scikit-learn.org/stable/modules/neighbors.html) and [decision trees](https://scikit-learn.org/stable/modules/tree.html).
+### CT319 source material
+
+Week 9 follows selected material from the formal CT319 *Classification* material on Canvas.
+
+The formal slides remain the broader lecture reference. This page does not reproduce every slide; it develops a smaller number of highlights in more depth.
+
+### Wiki highlights
+
+The live Wiki concentrates on:
+
+- classification as a supervised task, where the training examples arrive with known answers
+- k-nearest neighbours as a decision reached by consulting nearby labelled examples
+- the effect of `k` on the decision boundary, and on the prediction for a single unknown case
+- decision trees as a learned sequence of decisions, and the effect of depth
+- training accuracy against held-out accuracy, and why the first alone establishes nothing
+- the blind spot in accuracy when one class is rare
+- representation: features, numerical scale, and what the classifier actually receives
+
+### Continuity from Week 8
+
+Week 8 introduced supervised learning and used `KNeighborsClassifier` only to expose the scikit-learn workflow of `fit(...)` followed by prediction. Week 9 teaches k-nearest neighbours in its own right, adds decision trees, and turns the Week 8 remarks on generalisation and overfitting into a measured train/test comparison.
+
+### Classroom demonstrations
+
+The [runnable classification demonstration](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/scripts/week-09/classification_demo.py) uses Python, NumPy, Matplotlib and scikit-learn. Nothing is downloaded at run time.
+
+One fixed dataset and one fixed split serve every stage, so that each visible change is attributable to the classifier or parameter that changed:
+
+```python
+make_moons(n_samples=140, noise=0.23, random_state=2)
+train_test_split(test_size=0.30, random_state=42, stratify=y)
+```
+
+The sequence covers KNN at `k = 1, 3, 9, 15`, decision trees at `max_depth = 2`, `5` and unrestricted, and a direct comparison of the two. The [live demo companion](Week-09-Classification-demo) gives the teaching order and the same measured results.
+
+From the repository root:
+
+```bash
+python -m pip install numpy matplotlib scikit-learn
+python scripts/week-09/classification_demo.py
+```
+
+To export every stage as SVG without opening a window:
+
+```bash
+python scripts/week-09/classification_demo.py --save-dir assets/week-09
+```
+
+Because the dataset, the split and the estimators are all seeded, the accuracy, node and leaf counts quoted on this page are **reproducible rather than illustrative**. They were last reproduced with scikit-learn 1.9.1 on **15 September 2026**.
+
+### Software references
+
+- scikit-learn User Guide — [nearest neighbours](https://scikit-learn.org/stable/modules/neighbors.html) and [decision trees](https://scikit-learn.org/stable/modules/tree.html)
+- scikit-learn documentation — [`KNeighborsClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html)
+- scikit-learn documentation — [`DecisionTreeClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html)
+- scikit-learn documentation — [`train_test_split`](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html)
+- scikit-learn documentation — [`make_moons`](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_moons.html)
 
 The Python examples use the current scikit-learn estimator pattern: create an estimator, call `fit(...)`, then use the fitted model for prediction or evaluation.
+
+scikit-learn and NumPy are distributed under the BSD 3-Clause licence, and Matplotlib under the Python Software Foundation licence. They are used here as tools; no library code is reproduced in these pages.
+
+### Figures
+
+This page uses **no external images**. Every diagram is a text diagram, table or code block **created for this Wiki**, and the decision-boundary plots used in class are generated at run time by the demonstration script from the fixed dataset above.
+
+No external image or video licence applies.
 
 ---
 

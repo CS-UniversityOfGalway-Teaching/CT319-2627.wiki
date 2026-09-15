@@ -723,23 +723,52 @@ Carry one question forward:
 
 ---
 
-## Sources and further reading
+## Sources and licensing notes
 
-- CT319 original *Lecture 10: AI Ethics* material — fairness across the development process, privacy and data minimisation, synthetic data, transparency and responsibility.
+### CT319 source material
+
+Week 11 follows selected material from the formal CT319 *Lecture 10: AI Ethics* material on Canvas — fairness across the development process, privacy and data minimisation, synthetic data, transparency and responsibility.
+
+The formal slides remain the broader lecture reference. This page develops selected requirements rather than the whole framework.
+
+### Wiki highlights
+
+The live Wiki concentrates on:
+
+- why a single accuracy figure does not settle whether a system should be relied on
+- where unfairness can enter the sequence of choices that builds a system
+- data minimisation, and why genuine anonymisation is not the same as dropping a name column
+- what transparency actually requires of an explanation, and the AI Act's risk-based approach
+- accountability, worked through one fictional institutional case
+
+### External sources
 
 - European Commission — [Ethics Guidelines for Trustworthy AI](https://digital-strategy.ec.europa.eu/en/library/ethics-guidelines-trustworthy-ai)
-
 - European Commission — [Principles of personal data processing under the GDPR](https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/principles-gdpr_en)
-
+- European Commission — [Data protection explained](https://commission.europa.eu/law/law-topic/data-protection/data-protection-explained_en)
 - European Commission — [AI Act — regulatory framework and risk-based approach](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)
-
 - European Commission — [Guidelines on transparency obligations for providers and deployers of AI systems](https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems)
-
 - European Commission — [Transparency obligations under Article 50 of the AI Act](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act)
 
 The Commission sources were checked on **10 September 2026**. The regulatory overview is deliberately limited to the teaching context and the staged application of Article 50.
 
-The University X case and numerical examples are fictional teaching examples, not findings about an actual institution. The text diagrams and contribution display were created for this Wiki; no external image licence is used.
+### Quotation and licensing
+
+The Commission material is **linked, not reproduced**.
+
+Where the Ethics Guidelines are drawn on, this page cites short factual labels — the lawful/ethical/robust framing, and the names of the seven requirements — with attribution to the source. The surrounding text is not reproduced. The AI Act and GDPR material is summarised in the page's own words for teaching, not quoted.
+
+### Fictional teaching material
+
+The University X case, the loan-approval example and every numerical value used in them are **fictional teaching examples**, constructed for this Wiki.
+
+They are not findings, measurements or claims about any actual institution, lender or deployed system, and the accuracy and contribution figures in them are chosen to make a teaching point rather than measured from data.
+
+### Figures
+
+This page uses **no external images**. Every diagram, decision tree and contribution display is a text diagram or table **created for this Wiki**.
+
+No external image or video licence applies.
 
 ---
 
