@@ -172,7 +172,7 @@ That points at the second change: **what counts as nearby?**
 
 ## [WK-05-03] Change what “nearby” means — Variable neighbourhood search
 
-The formal CT319 lecture returns to knapsack here, and so do we — not to reteach knapsack, but because its representation makes “nearby” something we can literally count.
+We need a second problem here, and the **knapsack problem** is the right one: five items, each with a weight and a value, and a bag that can only carry so much. Choose the subset worth the most that still fits. Its representation makes “nearby” something we can literally count.
 
 A candidate is a bit string over five items:
 
@@ -183,7 +183,10 @@ A B C D E
 1 = item selected
 ```
 
-Week 4 used a one-bit change as the neighbourhood operator. From `00000`, that gives exactly five candidates — take A, take B, take C, take D, take E.
+> [!NOTE]
+> **Heuristic estimate and evaluation function are not universal synonyms.** An evaluation function supplies the score used to compare candidates. In the maze we chose the remaining-cost estimate `h(state)` as that score. Knapsack instead scores the candidate's quality — total value within capacity — and estimates no remaining distance at all.
+
+Take a one-bit change as the neighbourhood operator. From `00000`, that gives exactly five candidates — take A, take B, take C, take D, take E.
 
 Now allow two bits to change at once. For five items there are
 

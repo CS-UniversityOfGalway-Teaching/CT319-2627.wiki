@@ -53,7 +53,7 @@ A population replaces that single candidate with a set of them.
 
 ### Replace one candidate with many
 
-Return to the knapsack representation from Weeks 4 and 5. A candidate is five bits, one per item:
+Return to the knapsack representation from Week 5. A candidate is five bits, one per item:
 
 ```text
 A B C D E
@@ -450,7 +450,7 @@ The formal slides list further metaheuristics — Grey Wolf, Firefly, Bat, Cucko
 
 ### Examples
 
-The Genetic Algorithm examples reuse the five-bit knapsack representation from Weeks 4 and 5, and the item weights and values are the ones in the formal CT319 knapsack example: A `12/4`, B `2/2`, C `1/2`, D `1/1`, E `4/10`.
+The Genetic Algorithm examples reuse the five-bit knapsack representation from Week 5, and the item weights and values are the ones in the formal CT319 knapsack example: A `12/4`, B `2/2`, C `1/2`, D `1/1`, E `4/10`.
 
 The **capacity is stated on this page as 12**. The slides run hill climbing on those items without printing the capacity in the material reproduced here. That run is consistent with any capacity from 12 to 15, and `01111` — items B, C, D and E, weight 8, value 15 — is the best feasible candidate across that whole range, so no claim on this page depends on the exact figure. Every fitness value shown is derived from those weights, values and capacity, and is checked by the lab's test suite.
 
