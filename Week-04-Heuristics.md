@@ -467,10 +467,9 @@ So it stops with **`NO IMPROVING NEIGHBOUR`**.
 
 At `(4,8)`, the goal test is false and the heuristic says **2 moves**. But the wall at `(5,8)` blocks the direct descent. The actual shortest remaining route is:
 
-```text
-(4,8) → (4,7) → (5,7) → (6,7) → (6,8)
-  h=2      h=3      h=2      h=1      h=0
-```
+![h along the route out of 4,8: it rises from 2 to 3 on the first move, then falls 2, 1, 0](https://raw.githubusercontent.com/wiki/CS-UniversityOfGalway-Teaching/CT319-2627/assets/week-04/escape-route-profile.svg)
+
+<sub><em>Figure 7. `h` along the shortest remaining route from `(4,8)`. The first move to `(4,7)` raises `h` from 2 to 3; the three that follow lower it to 0. Strict hill climbing accepts only strictly improving moves, so it refuses the first step and never reaches the rest. Diagram created for this Wiki; no external image licence is used.</em></sub>
 
 That costs **4 moves**. The first move increases `h`, so strict hill climbing rejects it even though it belongs to a shortest route from this state.
 
@@ -617,7 +616,7 @@ The hill-climbing trap at `(4,7)` / `(4,8)` is derived from the same maze rather
 
 ### Figures
 
-Figures 1–6 were **created for this Wiki**. They use no external image licence.
+Figures 1–7 were **created for this Wiki**. They use no external image licence.
 
 Figures 4, 5 and 6 are Search Lab screenshots rendered from the exact CT319 maze and the Manhattan-distance calculation described on this page.
 
