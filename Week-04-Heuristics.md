@@ -30,13 +30,9 @@ Three ideas carry the page:
 
 The important change from Week 3 is small:
 
-```text
-Week 3
-Which waiting state should be explored next?
+**Week 3** — Which waiting state should be explored next?
 
-Week 4
-Which available state looks more promising?
-```
+**Week 4** — Which available state looks more promising?
 
 That word — **looks** — matters.
 
